@@ -16,6 +16,7 @@ import { getRoutingMode } from '@/features/authFiles/routingMode';
 import { RoutingModeControl } from '@/features/authFiles/components/RoutingModeControl';
 import { deriveAuthFileIdentity } from '@/features/authFiles/identity';
 import { resolveQuotaErrorMessage } from '@/utils/quota';
+import { isCredentialSignedOut } from '@/utils/quota/errors';
 import {
   getAuthFileIcon,
   getThemeSurfaceIconBackground,
@@ -26,7 +27,7 @@ import {
 import { bindQuotaClasses } from '../types';
 import { QUOTA_ADAPTERS, type QuotaCardState } from '../providers';
 import { QUOTA_DETAILS, resolvePlanLabel } from '../providers/details';
-import { isQuotaRefreshDisabled, type QuotaFileEntry } from '../logic';
+import { getQuotaAttentionReason, isQuotaRefreshDisabled, type QuotaFileEntry } from '../logic';
 import { useClaudeResetGrants } from '../providers/claude/ClaudeResetGrants';
 import { formatRenewalDay, resolveQuotaRenewal } from '../renewal';
 import { useNow } from '@/hooks/useNow';
@@ -79,8 +80,12 @@ export function QuotaCard(props: QuotaCardProps) {
   const adapter = QUOTA_ADAPTERS[entry.type];
   const Details = QUOTA_DETAILS[entry.type];
   const file = entry.file;
+  const credentialSignedOut = isCredentialSignedOut(file);
+  const needsSignIn = getQuotaAttentionReason(entry, quota) === 'sign_in';
   const retainedClaudeUsage =
-    entry.type === 'claude' && hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
+    !needsSignIn &&
+    entry.type === 'claude' &&
+    hasClaudeUsageData(quota as ClaudeQuotaState | undefined);
   const identity = deriveAuthFileIdentity(file);
   const routingMode = getRoutingMode(file);
   const showRouting = Boolean(onRoutingModeChange) && !isRuntimeOnlyAuthFile(file);
@@ -93,7 +98,7 @@ export function QuotaCard(props: QuotaCardProps) {
       ? undefined
       : ({ '--card-delay': `${mountEntranceDelayMs}ms` } as CSSProperties);
 
-  const status = quota?.status ?? 'idle';
+  const status = credentialSignedOut ? 'error' : (quota?.status ?? 'idle');
   const loading = status === 'loading';
   // A lapsed subscription has no grants to read or spend; skip the probe so the
   // card does not stack a "grants could not be read" line on the billing notice.
@@ -106,7 +111,7 @@ export function QuotaCard(props: QuotaCardProps) {
   const renewal = status === 'success' ? resolveQuotaRenewal(entry.type, quota, now) : null;
   const claudeReset = useClaudeResetGrants(
     file,
-    entry.type === 'claude' && status !== 'idle' && !claudeLocked,
+    entry.type === 'claude' && status !== 'idle' && !claudeLocked && !needsSignIn,
     !canRefresh || loading || resetting,
     quota,
     onRefresh
@@ -253,10 +258,11 @@ export function QuotaCard(props: QuotaCardProps) {
           </div>
         ) : status === 'error' ? (
           <div className={styles.errorStrip} role="alert">
-            {/* A sign-out is a state, not a load failure: say it plainly. */}
-            {quota?.failure?.kind === 'signed_out'
-              ? errorMessage
-              : t(`${adapter.i18nPrefix}.load_failed`, { message: errorMessage })}
+            {credentialSignedOut || quota?.failure?.kind === 'signed_out'
+              ? t('common.quota_failure_signed_out')
+              : needsSignIn
+                ? t('common.quota_failure_unauthorized')
+                : t(`${adapter.i18nPrefix}.load_failed`, { message: errorMessage })}
           </div>
         ) : quota && !retainedClaudeUsage ? (
           <adapter.Body quota={quota} classes={quotaClasses} expanded={false} />

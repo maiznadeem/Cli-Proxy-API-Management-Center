@@ -282,6 +282,7 @@ const normalizeAuthFileEntry = (
   const declaredStatusMessage =
     typeof entry.statusMessage === 'string' ? entry.statusMessage.trim() : '';
   const statusMessage = readTextField(entry, 'status_message') || declaredStatusMessage;
+  const requiresSignIn = readBooleanField(entry.requires_sign_in ?? entry.requiresSignIn);
   const note = readTextField(entry, 'note');
   const email = readTextField(entry, 'email');
   // Never normalize account/account_type: API-key credentials expose secrets there.
@@ -312,6 +313,7 @@ const normalizeAuthFileEntry = (
     successCount: normalizeUsageTotal(entry.success),
     failureCount: normalizeUsageTotal(entry.failed),
     ...(statusMessage ? { statusMessage } : {}),
+    requiresSignIn,
     ...(modified > 0 ? { modified } : {}),
     priority,
     weight,

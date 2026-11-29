@@ -48,6 +48,7 @@ const relativeReset = (
 
 export interface CapacitySummaryProps {
   entries: QuotaFileEntry[];
+  routingEntries: QuotaFileEntry[];
   quotaFor: (entry: QuotaFileEntry) => QuotaCardState | undefined;
   resolvedTheme: ResolvedTheme;
   activeTab: string;
@@ -56,12 +57,12 @@ export interface CapacitySummaryProps {
 }
 
 export function CapacitySummary(props: CapacitySummaryProps) {
-  const { entries, quotaFor, resolvedTheme, activeTab, onSelect, now } = props;
+  const { entries, routingEntries, quotaFor, resolvedTheme, activeTab, onSelect, now } = props;
   const { t, i18n } = useTranslation();
   const summaries = useMemo(() => summarizeCapacity(entries, quotaFor), [entries, quotaFor]);
   const routing = useMemo(
-    () => summarizeRouting(entries, (file) => deriveAuthFileIdentity(file).primary),
-    [entries]
+    () => summarizeRouting(routingEntries, (file) => deriveAuthFileIdentity(file).primary),
+    [routingEntries]
   );
 
   if (summaries.length === 0) return null;

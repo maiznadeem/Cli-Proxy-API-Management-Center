@@ -139,6 +139,47 @@
   min-width: 0;
 }
 
+.ribbon {
+  container: claude-meters / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ribbonMeters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px 24px;
+
+  > * {
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+// Keep the same slots across accounts when all three meters can fit.
+@container claude-meters (min-width: 528px) {
+  .primaryMeters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    > [data-quota-window='five-hour'] {
+      grid-column: 1;
+    }
+
+    > [data-quota-window='seven-day'] {
+      grid-column: 2;
+    }
+
+    > [data-quota-window='seven-day-fable'] {
+      grid-column: 3;
+    }
+
+    > * {
+      grid-row: 1;
+    }
+  }
+}
+
 /* ---------- Week by surface ----------
  * A single stacked bar on the same 0..100 scale as the 7-day meter, split by
  * product surface. Monochrome by design: the capacity meters keep the colour. */

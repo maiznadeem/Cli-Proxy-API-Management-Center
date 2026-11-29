@@ -6,13 +6,16 @@ import {
   classifyQuotaFiles,
   filterEntriesByTab,
   filterEntriesBySearch,
+  getQuotaAttentionReason,
   isQuotaRefreshDisabled,
   paginate,
   resolveQuotaProviderType,
   sortQuotaEntries,
   type QuotaFileEntry,
 } from '@/features/quota/logic';
-import type { AuthFileItem } from '@/types';
+import { buildQuotaLoadingState, QUOTA_ADAPTERS } from '@/features/quota/providers';
+import { normalizeAuthFilesResponse } from '@/services/api/authFiles';
+import type { AuthFileItem, ClaudeQuotaState } from '@/types';
 
 const file = (name: string, provider: string, extra: Partial<AuthFileItem> = {}): AuthFileItem =>
   ({ name, provider, ...extra }) as AuthFileItem;
@@ -26,6 +29,44 @@ const FILES: AuthFileItem[] = [
   file('gemini-a.json', 'gemini'), // 不支持额度
   file('claude-off.json', 'claude', { disabled: true }), // 停用
 ];
+
+describe('accounts needing attention', () => {
+  const claude = { type: 'claude', file: file('claude.json', 'claude') } as const;
+
+  test('uses a proxy sign-in verdict before quota loads, even if a successful snapshot is cached', () => {
+    const normalized = normalizeAuthFilesResponse({
+      files: [file('claude.json', 'claude', { requires_sign_in: true })],
+    });
+    const entry = { ...claude, file: normalized.files[0] };
+    expect(getQuotaAttentionReason(entry)).toBe('sign_in');
+    expect(getQuotaAttentionReason(entry, { status: 'success' })).toBe('sign_in');
+  });
+
+  test('recognizes rejected tokens and keeps rate and upstream failures in the main list', () => {
+    expect(getQuotaAttentionReason(claude, { status: 'error', errorStatus: 401 })).toBe('sign_in');
+    expect(
+      getQuotaAttentionReason(claude, { status: 'error', failure: { kind: 'signed_out' } })
+    ).toBe('sign_in');
+    expect(
+      getQuotaAttentionReason(claude, { status: 'error', failure: { kind: 'rate_limited' } })
+    ).toBeUndefined();
+    expect(getQuotaAttentionReason(claude, { status: 'error', errorStatus: 503 })).toBeUndefined();
+  });
+
+  test('keeps a subscription that needs renewal in its section until a fresh result resolves it', () => {
+    for (const access of ['ending', 'past_due', 'inactive', 'active'] as const) {
+      const quota: ClaudeQuotaState = {
+        status: 'success',
+        windows: [{ id: 'seven-day', label: 'Weekly limit', usedPercent: 100, resetLabel: '' }],
+        billing: { access, subscriptionStatus: null, invoiceUrl: null },
+      };
+      const expected = access === 'active' ? undefined : 'subscription';
+      expect(getQuotaAttentionReason(claude, quota)).toBe(expected);
+      const loading = buildQuotaLoadingState(QUOTA_ADAPTERS.claude, claude.file, quota);
+      expect(getQuotaAttentionReason(claude, loading)).toBe(expected);
+    }
+  });
+});
 
 describe('refresh-all list handoff', () => {
   test('requires a successful list from the same session as the user action', () => {

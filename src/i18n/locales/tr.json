@@ -1689,6 +1689,7 @@
     "meta_credentials": "{{count}} Kimlik Bilgisi",
     "meta_loaded": "{{count}} Yüklendi",
     "meta_attention": "{{count}} İlgi Gerekiyor",
+    "attention_title": "İşlem gerektiren hesaplar",
     "empty_title": "Kota Yeteneği Olan Kimlik Bilgisi Yok",
     "empty_desc": "Kotasını Burada İzlemek için Bir Antigravity, Claude, Codex, xAI veya Kimi Kimlik Bilgisi Bağla.",
     "windows_title": "Kota Pencereleri",

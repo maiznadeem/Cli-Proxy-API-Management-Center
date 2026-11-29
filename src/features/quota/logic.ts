@@ -3,7 +3,9 @@
  * React-free —— 由 tests/quotaPageLogic.test.ts 直接消费。
  */
 
-import type { AuthFileItem } from '@/types';
+import type { AuthFileItem, ClaudeQuotaState } from '@/types';
+import { isCredentialSignedOut } from '@/utils/quota/errors';
+import type { QuotaCardState } from './providers';
 import { ANTIGRAVITY_CONFIG } from './providers/antigravity/data';
 import { CLAUDE_CONFIG } from './providers/claude/data';
 import { CODEX_CONFIG } from './providers/codex/data';
@@ -29,6 +31,30 @@ const QUOTA_FILTER_MAP: Record<QuotaProviderType, (file: AuthFileItem) => boolea
 export interface QuotaFileEntry {
   file: AuthFileItem;
   type: QuotaProviderType;
+}
+
+export type QuotaAttentionReason = 'sign_in' | 'subscription';
+
+export function getQuotaAttentionReason(
+  entry: QuotaFileEntry,
+  quota?: QuotaCardState
+): QuotaAttentionReason | undefined {
+  if (isCredentialSignedOut(entry.file)) return 'sign_in';
+  if (quota?.status === 'loading') return quota.attentionDuringLoad;
+  if (
+    quota?.status === 'error' &&
+    (quota.failure?.kind === 'signed_out' ||
+      quota.failure?.kind === 'unauthorized' ||
+      (!quota.failure && quota.errorStatus === 401))
+  ) {
+    return 'sign_in';
+  }
+  if (entry.type === 'claude' && quota?.status === 'success') {
+    const access = (quota as ClaudeQuotaState).billing?.access;
+    if (access === 'ending' || access === 'past_due' || access === 'inactive')
+      return 'subscription';
+  }
+  return undefined;
 }
 
 /** A refresh-all intent belongs to the session that requested a successful list read. */

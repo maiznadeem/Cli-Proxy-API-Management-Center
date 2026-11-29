@@ -1708,6 +1708,7 @@
     "meta_credentials": "{{count}} учётных данных",
     "meta_loaded": "{{count}} загружено",
     "meta_attention": "{{count}} требуют внимания",
+    "attention_title": "Аккаунты, требующие внимания",
     "empty_title": "Нет учётных данных с квотами",
     "empty_desc": "Подключите учётные данные Antigravity, Claude, Codex, xAI или Kimi, чтобы отслеживать квоту здесь.",
     "windows_title": "Окна квот",

@@ -97,6 +97,7 @@ const SIGNED_OUT_PATTERN = /refresh token|revoked|invalid_grant|unauthori[sz]ed/
  * without a token and comes back as a misleading 429, so callers skip it.
  */
 export const isCredentialSignedOut = (file: AuthFileItem): boolean => {
+  if (file.requiresSignIn === true) return true;
   const status = typeof file.status === 'string' ? file.status.trim().toLowerCase() : '';
   if (status !== 'error' && file.unavailable !== true) return false;
   const raw = file['status_message'] ?? file.statusMessage;

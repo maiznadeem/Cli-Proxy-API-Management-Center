@@ -15,7 +15,13 @@ import type { AuthFileItem } from '@/types';
 import { getQuotaFailureFromError, getStatusFromError } from '@/utils/quota';
 import { getQuotaCacheKey } from '@/utils/quota/identity';
 import { enrichQuotaInBackground } from '../quotaEnrichment';
-import { getQuotaMap, getQuotaSetter, type QuotaAdapter, type QuotaCardState } from '../providers';
+import {
+  buildQuotaLoadingState,
+  getQuotaMap,
+  getQuotaSetter,
+  type QuotaAdapter,
+  type QuotaCardState,
+} from '../providers';
 
 const getQuotaState = (adapter: QuotaAdapter, file: AuthFileItem): QuotaCardState | undefined =>
   getQuotaMap(adapter)[getQuotaCacheKey(file)];
@@ -37,7 +43,7 @@ export function useQuotaActions(disableControls: boolean) {
 
       setQuota((prev) => ({
         ...prev,
-        [cacheKey]: adapter.buildLoadingState(),
+        [cacheKey]: buildQuotaLoadingState(adapter, file, prev[cacheKey]),
       }));
 
       try {

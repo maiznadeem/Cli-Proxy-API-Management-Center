@@ -1698,6 +1698,7 @@
     "meta_credentials": "{{count}} 个凭证",
     "meta_loaded": "{{count}} 个已加载",
     "meta_attention": "{{count}} 个需关注",
+    "attention_title": "需要处理的账号",
     "empty_title": "暂无可查额度的凭证",
     "empty_desc": "接入 Antigravity、Claude、Codex、xAI 或 Kimi 凭证后即可在此查看额度。",
     "windows_title": "配额窗口",

@@ -10,6 +10,7 @@ import type { TFunction } from 'i18next';
 import { useQuotaStore } from '@/stores';
 import type { AuthFileItem, QuotaFailure } from '@/types';
 import { requireSignedIn } from '@/utils/quota/errors';
+import { getQuotaAttentionReason, type QuotaAttentionReason } from '../logic';
 import type { QuotaBodyProps } from '../types';
 import type { QuotaProviderType, QuotaStore } from './types';
 import { ANTIGRAVITY_CONFIG } from './antigravity/data';
@@ -35,6 +36,8 @@ export interface QuotaCardState {
   error?: string;
   errorStatus?: number;
   failure?: QuotaFailure;
+  /** Keeps the row in its section while a fresh result is pending. */
+  attentionDuringLoad?: QuotaAttentionReason;
 }
 
 export interface QuotaAdapter {
@@ -84,3 +87,14 @@ export const getQuotaSetter = (adapter: QuotaAdapter): QuotaMapUpdater =>
 /** 取 adapter 对应的额度缓存快照（getState 直读，不建立订阅）。 */
 export const getQuotaMap = (adapter: QuotaAdapter): Record<string, QuotaCardState> =>
   adapter.storeSelector(useQuotaStore.getState() as unknown as QuotaStore);
+
+export function buildQuotaLoadingState(
+  adapter: QuotaAdapter,
+  file: AuthFileItem,
+  previous?: QuotaCardState
+): QuotaCardState {
+  return {
+    ...adapter.buildLoadingState(),
+    attentionDuringLoad: getQuotaAttentionReason({ file, type: adapter.type }, previous),
+  };
+}

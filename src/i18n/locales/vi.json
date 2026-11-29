@@ -1676,6 +1676,7 @@
     "meta_credentials": "{{count}} credential",
     "meta_loaded": "{{count}} đã tải",
     "meta_attention": "{{count}} cần chú ý",
+    "attention_title": "Tài khoản cần xử lý",
     "empty_title": "Không có credential hỗ trợ quota",
     "empty_desc": "Kết nối credential Antigravity, Claude, Codex, xAI hoặc Kimi để theo dõi quota tại đây.",
     "windows_title": "Cửa sổ quota",

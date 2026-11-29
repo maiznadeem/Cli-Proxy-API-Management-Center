@@ -1725,6 +1725,7 @@
     "meta_credentials": "자격 증명 {{count}}개",
     "meta_loaded": "{{count}}개 로드됨",
     "meta_attention": "{{count}}개 주의 필요",
+    "attention_title": "조치가 필요한 계정",
     "empty_title": "할당량 확인 가능한 자격 증명 없음",
     "empty_desc": "여기에서 할당량을 추적하려면 Antigravity, Claude, Codex, xAI 또는 Kimi 자격 증명을 연결하세요.",
     "windows_title": "할당량 윈도우",
