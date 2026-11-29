@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import i18n from '@/i18n';
 import { CodexQuotaBody } from '@/features/quota/providers/codex/CodexQuotaBody';
 import { ClaudeQuotaBody } from '@/features/quota/providers/claude/ClaudeQuotaBody';
+import { ClaudeDetails } from '@/features/quota/providers/claude/ClaudeDetails';
 import { KimiQuotaBody } from '@/features/quota/providers/kimi/KimiQuotaBody';
 import { AntigravityQuotaBody } from '@/features/quota/providers/antigravity/AntigravityQuotaBody';
 import { PluginQuotaBody } from '@/features/quota/providers/plugin/PluginQuotaBody';
@@ -63,25 +64,54 @@ describe('collapsed bodies', () => {
     expect(markup).not.toContain('data-quota-window="five-hour"');
   });
 
-  test('Claude places the five-hour meter after both weekly meters in the collapsed row', () => {
-    const windows = [
-      { id: 'five-hour', label: '5-hour limit', usedPercent: 15, resetLabel: '' },
-      { id: 'seven-day', label: 'Weekly limit', usedPercent: 20, resetLabel: '' },
-      { id: 'seven-day-fable', label: 'Weekly Fable limit', usedPercent: 50, resetLabel: '' },
-    ];
-    const markup = renderToStaticMarkup(
+  test('Claude shows the five-hour meter below the expanded surface breakdown', () => {
+    const quota: ClaudeQuotaState = {
+      status: 'success',
+      windows: [
+        {
+          id: 'five-hour',
+          label: '5-hour limit',
+          usedPercent: 15,
+          resetLabel: '',
+          resetAtMs: now + HOUR_MS / 2,
+        },
+        { id: 'seven-day', label: 'Weekly limit', usedPercent: 20, resetLabel: '' },
+        { id: 'seven-day-fable', label: 'Weekly Fable limit', usedPercent: 50, resetLabel: '' },
+      ],
+      breakdown: {
+        rows: [{ key: 'cowork', label: 'Cowork', percent: 100 }],
+        usedPercent: 20,
+        asOfMs: null,
+      },
+    };
+    const collapsed = renderToStaticMarkup(
       createElement(ClaudeQuotaBody, {
-        quota: { status: 'success', windows },
+        quota,
         classes,
         expanded: false,
       })
     );
-    expect(markup.indexOf('data-quota-window="seven-day"')).toBeLessThan(
-      markup.indexOf('data-quota-window="seven-day-fable"')
+    const drawer = renderToStaticMarkup(
+      createElement(ClaudeDetails, {
+        quota,
+        file: { name: 'claude.json' },
+        classes,
+        extras: { grants: [], grantMessage: '' },
+      })
     );
-    expect(markup.indexOf('data-quota-window="seven-day-fable"')).toBeLessThan(
-      markup.indexOf('data-quota-window="five-hour"')
+    const sessionMeter = 'data-quota-window="five-hour"';
+    expect(collapsed).toContain('data-quota-window="seven-day"');
+    expect(collapsed).toContain('data-quota-window="seven-day-fable"');
+    expect(collapsed).not.toContain(sessionMeter);
+    expect(drawer).toContain('role="img" aria-label="This week by surface: Cowork 100%"');
+    expect(drawer.indexOf('role="img" aria-label="This week by surface:')).toBeLessThan(
+      drawer.indexOf(sessionMeter)
     );
+    expect(drawer).toContain('85% left');
+    expect(drawer).toContain('quotaResetRelativeSoon');
+
+    const fullBody = renderToStaticMarkup(createElement(ClaudeQuotaBody, { quota, classes }));
+    expect(fullBody).toContain(sessionMeter);
   });
 
   test('Claude keeps the meters and the billing pill, drops plan, credits and breakdown', () => {

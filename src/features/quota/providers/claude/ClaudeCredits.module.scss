@@ -164,7 +164,6 @@
   }
 
   .primaryMeters {
-
     > [data-quota-window='seven-day'] {
       grid-column: 1;
     }
@@ -200,6 +199,16 @@
   max-width: 520px;
   justify-content: flex-start;
   gap: 10px;
+}
+
+.sessionMeter {
+  margin-top: 12px;
+  max-width: 520px;
+
+  > * {
+    min-width: 0;
+    max-width: none;
+  }
 }
 
 .breakdownTitle {

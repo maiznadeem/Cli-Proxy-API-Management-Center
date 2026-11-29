@@ -9,16 +9,14 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClaudeDollarBucket, ClaudeQuotaState, ClaudeQuotaWindow } from '@/types';
-import { buildResetDisplay } from '@/utils/quota';
 import { useNow } from '@/hooks/useNow';
 import { planValueClassForTier, resolveClaudeCardTier } from '../../cardTier';
-import { QuotaMeter } from '../../components/QuotaMeter';
-import { QuotaResetLabel } from '../../components/QuotaResetLabel';
 import { collectQuotaRowInstants, pickUrgentRowId } from '../../resetSchedule';
 import type { QuotaBodyProps } from '../../types';
 import styles from './ClaudeCredits.module.scss';
 import { ClaudeUsageDetails } from './ClaudeUsageDetails';
 import { ClaudeWeekBreakdown } from './ClaudeWeekBreakdown';
+import { CLAUDE_SESSION_WINDOW_ID, ClaudeWindowMeter } from './ClaudeWindowMeter';
 import { formatResetDate, formatUsd } from './format';
 
 export const CLAUDE_USAGE_SETTINGS_URL = 'https://claude.ai/settings/usage';
@@ -36,8 +34,14 @@ export function ClaudeQuotaBody({
   const { t, i18n } = useTranslation();
   const now = useNow();
   const soonestRowId = useMemo(
-    () => pickUrgentRowId(collectQuotaRowInstants('claude', quota), now),
-    [quota, now]
+    () =>
+      pickUrgentRowId(
+        collectQuotaRowInstants('claude', quota).filter(
+          ({ rowId }) => expanded || rowId !== CLAUDE_SESSION_WINDOW_ID
+        ),
+        now
+      ),
+    [quota, now, expanded]
   );
   const windows = quota.windows ?? [];
   const credits = quota.credits ?? null;
@@ -78,51 +82,22 @@ export function ClaudeQuotaBody({
     return <div className={classes.quotaMessage}>{t('claude_quota.empty_windows')}</div>;
   }
 
-  const renderMeter = (window: ClaudeQuotaWindow, index: number) => {
-    const used = window.usedPercent;
-    const clampedUsed = used === null ? null : Math.max(0, Math.min(100, used));
-    const remaining = clampedUsed === null ? null : Math.max(0, Math.min(100, 100 - clampedUsed));
-    const percentLabel =
-      remaining === null
-        ? '--'
-        : t('quota_management.percent_left', { percent: Math.round(remaining) });
-    const windowLabel = window.labelKey ? t(window.labelKey) : window.label;
-    const resetDisplay = buildResetDisplay(
-      window.resetLabel,
-      window.resetAtMs,
-      now,
-      i18n.resolvedLanguage
-    );
-    const soon = window.id === soonestRowId;
-
-    return (
-      <div
-        key={window.id}
-        className={classes.quotaRow}
-        data-quota-window={expanded ? undefined : window.id}
-        title={soon ? t('quota_management.soonest_row_hint') : undefined}
-      >
-        <div className={classes.quotaRowHeader}>
-          <span className={classes.quotaModel}>{windowLabel}</span>
-          <div className={classes.quotaMeta}>
-            <span className={classes.quotaPercent}>{percentLabel}</span>
-            {window.locked ? (
-              <span className={classes.quotaReset}>{t('claude_quota.locked_reset')}</span>
-            ) : resetDisplay ? (
-              <QuotaResetLabel display={resetDisplay} classes={classes} soon={soon} verb="resets" />
-            ) : (
-              <span className={classes.quotaReset}>{t('quota_management.no_reset_pending')}</span>
-            )}
-          </div>
-        </div>
-        <QuotaMeter percent={remaining} classes={classes} index={index} />
-      </div>
-    );
-  };
+  const renderMeter = (window: ClaudeQuotaWindow, index: number) => (
+    <ClaudeWindowMeter
+      key={window.id}
+      window={window}
+      classes={classes}
+      now={now}
+      soon={window.id === soonestRowId}
+      index={index}
+    />
+  );
 
   if (!expanded) {
     const primary = windows.filter((window) => PRIMARY_WINDOW_IDS.has(window.id));
-    const additional = windows.filter((window) => !PRIMARY_WINDOW_IDS.has(window.id));
+    const additional = windows.filter(
+      ({ id }) => id !== CLAUDE_SESSION_WINDOW_ID && !PRIMARY_WINDOW_IDS.has(id)
+    );
 
     return (
       <div className={styles.ribbon}>

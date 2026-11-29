@@ -2,8 +2,8 @@
  * Claude details drawer: the explanatory layer behind a ribbon.
  *
  * Sections, left to right: the account (plan, credits, allowances, the file),
- * billing when it is in the way, free reset grants, and the week by surface.
- * Every fact is a label / value row; nothing here repeats the meters above.
+ * billing when it is in the way, free reset grants, and the week by surface
+ * with the five-hour meter when the provider reports it.
  */
 
 import { useTranslation } from 'react-i18next';
@@ -21,8 +21,10 @@ import {
 } from '../../components/FactSheet';
 import { QuotaResetLabel } from '../../components/QuotaResetLabel';
 import type { QuotaDetailsProps } from '../types';
+import { collectQuotaRowInstants, pickUrgentRowId } from '../../resetSchedule';
 import { ClaudeResetGrantDetails } from './ClaudeResetGrantDetails';
 import { ClaudeWeekBreakdown } from './ClaudeWeekBreakdown';
+import { CLAUDE_SESSION_WINDOW_ID, ClaudeWindowMeter } from './ClaudeWindowMeter';
 import { resolveQuotaRenewal } from '../../renewal';
 import { CLAUDE_BILLING_URL, CLAUDE_USAGE_SETTINGS_URL } from './ClaudeQuotaBody';
 import { planValueClassForTier, resolveClaudeCardTier } from '../../cardTier';
@@ -32,6 +34,7 @@ import {
   formatResetDate,
   formatUsd,
 } from './format';
+import styles from './ClaudeCredits.module.scss';
 
 export interface ClaudeDetailsExtras {
   grants: readonly AnthropicResetGrant[];
@@ -56,6 +59,7 @@ export function ClaudeDetails({
   const hasGrants = extras.grants.some((grant) => grant.resetsLeft > 0);
   const weekUsed =
     (quota.windows ?? []).find((window) => window.id === 'seven-day')?.usedPercent ?? null;
+  const sessionWindow = quota.windows?.find(({ id }) => id === CLAUDE_SESSION_WINDOW_ID);
   const credits = quota.credits ?? null;
   const creditsKnown = credits !== null && credits.status !== 'unknown';
   const unavailable = <FactPill>{t('quota_management.unavailable')}</FactPill>;
@@ -294,6 +298,18 @@ export function ClaudeDetails({
       >
         {quota.breakdown && (
           <ClaudeWeekBreakdown breakdown={quota.breakdown} classes={classes} bare />
+        )}
+        {sessionWindow && (
+          <div className={styles.sessionMeter}>
+            <ClaudeWindowMeter
+              window={sessionWindow}
+              classes={classes}
+              now={now}
+              soon={
+                pickUrgentRowId(collectQuotaRowInstants('claude', quota), now) === sessionWindow.id
+              }
+            />
+          </div>
         )}
       </FactSection>
     </FactSheet>
