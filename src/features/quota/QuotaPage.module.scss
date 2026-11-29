@@ -151,6 +151,54 @@
   gap: 8px;
 }
 
+.attentionToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: $text-dense;
+  line-height: $lh-dense;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--panel-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  > svg {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    color: var(--ink-faint);
+  }
+
+  &[aria-expanded='true'] > svg {
+    transform: rotate(180deg);
+  }
+}
+
+.attentionCount {
+  color: var(--ink-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.attentionRows:not([hidden]) {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
 @media (min-width: 1501px) {
   .cardGrid {
     display: grid;
@@ -158,8 +206,14 @@
     column-gap: 24px;
   }
 
-  .cardGrid > article {
+  .cardGrid > *,
+  .attentionRows > article {
     grid-column: 1 / -1;
+  }
+
+  .cardGrid > article,
+  .attentionRows,
+  .attentionRows > article {
     grid-template-columns: subgrid;
   }
 }

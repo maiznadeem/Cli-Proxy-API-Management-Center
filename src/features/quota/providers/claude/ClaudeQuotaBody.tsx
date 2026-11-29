@@ -24,7 +24,7 @@ import { formatResetDate, formatUsd } from './format';
 export const CLAUDE_USAGE_SETTINGS_URL = 'https://claude.ai/settings/usage';
 export const CLAUDE_BILLING_URL = 'https://claude.ai/settings/billing';
 
-const PRIMARY_WINDOW_IDS = new Set(['five-hour', 'seven-day', 'seven-day-fable']);
+const PRIMARY_WINDOW_IDS = new Set(['seven-day', 'seven-day-fable']);
 
 export function ClaudeQuotaBody({
   quota,

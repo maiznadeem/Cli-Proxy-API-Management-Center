@@ -157,21 +157,20 @@
   }
 }
 
-// Keep the same slots across accounts when all three meters can fit.
-@container claude-meters (min-width: 528px) {
-  .primaryMeters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+// Keep weekly limits aligned; additional meters use the same widths below them.
+@container claude-meters (min-width: 344px) {
+  .ribbonMeters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    > [data-quota-window='five-hour'] {
+  .primaryMeters {
+
+    > [data-quota-window='seven-day'] {
       grid-column: 1;
     }
 
-    > [data-quota-window='seven-day'] {
-      grid-column: 2;
-    }
-
     > [data-quota-window='seven-day-fable'] {
-      grid-column: 3;
+      grid-column: 2;
     }
 
     > * {

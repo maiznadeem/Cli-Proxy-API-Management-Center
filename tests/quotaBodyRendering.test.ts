@@ -63,6 +63,27 @@ describe('collapsed bodies', () => {
     expect(markup).not.toContain('data-quota-window="five-hour"');
   });
 
+  test('Claude places the five-hour meter after both weekly meters in the collapsed row', () => {
+    const windows = [
+      { id: 'five-hour', label: '5-hour limit', usedPercent: 15, resetLabel: '' },
+      { id: 'seven-day', label: 'Weekly limit', usedPercent: 20, resetLabel: '' },
+      { id: 'seven-day-fable', label: 'Weekly Fable limit', usedPercent: 50, resetLabel: '' },
+    ];
+    const markup = renderToStaticMarkup(
+      createElement(ClaudeQuotaBody, {
+        quota: { status: 'success', windows },
+        classes,
+        expanded: false,
+      })
+    );
+    expect(markup.indexOf('data-quota-window="seven-day"')).toBeLessThan(
+      markup.indexOf('data-quota-window="seven-day-fable"')
+    );
+    expect(markup.indexOf('data-quota-window="seven-day-fable"')).toBeLessThan(
+      markup.indexOf('data-quota-window="five-hour"')
+    );
+  });
+
   test('Claude keeps the meters and the billing pill, drops plan, credits and breakdown', () => {
     const quota: ClaudeQuotaState = {
       status: 'success',

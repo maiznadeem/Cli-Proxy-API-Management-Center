@@ -8,13 +8,12 @@
  * - useHeaderRefresh 单槽位：本页唯一注册者，全局刷新 = 重取文件列表。
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { authFilesApi } from '@/services/api';
 import { Button } from '@/components/ui/Button';
-import { Collapsible } from '@/components/ui/Collapsible/Collapsible';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { IconSearch, IconX } from '@/components/ui/icons';
+import { IconChevronDown, IconSearch, IconX } from '@/components/ui/icons';
 import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useHeaderRefresh } from '@/hooks/useHeaderRefresh';
@@ -83,6 +82,7 @@ export function QuotaPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
   const [attentionOpen, setAttentionOpen] = useState(false);
+  const attentionId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const disableControls = connectionStatus !== 'connected';
@@ -469,21 +469,6 @@ export function QuotaPage() {
           </div>
         )}
 
-        {!loading && attentionEntries.length > 0 && (
-          <Collapsible
-            label={t('quota_management.attention_title')}
-            hint={attentionEntries.length}
-            open={attentionOpen}
-            onToggle={(event) => setAttentionOpen(event.currentTarget.open)}
-          >
-            {attentionOpen && (
-              <div className={`${styles.grid} ${styles.cardGrid}`}>
-                {attentionEntries.map((entry) => renderCard(entry))}
-              </div>
-            )}
-          </Collapsible>
-        )}
-
         {loading ? (
           <div className={styles.grid} aria-hidden="true">
             {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
@@ -518,11 +503,29 @@ export function QuotaPage() {
               )
             }
           />
-        ) : pageItems.length > 0 ? (
+        ) : (
           <div className={`${styles.grid} ${styles.cardGrid}`}>
+            {attentionEntries.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className={styles.attentionToggle}
+                  aria-expanded={attentionOpen}
+                  aria-controls={attentionId}
+                  onClick={() => setAttentionOpen((open) => !open)}
+                >
+                  {t('quota_management.attention_title')}
+                  <span className={styles.attentionCount}>{attentionEntries.length}</span>
+                  <IconChevronDown size={16} aria-hidden="true" />
+                </button>
+                <div id={attentionId} className={styles.attentionRows} hidden={!attentionOpen}>
+                  {attentionOpen && attentionEntries.map((entry) => renderCard(entry))}
+                </div>
+              </>
+            )}
             {pageItems.map((entry, index) => renderCard(entry, index))}
           </div>
-        ) : null}
+        )}
 
         {!loading && primaryEntries.length > QUOTA_PAGE_SIZE && (
           <div className={styles.pagination}>

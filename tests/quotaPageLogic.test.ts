@@ -53,14 +53,14 @@ describe('accounts needing attention', () => {
     expect(getQuotaAttentionReason(claude, { status: 'error', errorStatus: 503 })).toBeUndefined();
   });
 
-  test('keeps a subscription that needs renewal in its section until a fresh result resolves it', () => {
+  test('keeps active access in the main list, including a subscription with auto-renew off', () => {
     for (const access of ['ending', 'past_due', 'inactive', 'active'] as const) {
       const quota: ClaudeQuotaState = {
         status: 'success',
         windows: [{ id: 'seven-day', label: 'Weekly limit', usedPercent: 100, resetLabel: '' }],
         billing: { access, subscriptionStatus: null, invoiceUrl: null },
       };
-      const expected = access === 'active' ? undefined : 'subscription';
+      const expected = access === 'past_due' || access === 'inactive' ? 'subscription' : undefined;
       expect(getQuotaAttentionReason(claude, quota)).toBe(expected);
       const loading = buildQuotaLoadingState(QUOTA_ADAPTERS.claude, claude.file, quota);
       expect(getQuotaAttentionReason(claude, loading)).toBe(expected);

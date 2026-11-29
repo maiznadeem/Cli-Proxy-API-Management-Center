@@ -51,8 +51,7 @@ export function getQuotaAttentionReason(
   }
   if (entry.type === 'claude' && quota?.status === 'success') {
     const access = (quota as ClaudeQuotaState).billing?.access;
-    if (access === 'ending' || access === 'past_due' || access === 'inactive')
-      return 'subscription';
+    if (access === 'past_due' || access === 'inactive') return 'subscription';
   }
   return undefined;
 }
