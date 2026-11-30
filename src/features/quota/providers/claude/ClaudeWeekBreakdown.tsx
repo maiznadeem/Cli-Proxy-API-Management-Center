@@ -2,6 +2,7 @@
  * Week by surface: one stacked bar on the 7-day limit's 0..100 scale, split by
  * where the usage came from (Claude Code, chats, Cowork). The bar fills as far
  * as the 7-day meter is spent; the legend gives each surface's share of that.
+ * Each surface keeps one colour everywhere, keyed by surface, never by rank.
  * Answers "who ate the week"; the capacity meter beside it answers "how much is left".
  */
 
@@ -37,9 +38,9 @@ export function ClaudeWeekBreakdown({
     <div className={bare ? `${styles.breakdown} ${styles.breakdownBare}` : styles.breakdown}>
       {!bare && <span className={`${classes.quotaModel} ${styles.breakdownTitle}`}>{title}</span>}
       <ul className={styles.legend}>
-        {breakdown.rows.map((row, rank) => (
+        {breakdown.rows.map((row) => (
           <li key={row.key} className={styles.legendItem}>
-            <span className={styles.swatch} data-rank={Math.min(rank, 3)} aria-hidden="true" />
+            <span className={styles.swatch} data-surface={row.key} aria-hidden="true" />
             <span>{row.label}</span>
             <span className={styles.legendValue}>{Math.round(row.percent)}%</span>
           </li>
@@ -52,11 +53,11 @@ export function ClaudeWeekBreakdown({
         )}
       </ul>
       <div className={styles.stack} role="img" aria-label={`${title}: ${summary}`}>
-        {breakdown.rows.map((row, rank) => (
+        {breakdown.rows.map((row) => (
           <span
             key={row.key}
             className={styles.segment}
-            data-rank={Math.min(rank, 3)}
+            data-surface={row.key}
             style={{ width: `${widthOf(row.percent)}%` }}
             title={`${row.label} ${Math.round(row.percent)}%`}
           />

@@ -225,7 +225,7 @@
 
 .segment {
   height: 100%;
-  background: color-mix(in srgb, var(--ink) var(--segment-ink, 60%), transparent);
+  background: var(--segment-color, var(--surface-other));
   transition: width var(--dur-meter) var(--ease-standard);
 
   & + & {
@@ -233,20 +233,20 @@
   }
 }
 
-.segment[data-rank='0'] {
-  --segment-ink: 78%;
+/* Each surface keeps its own hue on every account; unknown surfaces fall back to grey. */
+.segment[data-surface='claude_code'],
+.swatch[data-surface='claude_code'] {
+  --segment-color: var(--surface-code);
 }
 
-.segment[data-rank='1'] {
-  --segment-ink: 52%;
+.segment[data-surface='cowork'],
+.swatch[data-surface='cowork'] {
+  --segment-color: var(--surface-cowork);
 }
 
-.segment[data-rank='2'] {
-  --segment-ink: 34%;
-}
-
-.segment[data-rank='3'] {
-  --segment-ink: 22%;
+.segment[data-surface='chat'],
+.swatch[data-surface='chat'] {
+  --segment-color: var(--surface-chat);
 }
 
 .legend {
@@ -274,23 +274,7 @@
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) var(--segment-ink, 60%), transparent);
-}
-
-.swatch[data-rank='0'] {
-  --segment-ink: 78%;
-}
-
-.swatch[data-rank='1'] {
-  --segment-ink: 52%;
-}
-
-.swatch[data-rank='2'] {
-  --segment-ink: 34%;
-}
-
-.swatch[data-rank='3'] {
-  --segment-ink: 22%;
+  background: var(--segment-color, var(--surface-other));
 }
 
 .swatchUnused {

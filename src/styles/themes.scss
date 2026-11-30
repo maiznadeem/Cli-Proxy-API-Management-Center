@@ -36,6 +36,13 @@
   --cap-depleted: #f26b5e;
   --cap-track: color-mix(in srgb, var(--ink) 10%, transparent);
 
+  // Usage surfaces: one fixed hue per surface so Code and Cowork read the same on every row.
+  // Kept clear of the capacity green, amber and red.
+  --surface-code: #6aa8ff;
+  --surface-cowork: #d58cf5;
+  --surface-chat: #4cc9d9;
+  --surface-other: color-mix(in srgb, var(--ink) 40%, transparent);
+
   // Glass
   --glass-blur: 12px;
   --glass-backdrop-filter: blur(var(--glass-blur));
@@ -183,6 +190,9 @@
   --cap-plenty: #1fa971;
   --cap-watch: #c9890f;
   --cap-depleted: #d94f42;
+  --surface-code: #2f6fe0;
+  --surface-cowork: #a24fd1;
+  --surface-chat: #1395a8;
   --panel-raised: #ffffff;
   --floating-surface: #ffffff;
 }
@@ -219,6 +229,9 @@
   --cap-plenty: #1fa971;
   --cap-watch: #c9890f;
   --cap-depleted: #d94f42;
+  --surface-code: #2f6fe0;
+  --surface-cowork: #a24fd1;
+  --surface-chat: #1395a8;
   --floating-surface: #ffffff;
 }
 
