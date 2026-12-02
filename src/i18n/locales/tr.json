@@ -127,7 +127,8 @@
     "logs": "Günlük Görüntüleyici",
     "system_info": "Yönetim Merkezi Bilgisi",
     "plugin_store": "Eklenti Mağazası",
-    "usage": "Kullanım"
+    "usage": "Kullanım",
+    "installed": "Yüklü"
   },
   "nav_groups": {
     "operate": "İşlet",
@@ -149,7 +150,8 @@
     "logs": "İstek İzleme",
     "config_management": "Ağ Geçidi Yapılandırması",
     "system_info": "Çalışma Zamanı ve Tanılama",
-    "usage": "Token'lar ve tahmini maliyet"
+    "usage": "Token'lar ve tahmini maliyet",
+    "installed": "Bu bilgisayardaki ajan araçları"
   },
   "dashboard": {
     "success_rate": "Başarı Oranı",
@@ -2725,5 +2727,222 @@
     "pricing_remove_row": "Satırı kaldır",
     "pricing_reset": "Varsayılanlara sıfırla",
     "pricing_invalid": "Her oran 0 veya daha büyük bir sayı olmalıdır. Düzeltilene kadar değişiklikler kaydedilmez."
+  },
+  "installed": {
+    "title": "Yüklü",
+    "scanned_at": "Taranma: {{time}}",
+    "scan_duration": "Tarama {{ms}} ms sürdü",
+    "refresh": "Yenile",
+    "refresh_hint": "Bu bilgisayarı yeniden tara ve 60 saniyelik önbelleği atla",
+    "view_label": "Görünüm",
+    "counts_label": "Türe göre öğeler",
+    "problems": "Sorunlar",
+    "problems_label": "Bulunan sorunlar",
+    "problems_none": "Sorun bulunamadı.",
+    "tree_label": "Yüklü araçlar",
+    "items": "Öğe: {{total}}",
+    "unavailable": "Kullanılamıyor",
+    "none": "Yok",
+    "loading": "Yüklü envanter yükleniyor",
+    "disconnected": "Nelerin yüklü olduğunu görmek için proxy’ye bağlanın.",
+    "unsupported": "Bu proxy sürümünde henüz yüklü envanteri yok. Bu sayfayı kullanmak için proxy’yi güncelleyin.",
+    "load_error": "Yüklü envanter okunamadı: {{message}}",
+    "retry": "Tekrar dene",
+    "empty_title": "Hiçbir şey bulunamadı",
+    "empty_desc": "Tarama bu bilgisayarda ajan aracı bulamadı.",
+    "select_title": "Bir öğe seçin",
+    "select_desc": "Nereden geldiğini ve nerede yüklendiğini görmek için ağaçtan bir öğe seçin.",
+    "breadcrumb_label": "Kaynak yolu",
+    "flags_label": "İşaretler",
+    "offered_offered": "Sunulan: {{total}}",
+    "offered_installed": "Yüklü: {{total}}",
+    "offered_search": "Katalogda ara…",
+    "offered_search_label": "Pazar yeri kataloğunda ara",
+    "offered_empty": "Bu pazar yeri hiç eklenti listelemiyor.",
+    "no_matches": "Aramayla eşleşen bir şey yok.",
+    "search_clear": "Aramayı temizle",
+    "pager_label": "Katalog sayfaları",
+    "pager_prev": "Önceki",
+    "pager_next": "Sonraki",
+    "pager_position": "Sayfa {{page}} / {{pages}} · {{total}} sonuç",
+    "catalog_label": "Katalog: {{type}}",
+    "catalog_search": "Ara: {{type}}…",
+    "catalog_search_label": "Katalogda ara",
+    "catalog_empty": "Bulunamadı: {{type}}",
+    "catalog_showing": "{{total}} içinden {{shown}} gösteriliyor",
+    "catalog_more": "Daha fazla göster",
+    "dots_legend": "Noktalar: Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "Harita",
+      "catalog": "Katalog"
+    },
+    "groups": {
+      "marketplaces": "GitHub pazar yerleri",
+      "sync": "claude.ai eşitlemesi",
+      "local": "Yerel yapılandırma",
+      "not_installed": "Yüklü olmayan uygulamalar"
+    },
+    "levels": {
+      "bad": "Hata",
+      "warn": "Uyarı",
+      "info": "Not"
+    },
+    "sections": {
+      "brings_in": "Beraberinde getirdiği her şey",
+      "where_loads": "Nerede yüklenir",
+      "facts": "Bilgiler",
+      "also_set_up": "Ayrıca şu şekilde kurulu",
+      "offered": "Pazar yeri kataloğu"
+    },
+    "load_state": {
+      "on": "Yüklenir",
+      "off": "Engellendi",
+      "na": "Uygulanamaz"
+    },
+    "values": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "default": "Varsayılan",
+      "yes": "Evet",
+      "no": "Hayır",
+      "tokens": "Çağrıldığında ~{{tokens}} token"
+    },
+    "status": {
+      "installed": "Yüklü",
+      "available": "Kullanılabilir"
+    },
+    "columns": {
+      "name": "Ad",
+      "kind": "Tür",
+      "comes_from": "Geldiği yer",
+      "provided_by": "Sağlayan",
+      "loads_in": "Yüklendiği yer",
+      "about": "Hakkında",
+      "version": "Sürüm",
+      "contents": "İçerik",
+      "transport": "Aktarım",
+      "target": "Hedef",
+      "event": "Olay",
+      "matcher": "Eşleştirici",
+      "model": "Model",
+      "context": "Bağlam maliyeti",
+      "plugin": "Eklenti",
+      "category": "Kategori",
+      "status": "Durum"
+    },
+    "types": {
+      "source": "Kaynak",
+      "marketplace": "Pazar yeri",
+      "plugin": "Eklenti",
+      "skill": "Beceri",
+      "agent": "Ajan",
+      "command": "Komut",
+      "hook": "Hook",
+      "mcp": "MCP sunucusu",
+      "extension": "Uzantı"
+    },
+    "types_plural": {
+      "source": "Kaynaklar",
+      "marketplace": "Pazar yerleri",
+      "plugin": "Eklentiler",
+      "skill": "Beceriler",
+      "agent": "Ajanlar",
+      "command": "Komutlar",
+      "hook": "Hook’lar",
+      "mcp": "MCP sunucuları",
+      "extension": "Uzantılar"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "settings.json içinde etkin",
+      "disabled_in_settings": "settings.json içinde devre dışı",
+      "disabled_by_t3_override": "T3 geçersiz kılma dosyasıyla kapatıldı",
+      "inherited_from_settings": "settings.json’dan devralındı",
+      "skill_override_off": "Beceri bir geçersiz kılmayla kapatıldı",
+      "personal_skill_folder": "Kişisel beceri klasörü",
+      "sync_disabled_in_t3": "T3’te claude.ai eşitlemesi kapalı",
+      "synced_from_claude_ai": "claude.ai’dan eşitlendi",
+      "provisioned_by_org": "Kuruluşunuz tarafından sağlandı",
+      "user_mcp_config": "Kullanıcı MCP yapılandırması",
+      "project_mcp_config": "Proje MCP yapılandırması",
+      "desktop_config": "Claude Desktop yapılandırması",
+      "desktop_extension": "Claude Desktop uzantısı",
+      "desktop_no_code_plugins": "Claude Desktop, Claude Code eklentilerini yüklemez",
+      "codex_config": "Codex yapılandırması",
+      "vscode_config": "VS Code yapılandırması",
+      "cursor_config": "Cursor yapılandırması"
+    },
+    "facts": {
+      "version": "Sürüm",
+      "commit": "Commit",
+      "scope": "Kapsam",
+      "author": "Yazar",
+      "owner": "Sahip",
+      "marketplace": "Pazar yeri",
+      "repository": "Depo",
+      "installed_at": "Yüklenme",
+      "updated_at": "Güncellenme",
+      "last_refreshed": "Son yenileme",
+      "auto_update": "Otomatik güncelleme",
+      "bytes": "Diskte",
+      "path": "Yol",
+      "context_tokens": "Bağlam maliyeti",
+      "model": "Model",
+      "transport": "Aktarım",
+      "target": "Hedef",
+      "env_keys": "Ortam değişkenleri (yalnızca adlar)",
+      "secrets_masked": "Gizlenen sırlar",
+      "event": "Olay",
+      "matcher": "Eşleştirici",
+      "runs": "Çalıştırma",
+      "defined_in": "Tanımlandığı yer",
+      "organization": "Kuruluş",
+      "user": "Kullanıcı",
+      "account_email": "Hesap",
+      "stale_copies": "Eski kopyalar",
+      "copies": "Kopyalar",
+      "offered_count": "Sunulan",
+      "installed_count": "Yüklü"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "Ağır pazar yeri",
+        "body": "Diskte {{size}} yer kaplıyor."
+      },
+      "duplicate": {
+        "title": "Birden fazla kez kurulu",
+        "body": "{{total}} kez kurulu"
+      },
+      "stale_sync_copies": {
+        "title": "Eski eşitlenmiş kopyalar",
+        "body": "Yerine geçilen ~gN klasörleri: {{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "Geçersiz MCP girdisi",
+        "body": "Sunucuda ne komut ne de URL var."
+      }
+    },
+    "scopes": {
+      "user": "Kullanıcı",
+      "project": "Proje",
+      "local": "Yerel",
+      "managed": "Yönetilen"
+    },
+    "source_kinds": {
+      "github": "GitHub deposu",
+      "claude_ai_sync": "claude.ai eşitlemesi",
+      "folder": "Klasör",
+      "config_file": "Yapılandırma dosyası",
+      "app_config": "Uygulama yapılandırması"
+    }
   }
 }

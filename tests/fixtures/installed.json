@@ -1,0 +1,3456 @@
+{
+ "generated_at": "2026-12-02T20:01:30+05:00",
+ "scan_ms": 840,
+ "apps": [
+  {
+   "id": "claude_code",
+   "installed": true,
+   "config_path": "C:\\Users\\example\\.claude"
+  },
+  {
+   "id": "t3",
+   "installed": true,
+   "config_path": "C:\\Users\\example\\.t3\\userdata"
+  },
+  {
+   "id": "desktop",
+   "installed": true,
+   "config_path": "%APPDATA%\\Claude"
+  },
+  {
+   "id": "codex",
+   "installed": true,
+   "config_path": "C:\\Users\\example\\.codex"
+  },
+  {
+   "id": "vscode",
+   "installed": false,
+   "config_path": ""
+  },
+  {
+   "id": "cursor",
+   "installed": false,
+   "config_path": ""
+  },
+  {
+   "id": "gemini",
+   "installed": false,
+   "config_path": ""
+  },
+  {
+   "id": "opencode",
+   "installed": false,
+   "config_path": ""
+  }
+ ],
+ "nodes": [
+  {
+   "id": "src:anthropics/claude-plugins-official",
+   "type": "source",
+   "name": "anthropics/claude-plugins-official",
+   "group": "marketplaces",
+   "source_kind": "github",
+   "facts": {
+    "repository": "anthropics/claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "mk:claude-plugins-official",
+   "type": "marketplace",
+   "name": "claude-plugins-official",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "facts": {
+    "owner": "Anthropic",
+    "repository": "anthropics/claude-plugins-official",
+    "last_refreshed": "2026-12-02T14:57:00Z",
+    "auto_update": null,
+    "bytes": 19713228,
+    "path": "C:\\Users\\example\\.claude\\plugins\\marketplaces\\claude-plugins-official",
+    "offered_count": 316,
+    "installed_count": 17
+   },
+   "flags": [],
+   "offered": [
+    {
+     "name": "claude-code-setup",
+     "description": "Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "claude-md-management",
+     "description": "Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "code-review",
+     "description": "Automated code review for pull requests using multiple specialized agents with confidence-based scoring to filter false positives",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "code-simplifier",
+     "description": "Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality. Focuses on recently modified code.",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "csharp-lsp",
+     "description": "C# language server for code intelligence",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "feature-dev",
+     "description": "Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "figma",
+     "description": "Figma design platform integration. Access design files, extract component information, read design tokens, and translate designs into code. Bridge the gap betwe",
+     "category": "design",
+     "installed": true
+    },
+    {
+     "name": "frontend-design",
+     "description": "Create distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code that avoids generic AI aesthetics.",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "microsoft-docs",
+     "description": "Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "playwright",
+     "description": "Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and ",
+     "category": "testing",
+     "installed": true
+    },
+    {
+     "name": "pr-review-toolkit",
+     "description": "Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "pyright-lsp",
+     "description": "Python language server (Pyright) for type checking and code intelligence",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "security-guidance",
+     "description": "Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injecti",
+     "category": "security",
+     "installed": true
+    },
+    {
+     "name": "skill-creator",
+     "description": "Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing sk",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "slack",
+     "description": "Slack workspace integration. Search messages, access channels, read threads, and stay connected with your team's communications while coding. Find relevant disc",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "superpowers",
+     "description": "Superpowers teaches Claude brainstorming, subagent driven development with built in code review, systematic debugging, and red/green TDD. Additionally, it teach",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "typescript-lsp",
+     "description": "TypeScript/JavaScript language server for enhanced code intelligence",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "42crunch-api-security-testing",
+     "description": "Automate API security directly in Claude Code with 42Crunch - automatically audit OpenAPI specs, detect vulnerabilities aligned with OWASP API Security risks (i",
+     "category": "security",
+     "installed": false
+    },
+    {
+     "name": "activecampaign",
+     "description": "Marketing automation, CRM, and email marketing powered by ActiveCampaign. Manage contacts, campaigns, automations, deals, and get AI-powered marketing insights ",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "adobe-for-creativity",
+     "description": "Harness Adobe's creative AI-powered tools to edit images, automate design workflows, and bring creative visions to life — from background removal to vectorizati",
+     "category": "design",
+     "installed": false
+    },
+    {
+     "name": "agent-sdk-dev",
+     "description": "Development kit for working with the Claude Agent SDK",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "agentforce-adlc",
+     "description": "Agentforce Agent Development Life Cycle — author, discover, scaffold, deploy, test, and optimize .agent files",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "ai-plugins",
+     "description": "Set up endorctl and use Endor Labs to scan, prioritize, and fix security risks across your software supply chain",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "aikido",
+     "description": "Aikido Security scanning for Claude Code — SAST, secrets, and IaC vulnerability detection powered by the Aikido MCP server.",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "airtable",
+     "description": "Airtable is the database and operations layer for your agents — whether running product, marketing, sales, ops, HR, or a custom business app. It combines struct",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "airwallex-agentos",
+     "description": "Bring Airwallex's global financial infrastructure to Claude. Orchestrate actions across your account in plain language, e.g., set up invoices from a PO, onboard",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "aiven",
+     "description": "Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes.",
+     "category": "database",
+     "installed": false
+    },
+    {
+     "name": "alloydb",
+     "description": "Create, connect, and interact with an AlloyDB for PostgreSQL database and data.",
+     "category": "database",
+     "installed": false
+    },
+    {
+     "name": "alloydb-omni",
+     "description": "Create, connect, and interact with an AlloyDB Omni database and data.",
+     "category": "database",
+     "installed": false
+    },
+    {
+     "name": "altimate-code",
+     "description": "Delegates dbt and warehouse work to altimate-code, a specialized CLI agent with 100+ purpose-built data tools (SQL analysis, column-level lineage, dbt build/tes",
+     "category": "database",
+     "installed": false
+    },
+    {
+     "name": "amazon-location-service",
+     "description": "Guide developers through adding maps, places search, geocoding, routing, and other geospatial features with Amazon Location Service, including authentication se",
+     "category": "location",
+     "installed": false
+    },
+    {
+     "name": "amazon-selling-partner",
+     "description": "Connect your Amazon Seller Central account to Claude. Ask about sales, inventory, and listing performance and get recommendations grounded in your own data, the",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "amd-skills",
+     "description": "AMD's verified Agent Skills in one plugin: route image/audio through local AI on Ryzen AI, serve LLMs on AMD Instinct GPUs with vLLM, optimize inference through",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "amplitude",
+     "description": "Use Amplitude as an expert analyst — instrument Amplitude, discover product opportunities, analyze charts, create dashboards, manage experiments, and understand",
+     "category": "monitoring",
+     "installed": false
+    },
+    {
+     "name": "apollo",
+     "description": "Prospect, enrich leads, load outreach sequences, and query sales analytics with Apollo.io — one-click MCP server integration for Claude Code and Cowork.",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "apollo-skills",
+     "description": "Apollo GraphQL agent skills for Claude Code — Apollo Client, Server, Federation, Connectors, Router, Rover CLI, iOS, Kotlin, and the Apollo MCP server. Covers s",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "appwrite",
+     "description": "Appwrite tools for Claude Code, including SDK skills, Appwrite MCP servers, and deployment commands.",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "asana",
+     "description": "Asana project management integration. Connects Claude Code to Asana's V2 MCP server to create and manage tasks, search projects, update assignments, and track p",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "astronomer-data-agents",
+     "description": "Data engineering for Apache Airflow and Astronomer. Author DAGs with best practices, debug pipeline failures, trace data lineage, profile tables, migrate Airflo",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "atlan",
+     "description": "Atlan data catalog plugin for Claude Code. Search, explore, govern, and manage your data assets through natural language. Powered by the Atlan MCP server with s",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "atlassian",
+     "description": "Connect to Atlassian products including Jira and Confluence. Search and create issues, access documentation, manage sprints, and integrate your development work",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "atlassian-twg-cli",
+     "description": "Teamwork Graph CLI is Atlassian's agent-first interface to your entire work context: Jira issues, Confluence pages, Bitbucket PRs, along with your connected thi",
+     "category": "productivity",
+     "installed": false
+    },
+    {
+     "name": "atomic-agents",
+     "description": "Comprehensive development workflow for building AI agents with the Atomic Agents framework. Includes specialized agents for schema design, architecture planning",
+     "category": "development",
+     "installed": false
+    },
+    {
+     "name": "auth0",
+     "description": "Enterprise-grade auth, easy to implement. Add login, SSO, MFA, and access control to any app with framework-aware guidance.",
+     "category": "security",
+     "installed": false
+    },
+    {
+     "name": "aws-agents",
+     "description": "Build, deploy, and operate AI agents on AWS. Skills for scaffolding agents with Amazon Bedrock AgentCore, connecting tools, memory, policies, evaluation, debugg",
+     "category": "development",
+     "installed": false
+    }
+   ]
+  },
+  {
+   "id": "src:example-org/team-brain",
+   "type": "source",
+   "name": "example-org/team-brain",
+   "group": "marketplaces",
+   "source_kind": "github",
+   "facts": {
+    "repository": "example-org/team-brain"
+   },
+   "flags": []
+  },
+  {
+   "id": "mk:team-marketplace",
+   "type": "marketplace",
+   "name": "team-marketplace",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "facts": {
+    "owner": "Example Org",
+    "repository": "example-org/team-brain",
+    "last_refreshed": "2026-12-02T11:37:00Z",
+    "auto_update": false,
+    "bytes": 1044171980,
+    "path": "C:\\Users\\example\\.claude\\plugins\\marketplaces\\team-marketplace",
+    "offered_count": 18,
+    "installed_count": 4
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "heavy_marketplace",
+     "params": {
+      "bytes": 1044000000
+     }
+    }
+   ],
+   "offered": [
+    {
+     "name": "ai-recursive-document-cleanup",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": true
+    },
+    {
+     "name": "team-frequency-allocation",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": true
+    },
+    {
+     "name": "team-raptr",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": true
+    },
+    {
+     "name": "team-self-educate",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": true
+    },
+    {
+     "name": "ez-spectrum-skills",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-compaction-guard",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-converge",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-dev-workflow",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-file-naming",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-fleet-ops",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-floor-mode",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-guard-core",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-io-integrity",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-memory",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-rf-tools",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-session-guard",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-session-guardrails",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    },
+    {
+     "name": "team-team-attack",
+     "description": "Internal team tooling (description omitted).",
+     "category": "",
+     "installed": false
+    }
+   ]
+  },
+  {
+   "id": "src:example-user/toolkit",
+   "type": "source",
+   "name": "example-user/toolkit",
+   "group": "marketplaces",
+   "source_kind": "github",
+   "facts": {
+    "repository": "example-user/toolkit"
+   },
+   "flags": []
+  },
+  {
+   "id": "mk:toolkit",
+   "type": "marketplace",
+   "name": "toolkit",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "facts": {
+    "owner": "example-user",
+    "repository": "example-user/toolkit",
+    "last_refreshed": "2026-12-02T14:04:00Z",
+    "auto_update": null,
+    "bytes": 3250585,
+    "path": "C:\\Users\\example\\.claude\\plugins\\marketplaces\\toolkit",
+    "offered_count": 4,
+    "installed_count": 4
+   },
+   "flags": [],
+   "offered": [
+    {
+     "name": "coding-prefs",
+     "description": "Personal coding preferences: how code should be shaped, named and trimmed, and how large jobs are run, applied consistently across repos",
+     "category": "development",
+     "installed": true
+    },
+    {
+     "name": "outlook-attachments",
+     "description": "Outlook MCP server with the full Microsoft 365 connector tool set (mail, calendar, Teams, SharePoint/OneDrive, people), email with file attachments, and the off",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "personal-comms",
+     "description": "Messages sent from my own account (Slack, email, WhatsApp) written the way I write them: short, plain and direct, checked against my own limits",
+     "category": "productivity",
+     "installed": true
+    },
+    {
+     "name": "qoria-workflow",
+     "description": "Development workflow helpers: authoring, reviewing, merging and promoting pull requests, AWS secrets updates, and testing-video recording filed to Drive and Jir",
+     "category": "development",
+     "installed": true
+    }
+   ]
+  },
+  {
+   "id": "pl:frontend-design@claude-plugins-official",
+   "type": "plugin",
+   "name": "frontend-design",
+   "description": "Frontend design skill for UI/UX implementation",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.1.1",
+    "commit": "f8c5e7a1dc",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-10-28T00:00:00Z",
+    "bytes": 32768,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\frontend-design\\1.1.1"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:frontend-design@claude-plugins-official:frontend-design",
+   "type": "skill",
+   "name": "frontend-design",
+   "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 2340
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:superpowers@claude-plugins-official",
+   "type": "plugin",
+   "name": "superpowers",
+   "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "7.0.2",
+    "commit": "22f0b463e7",
+    "scope": "user",
+    "author": "Jesse Vincent",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-11-13T00:00:00Z",
+    "bytes": 1572864,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:superpowers@claude-plugins-official:brainstorming",
+   "type": "skill",
+   "name": "brainstorming",
+   "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 3797
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:superpowers@claude-plugins-official:diagnosing-superpowers",
+   "type": "skill",
+   "name": "diagnosing-superpowers",
+   "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 1730
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:superpowers@claude-plugins-official:dispatching-parallel-agents",
+   "type": "skill",
+   "name": "dispatching-parallel-agents",
+   "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 1513
+   },
+   "flags": []
+  },
+  {
+   "id": "hook:superpowers@claude-plugins-official:0",
+   "type": "hook",
+   "name": "SessionStart · startup|clear|compact",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "event": "SessionStart",
+    "matcher": "startup|clear|compact",
+    "runs": "command"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:code-review@claude-plugins-official",
+   "type": "plugin",
+   "name": "code-review",
+   "description": "Automated code review for pull requests using multiple specialized agents with confidence-based scoring",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.1",
+    "commit": "f8c5e7a1dc",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-10-28T00:00:00Z",
+    "bytes": 26624,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\code-review\\1.0.1"
+   },
+   "flags": []
+  },
+  {
+   "id": "command:code-review@claude-plugins-official:code-review",
+   "type": "command",
+   "name": "code-review",
+   "description": "Code review a pull request",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:code-simplifier@claude-plugins-official",
+   "type": "plugin",
+   "name": "code-simplifier",
+   "description": "Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "7f19a36438",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 15360,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\code-simplifier\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:code-simplifier@claude-plugins-official:code-simplifier",
+   "type": "agent",
+   "name": "code-simplifier",
+   "description": "Simplifies and refines code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "opus"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:playwright@claude-plugins-official",
+   "type": "plugin",
+   "name": "playwright",
+   "description": "Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "9555ab2ea7f8",
+    "commit": "9555ab2ea7",
+    "scope": "user",
+    "author": "Microsoft",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-12-02T00:00:00Z",
+    "bytes": 1024,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\playwright\\9555ab2ea7f8"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "playwright",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:playwright@claude-plugins-official:playwright",
+    "mcp:user:playwright-edge-example-example-org"
+   ]
+  },
+  {
+   "id": "mcp:playwright@claude-plugins-official:playwright",
+   "type": "mcp",
+   "name": "playwright",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "transport": "stdio",
+    "target": "npx @playwright/mcp@latest",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "playwright",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "pl:playwright@claude-plugins-official",
+    "mcp:user:playwright-edge-example-example-org"
+   ]
+  },
+  {
+   "id": "pl:skill-creator@claude-plugins-official",
+   "type": "plugin",
+   "name": "skill-creator",
+   "description": "Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing skill, run evals to test a skill, or benchmark skill performance with variance analysis.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "9555ab2ea7f8",
+    "commit": "9555ab2ea7",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-12-02T00:00:00Z",
+    "bytes": 237568,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\skill-creator\\9555ab2ea7f8"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:skill-creator@claude-plugins-official:skill-creator",
+   "type": "skill",
+   "name": "skill-creator",
+   "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 8246
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:feature-dev@claude-plugins-official",
+   "type": "plugin",
+   "name": "feature-dev",
+   "description": "Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.1",
+    "commit": "f8c5e7a1dc",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-10-28T00:00:00Z",
+    "bytes": 35840,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\feature-dev\\1.0.1"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:feature-dev@claude-plugins-official:code-architect",
+   "type": "agent",
+   "name": "code-architect",
+   "description": "Designs feature architectures by analyzing existing codebase patterns and conventions, then providing comprehensive implementation blueprints with specific files to create/modify, component designs, data flows, and build sequences",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "sonnet"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:feature-dev@claude-plugins-official:code-explorer",
+   "type": "agent",
+   "name": "code-explorer",
+   "description": "Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, understanding patterns and abstractions, and documenting dependencies to inform new development",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "sonnet"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:feature-dev@claude-plugins-official:code-reviewer",
+   "type": "agent",
+   "name": "code-reviewer",
+   "description": "Reviews code for bugs, logic errors, security vulnerabilities, code quality issues, and adherence to project conventions, using confidence-based filtering to report only high-priority issues that truly matter",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "sonnet"
+   },
+   "flags": []
+  },
+  {
+   "id": "command:feature-dev@claude-plugins-official:feature-dev",
+   "type": "command",
+   "name": "feature-dev",
+   "description": "Guided feature development with codebase understanding and architecture focus",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:claude-md-management@claude-plugins-official",
+   "type": "plugin",
+   "name": "claude-md-management",
+   "description": "Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "7f19a36438",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 1153433,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\claude-md-management\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:claude-md-management@claude-plugins-official:claude-md-improver",
+   "type": "skill",
+   "name": "claude-md-improver",
+   "description": "Audit and improve CLAUDE.md files in repositories. Use when user asks to check, audit, update, improve, or fix CLAUDE.md files. Scans for all CLAUDE.md files, evaluates quality against templates, outputs quality report, then makes targeted updates. Also use when the user mentions \"CLAUDE.md maintenance\" or \"project memory optimization\".",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 1507
+   },
+   "flags": []
+  },
+  {
+   "id": "command:claude-md-management@claude-plugins-official:revise-claude-md",
+   "type": "command",
+   "name": "revise-claude-md",
+   "description": "Update CLAUDE.md with learnings from this session",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:security-guidance@claude-plugins-official",
+   "type": "plugin",
+   "name": "security-guidance",
+   "description": "Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and 25+ other vulnerability classes.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "2.0.21",
+    "commit": "d586c3f10a",
+    "scope": "user",
+    "author": "David Dworken",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-11-20T00:00:00Z",
+    "bytes": 2202009,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\security-guidance\\2.0.21"
+   },
+   "flags": []
+  },
+  {
+   "id": "hook:security-guidance@claude-plugins-official:0",
+   "type": "hook",
+   "name": "SessionStart",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "event": "SessionStart",
+    "matcher": "all",
+    "runs": "command"
+   },
+   "flags": []
+  },
+  {
+   "id": "hook:security-guidance@claude-plugins-official:1",
+   "type": "hook",
+   "name": "UserPromptSubmit",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "event": "UserPromptSubmit",
+    "matcher": "all",
+    "runs": "command"
+   },
+   "flags": []
+  },
+  {
+   "id": "hook:security-guidance@claude-plugins-official:2",
+   "type": "hook",
+   "name": "PostToolUse · Edit|Write|MultiEdit|NotebookEdit",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "event": "PostToolUse",
+    "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+    "runs": "command"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:typescript-lsp@claude-plugins-official",
+   "type": "plugin",
+   "name": "typescript-lsp",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "7f19a36438",
+    "scope": "user",
+    "author": "—",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 12288,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\typescript-lsp\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:claude-code-setup@claude-plugins-official",
+   "type": "plugin",
+   "name": "claude-code-setup",
+   "description": "Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "7f19a36438",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 603136,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\claude-code-setup\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:claude-code-setup@claude-plugins-official:claude-automation-recommender",
+   "type": "skill",
+   "name": "claude-automation-recommender",
+   "description": "Analyze a codebase and recommend Claude Code automations (hooks, subagents, skills, plugins, MCP servers). Use when user asks for automation recommendations, wants to optimize their Claude Code setup, mentions improving Claude Code workflows, asks how to first set up Claude Code for a project, or wants to know what Claude Code features they should use.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 2744
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:figma@claude-plugins-official",
+   "type": "plugin",
+   "name": "figma",
+   "description": "Plugin that includes the Figma MCP server and Skills for common workflows",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "2.2.211",
+    "commit": "43a06ff173",
+    "scope": "user",
+    "author": "Figma",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-11-18T00:00:00Z",
+    "bytes": 3565158,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\figma\\2.2.211"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "figma",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:figma@claude-plugins-official:figma",
+    "ext:desktop:ant.dir.ant.figma.figma"
+   ]
+  },
+  {
+   "id": "skill:figma@claude-plugins-official:figma-3d-transforms",
+   "type": "skill",
+   "name": "figma-3d-transforms",
+   "description": "Add or edit 3D transforms — depth, perspective, z-axis rotation, tilt, isometric, and parallax looks that flat 2D rotation cannot express. Use whenever a request reaches into the third dimension — \"make it 3D\", \"add depth/perspective\", \"tilt/rotate it back\", \"z-plane\", \"isometric\", \"flip it like a card\", \"parallax\", \"vanishing point\", \"receding into the distance\", \"make it pop out\".",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 4000
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:figma@claude-plugins-official:figma-code-connect",
+   "type": "skill",
+   "name": "figma-code-connect",
+   "description": "Creates and maintains Figma Code Connect template files that map Figma components to code snippets. Use when the user mentions Code Connect, Figma component mapping, design-to-code translation, or asks to create/update .figma.ts or .figma.js files.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 6621
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:figma@claude-plugins-official:figma-code-workflows",
+   "type": "skill",
+   "name": "figma-code-workflows",
+   "description": "Import or upload local HTML or project files into Figma, choose editable Design frames, runnable Code Layers or standalone Code (also known as Make), and repair imported previews. Use only when the user explicitly names editable Design layers, a runnable Code Layer, or a standalone Code/Make file, or supplies a Figma file key/link as the import destination. Generic code or code-component requests ",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 1142
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:figma@claude-plugins-official:figma",
+   "type": "mcp",
+   "name": "figma",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "transport": "http",
+    "target": "https://mcp.figma.com/mcp",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "figma",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "pl:figma@claude-plugins-official",
+    "ext:desktop:ant.dir.ant.figma.figma"
+   ]
+  },
+  {
+   "id": "pl:pr-review-toolkit@claude-plugins-official",
+   "type": "plugin",
+   "name": "pr-review-toolkit",
+   "description": "Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.1",
+    "commit": "f8c5e7a1dc",
+    "scope": "user",
+    "author": "Anthropic",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-10-28T00:00:00Z",
+    "bytes": 55296,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\pr-review-toolkit\\1.0.1"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:pr-review-toolkit@claude-plugins-official:code-reviewer",
+   "type": "agent",
+   "name": "code-reviewer",
+   "description": "Use this agent when you need to review code for adherence to project guidelines, style guides, and best practices. This agent should be used proactively after writing or modifying code, especially before committing changes or creating pull requests. It will check for style violations, potential issu",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "opus"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:pr-review-toolkit@claude-plugins-official:code-simplifier",
+   "type": "agent",
+   "name": "code-simplifier",
+   "description": "|",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "opus"
+   },
+   "flags": []
+  },
+  {
+   "id": "agent:pr-review-toolkit@claude-plugins-official:comment-analyzer",
+   "type": "agent",
+   "name": "comment-analyzer",
+   "description": "Use this agent when you need to analyze code comments for accuracy, completeness, and long-term maintainability. This includes (1) after generating large documentation comments or docstrings, (2) before finalizing a pull request that adds or modifies comments, (3) when reviewing existing comments fo",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "model": "inherit"
+   },
+   "flags": []
+  },
+  {
+   "id": "command:pr-review-toolkit@claude-plugins-official:review-pr",
+   "type": "command",
+   "name": "review-pr",
+   "description": "Comprehensive PR review using specialized agents",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:pyright-lsp@claude-plugins-official",
+   "type": "plugin",
+   "name": "pyright-lsp",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "7f19a36438",
+    "scope": "user",
+    "author": "—",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 12288,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\pyright-lsp\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:slack@claude-plugins-official",
+   "type": "plugin",
+   "name": "slack",
+   "description": "Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.4.1",
+    "commit": "b073ebc2fc",
+    "scope": "user",
+    "author": "Slack",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-10-10T00:00:00Z",
+    "bytes": 221184,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\slack\\1.4.1"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "slack",
+      "count": 5
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:slack@claude-plugins-official:slack"
+   ]
+  },
+  {
+   "id": "skill:slack@claude-plugins-official:block-kit",
+   "type": "skill",
+   "name": "block-kit",
+   "description": "Use when a developer wants to build or validate Block Kit layouts for Slack messages, modals, or Home tabs: message layouts, modals/forms/dialogs, Home tab interfaces, interactive buttons or menus, or modifying existing Block Kit JSON. Also trigger on any Slack UI component (sections, actions, inputs, headers, alerts, tables, carousels), the words \"blocks\" or \"Block Kit Builder\", a request to prev",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 4546
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:slack@claude-plugins-official:create-slack-app",
+   "type": "skill",
+   "name": "create-slack-app",
+   "description": "Use when a developer wants to create, scaffold, or bootstrap a new Slack app or agent from scratch with the Slack CLI. Covers prerequisites, authentication, choosing a workspace to install into, and creating a project from a Bolt (JS or Python) template locally. Trigger on \"create a Slack app\", \"new Bolt app\", \"start a Slack agent\".",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 3122
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:slack@claude-plugins-official:slack-api",
+   "type": "skill",
+   "name": "slack-api",
+   "description": "Use when a developer asks which Slack Web API method does something, needs a method's OAuth scopes or token type, wants to call or test a family.method endpoint (chat.postMessage, conversations.history, users.info, views.open), is handling cursor pagination (next_cursor) or rate limits (tier/ratelimited/Retry-After), or is debugging errors like missing_scope, invalid_auth, or channel_not_found. Al",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 3296
+   },
+   "flags": []
+  },
+  {
+   "id": "command:slack@claude-plugins-official:channel-digest",
+   "type": "command",
+   "name": "channel-digest",
+   "description": "Get a digest of recent activity across multiple Slack channels",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "command:slack@claude-plugins-official:draft-announcement",
+   "type": "command",
+   "name": "draft-announcement",
+   "description": "Draft a well-formatted Slack announcement and save it as a draft",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "command:slack@claude-plugins-official:find-discussions",
+   "type": "command",
+   "name": "find-discussions",
+   "description": "Find discussions about a specific topic across Slack channels",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official"
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:slack@claude-plugins-official:slack",
+   "type": "mcp",
+   "name": "slack",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "transport": "http",
+    "target": "https://mcp.slack.com/mcp",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "slack",
+      "count": 5
+     }
+    }
+   ],
+   "dupes": [
+    "pl:slack@claude-plugins-official"
+   ]
+  },
+  {
+   "id": "pl:csharp-lsp@claude-plugins-official",
+   "type": "plugin",
+   "name": "csharp-lsp",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "1.0.0",
+    "commit": "—",
+    "scope": "user",
+    "author": "—",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 12288,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\csharp-lsp\\1.0.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:microsoft-docs@claude-plugins-official",
+   "type": "plugin",
+   "name": "microsoft-docs",
+   "description": "Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "version": "0.3.1",
+    "commit": "caa3d670bf",
+    "scope": "user",
+    "author": "Microsoft",
+    "installed_at": "2026-08-22T00:00:00Z",
+    "updated_at": "2026-08-22T00:00:00Z",
+    "bytes": 370688,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\microsoft-docs\\0.3.1"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "microsoft",
+      "count": 2
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:microsoft-docs@claude-plugins-official:microsoft-learn"
+   ]
+  },
+  {
+   "id": "skill:microsoft-docs@claude-plugins-official:microsoft-code-reference",
+   "type": "skill",
+   "name": "microsoft-code-reference",
+   "description": "Find working code samples, verify API signatures, and fix Microsoft SDK errors using official docs. Use whenever the user is writing, debugging, or reviewing code that touches any Microsoft SDK, .NET library, Azure client library, or Microsoft API—even if they don't ask for a \"reference.\" Catches hallucinated methods, wrong signatures, and deprecated patterns. If the task involves producing or fix",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 1075
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:microsoft-docs@claude-plugins-official:microsoft-docs",
+   "type": "skill",
+   "name": "microsoft-docs",
+   "description": "Understand Microsoft technologies by querying official documentation. Use whenever the user asks how something works, wants tutorials, needs configuration options, limits, quotas, or best practices for any Microsoft technology (Azure, .NET, M365, Windows, Power Platform, etc.)—even if they don't mention \"docs.\" If the question is about understanding a concept rather than writing code, this is the ",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 722
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:microsoft-docs@claude-plugins-official:microsoft-skill-creator",
+   "type": "skill",
+   "name": "microsoft-skill-creator",
+   "description": "Create agent skills for Microsoft technologies using official documentation. Use whenever the user wants to build, generate, or scaffold a skill for any Microsoft technology (Azure, .NET, M365, VS Code, Bicep, etc.)—even phrased casually like \"make a skill for Cosmos DB.\" Investigates the topic via official docs, then generates a hybrid skill with essential knowledge stored locally and dynamic loo",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "context_tokens": 2109
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:microsoft-docs@claude-plugins-official:microsoft-learn",
+   "type": "mcp",
+   "name": "microsoft-learn",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "claude-plugins-official",
+    "transport": "http",
+    "target": "https://learn.microsoft.com/api/mcp",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "microsoft",
+      "count": 2
+     }
+    }
+   ],
+   "dupes": [
+    "pl:microsoft-docs@claude-plugins-official"
+   ]
+  },
+  {
+   "id": "pl:ai-recursive-document-cleanup@team-marketplace",
+   "type": "plugin",
+   "name": "ai-recursive-document-cleanup",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "version": "0.1.0",
+    "commit": "3a5d056bbd",
+    "scope": "user",
+    "author": "Example Org (Tripp Forrest) via Claude",
+    "installed_at": "2026-08-27T00:00:00Z",
+    "updated_at": "2026-08-27T00:00:00Z",
+    "bytes": 29696,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\ai-recursive-document-cleanup\\0.1.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-no-sources",
+   "type": "skill",
+   "name": "recursive-cleanup-no-sources",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1111
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-research",
+   "type": "skill",
+   "name": "recursive-cleanup-research",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1347
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-revisions",
+   "type": "skill",
+   "name": "recursive-cleanup-revisions",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1090
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:team-frequency-allocation@team-marketplace",
+   "type": "plugin",
+   "name": "team-frequency-allocation",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "version": "1.3.10",
+    "commit": "2a88fe868d",
+    "scope": "user",
+    "author": "Tripp Forrest / Example Org",
+    "installed_at": "2026-08-27T00:00:00Z",
+    "updated_at": "2026-11-17T00:00:00Z",
+    "bytes": 165888,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\team-frequency-allocation\\1.3.10"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "team-frequency-allocation",
+      "count": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "skill:team-frequency-allocation@team-marketplace:vhf-frequency-assignment",
+   "type": "skill",
+   "name": "vhf-frequency-assignment",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 2797
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:team-raptr@team-marketplace",
+   "type": "plugin",
+   "name": "team-raptr",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "version": "0.1.0",
+    "commit": "3a5d056bbd",
+    "scope": "user",
+    "author": "Example Org",
+    "installed_at": "2026-08-27T00:00:00Z",
+    "updated_at": "2026-08-27T00:00:00Z",
+    "bytes": 77824,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\team-raptr\\0.1.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:team-raptr@team-marketplace:raptr-county-boundary",
+   "type": "skill",
+   "name": "raptr-county-boundary",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1632
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:team-raptr@team-marketplace:raptr-project-setup",
+   "type": "skill",
+   "name": "raptr-project-setup",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 2484
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:team-self-educate@team-marketplace",
+   "type": "plugin",
+   "name": "team-self-educate",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "version": "0.1.0",
+    "commit": "3a5d056bbd",
+    "scope": "user",
+    "author": "Tripp Forrest / Example Org",
+    "installed_at": "2026-08-27T00:00:00Z",
+    "updated_at": "2026-08-27T00:00:00Z",
+    "bytes": 24576,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\team-self-educate\\0.1.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:team-self-educate@team-marketplace:team-codec",
+   "type": "skill",
+   "name": "team-codec",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1331
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:team-self-educate@team-marketplace:team-harvest",
+   "type": "skill",
+   "name": "team-harvest",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 1693
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:team-self-educate@team-marketplace:team-lane-cyber",
+   "type": "skill",
+   "name": "team-lane-cyber",
+   "description": "Internal team tooling (description omitted).",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "disabled_by_t3_override"
+   },
+   "facts": {
+    "marketplace": "team-marketplace",
+    "context_tokens": 820
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:qoria-workflow@toolkit",
+   "type": "plugin",
+   "name": "qoria-workflow",
+   "description": "Development workflow helpers: authoring and reviewing pull requests with line-anchored comments, merging and promoting them through the deploy chain, updating AWS environment secrets, and recording app-scoped testing videos filed to Drive and Jira and announced for review in Slack",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "version": "0.22.0",
+    "commit": "f33e1a9601",
+    "scope": "user",
+    "author": "example-user",
+    "installed_at": "2026-11-18T00:00:00Z",
+    "updated_at": "2026-11-18T00:00:00Z",
+    "bytes": 131072,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\qoria-workflow\\0.22.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:qoria-workflow@toolkit:aws-update-secrets",
+   "type": "skill",
+   "name": "aws-update-secrets",
+   "description": "Add or update Django environment secrets for the Qoria backend across all three AWS environments. Use whenever the user wants to add a new env var / secret to AWS, put a value in Secrets Manager, \"add SECRET_X to preview/staging/prod\", rotate a key, or fix a secret the app needs at runtime. Give it a single value and it applies that value to preview, staging, and production; give it three and it s",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 1782
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:qoria-workflow@toolkit:pr-author",
+   "type": "skill",
+   "name": "pr-author",
+   "description": "Author a pull request end to end. Use when the user asks to open, raise, or create a PR for work that is already done. Covers reviewing your own changes for blockers first, compacting the diff for maintainability, reading the repo's conventions, finding or creating the Jira ticket and referencing it in the title and description, writing a concise description against the PR template, capturing scre",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 6244
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:qoria-workflow@toolkit:pr-merge",
+   "type": "skill",
+   "name": "pr-merge",
+   "description": "Merge and promote a Qoria backend PR through the full deploy chain. Use whenever the user asks to merge, land, ship, promote, or deploy a PR in qoria-ios-backend. By default merge means the whole chain: land the feature PR on preview, then promote preview to staging, then staging to main, waiting for each environment's deploy before the next. First checks merge conflicts, in-flight work already on",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 5601
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:coding-prefs@toolkit",
+   "type": "plugin",
+   "name": "coding-prefs",
+   "description": "Personal coding preferences: how code should be shaped, named and trimmed, and how large jobs are run, applied consistently across repos",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "version": "0.14.0",
+    "commit": "b9f7fd1471",
+    "scope": "user",
+    "author": "example-user",
+    "installed_at": "2026-11-18T00:00:00Z",
+    "updated_at": "2026-12-02T00:00:00Z",
+    "bytes": 398336,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\coding-prefs\\0.14.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:coding-prefs@toolkit:code-compaction",
+   "type": "skill",
+   "name": "code-compaction",
+   "description": "Final pass after writing, fixing, or refactoring code, to make it smaller and clearer without making it cryptic. Use right after finishing a coding change, or when the user asks to compact, tighten, condense or simplify code, fold redundant helpers, trim comments or docstrings, or check that API docs and serializer field metadata still match the code.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 669
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:coding-prefs@toolkit:orchestrated-run",
+   "type": "skill",
+   "name": "orchestrated-run",
+   "description": "Runs a large coding job as an orchestrated, subagent-driven run with a watchdog. One orchestrator keeps a ledger of items, runs as many builders and independent verifiers in parallel as the work allows, requires proofs that can fail, keeps tests and CI under a minute and runs them only when a pass is expected, signs in to outside services by itself in the right browser profile, shows the owner a l",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 9751
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:coding-prefs@toolkit:parallel-chats",
+   "type": "skill",
+   "name": "parallel-chats",
+   "description": "Use when the owner asks to start, launch or split work into separate chats (threads), or when this chat is leading several chats that work on one codebase at the same time. One lead chat owns the shared branch and every deploy, each other chat owns one job and its files, the owner steers each job in its own chat, and the chats talk through short messages of fixed kinds. Covers when a job earns its",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 4762
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:outlook-attachments@toolkit",
+   "type": "plugin",
+   "name": "outlook-attachments",
+   "description": "Outlook MCP server with the full claude.ai Microsoft 365 connector tool set (mail, labels, filters, calendar, Teams, SharePoint/OneDrive, people) plus email with file attachments up to 150 MB, attachment download, and the official Outlook signature on every email",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "version": "1.2.1",
+    "commit": "568a779acc",
+    "scope": "user",
+    "author": "example-user",
+    "installed_at": "2026-11-18T00:00:00Z",
+    "updated_at": "2026-11-24T00:00:00Z",
+    "bytes": 2097152,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\outlook-attachments\\1.2.1"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "outlook-attachments",
+      "count": 4
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
+    "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ]
+  },
+  {
+   "id": "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
+   "type": "mcp",
+   "name": "outlook-attachments-org-a",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "transport": "stdio",
+    "target": "node ${CLAUDE_PLUGIN_ROOT}/server/index.mjs",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "outlook-attachments",
+      "count": 4
+     }
+    }
+   ],
+   "dupes": [
+    "pl:outlook-attachments@toolkit",
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
+    "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ]
+  },
+  {
+   "id": "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
+   "type": "mcp",
+   "name": "outlook-attachments-org-b",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "transport": "stdio",
+    "target": "node ${CLAUDE_PLUGIN_ROOT}/server/index.mjs",
+    "secrets_masked": 0
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "outlook-attachments",
+      "count": 4
+     }
+    }
+   ],
+   "dupes": [
+    "pl:outlook-attachments@toolkit",
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
+    "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ]
+  },
+  {
+   "id": "pl:personal-comms@toolkit",
+   "type": "plugin",
+   "name": "personal-comms",
+   "description": "Messages sent from my own account (Slack, email, WhatsApp) written the way I write them: short, plain and direct, checked against my own limits",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "version": "0.2.0",
+    "commit": "fb8618da43",
+    "scope": "user",
+    "author": "example-user",
+    "installed_at": "2026-11-24T00:00:00Z",
+    "updated_at": "2026-11-26T00:00:00Z",
+    "bytes": 28672,
+    "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\personal-comms\\0.2.0"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:personal-comms@toolkit:my-voice",
+   "type": "skill",
+   "name": "my-voice",
+   "description": "Use when writing, drafting, scheduling or sending a Slack message, email or WhatsApp message as Example from his own account, including thread replies, DMs, channel posts and email replies.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings",
+    "desktop": "desktop_no_code_plugins",
+    "t3": "inherited_from_settings"
+   },
+   "facts": {
+    "marketplace": "toolkit",
+    "context_tokens": 2320
+   },
+   "flags": []
+  },
+  {
+   "id": "src:local-skills",
+   "type": "source",
+   "name": "Personal skills",
+   "group": "local",
+   "source_kind": "folder",
+   "facts": {
+    "path": "C:\\Users\\example\\.claude\\skills"
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:user:agent-watchdog",
+   "type": "skill",
+   "name": "agent-watchdog",
+   "description": "Use when asked to watch, babysit, audit, review, compare, or fix another agent's work from a Codex session ID, Claude Code session/transcript, chat/thread link, PR, branch, log, or pasted run summary. Monitor until the other agent is done or blocked, reconstruct what the user asked, inspect what the agent actually changed and verified, report gaps, and optionally make scoped fixes when the user au",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "personal_skill_folder",
+    "t3": "personal_skill_folder",
+    "desktop": "desktop_no_code_plugins"
+   },
+   "facts": {
+    "context_tokens": 1140
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:user:assets",
+   "type": "skill",
+   "name": "assets",
+   "description": ">-",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "personal_skill_folder",
+    "t3": "personal_skill_folder",
+    "desktop": "desktop_no_code_plugins"
+   },
+   "facts": {
+    "context_tokens": 1113
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:user:efficient-fable",
+   "type": "skill",
+   "name": "efficient-fable",
+   "description": "Use when running Claude Fable on codebase-heavy or token-heavy work and the user wants Fable to orchestrate research, coding, and testing while cheaper subagents do bounded heavy lifting.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "personal_skill_folder",
+    "t3": "personal_skill_folder",
+    "desktop": "desktop_no_code_plugins"
+   },
+   "facts": {
+    "context_tokens": 995
+   },
+   "flags": []
+  },
+  {
+   "id": "src:sync:ea5db239_1d0d6d3d",
+   "type": "source",
+   "name": "agent@example.com",
+   "group": "sync",
+   "source_kind": "claude_ai_sync",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "organization": "ea5db239…",
+    "user": "1d0d6d3d…",
+    "stale_copies": 74,
+    "bytes": 33554432
+   },
+   "flags": [
+    {
+     "level": "info",
+     "code": "stale_sync_copies",
+     "params": {
+      "count": 74
+     }
+    }
+   ]
+  },
+  {
+   "id": "pl:sync:ea5db239_1d0d6d3d:adobe-for-creativity",
+   "type": "plugin",
+   "name": "adobe-for-creativity",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "copies": 3
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:sync:ea5db239_1d0d6d3d:apollo",
+   "type": "plugin",
+   "name": "apollo",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "copies": 3
+   },
+   "flags": []
+  },
+  {
+   "id": "pl:sync:ea5db239_1d0d6d3d:atlan",
+   "type": "plugin",
+   "name": "atlan",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "copies": 3
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:sync:ea5db239_1d0d6d3d:algorithmic-art",
+   "type": "skill",
+   "name": "algorithmic-art",
+   "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avo",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "context_tokens": 4933
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:sync:ea5db239_1d0d6d3d:brain-reconcile",
+   "type": "skill",
+   "name": "brain-reconcile",
+   "description": "Reconcile a shared git brain across machines and writers. Use when the user says reconcile, merge origin, sync the brain, we diverged, catch up the clone, pull the fleet together, or when a repo is both behind and ahead of its remote. Clears stale index locks, separates line-ending churn from real c",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "context_tokens": 1487
+   },
+   "flags": []
+  },
+  {
+   "id": "skill:sync:ea5db239_1d0d6d3d:brand-guidelines",
+   "type": "skill",
+   "name": "brand-guidelines",
+   "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+   "loads": {
+    "claude_code": "on",
+    "t3": "off",
+    "desktop": "on"
+   },
+   "reasons": {
+    "claude_code": "synced_from_claude_ai",
+    "t3": "sync_disabled_in_t3",
+    "desktop": "provisioned_by_org"
+   },
+   "facts": {
+    "context_tokens": 558
+   },
+   "flags": []
+  },
+  {
+   "id": "src:claude-json",
+   "type": "source",
+   "name": "Claude Code user config",
+   "group": "local",
+   "source_kind": "config_file",
+   "facts": {
+    "path": "C:\\Users\\example\\.claude\\.claude.json"
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:user:agent-native-assets",
+   "type": "mcp",
+   "name": "agent-native-assets",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "user_mcp_config",
+    "t3": "user_mcp_config",
+    "desktop": "desktop_config"
+   },
+   "facts": {
+    "transport": "http",
+    "target": "https://assets.agent-native.com/mcp",
+    "env_keys": [],
+    "secrets_masked": 0,
+    "defined_in": ".claude.json (user scope)"
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:user:plan",
+   "type": "mcp",
+   "name": "plan",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "user_mcp_config",
+    "t3": "user_mcp_config",
+    "desktop": "desktop_config"
+   },
+   "facts": {
+    "transport": "http",
+    "target": "https://plan.agent-native.com/mcp",
+    "env_keys": [],
+    "secrets_masked": 0,
+    "defined_in": ".claude.json (user scope)"
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:user:playwright-edge-example-example-org",
+   "type": "mcp",
+   "name": "playwright-edge-example-example-org",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "user_mcp_config",
+    "t3": "user_mcp_config",
+    "desktop": "desktop_config"
+   },
+   "facts": {
+    "transport": "stdio",
+    "target": "npx @playwright/mcp@latest --extension --browser",
+    "env_keys": [
+     "EXAMPLE_FLAG"
+    ],
+    "secrets_masked": 1,
+    "defined_in": ".claude.json (user scope)"
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "playwright",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "pl:playwright@claude-plugins-official",
+    "mcp:playwright@claude-plugins-official:playwright"
+   ]
+  },
+  {
+   "id": "src:desktop",
+   "type": "source",
+   "name": "Claude Desktop",
+   "group": "local",
+   "source_kind": "app_config",
+   "facts": {
+    "path": "%APPDATA%\\Claude\\claude_desktop_config.json"
+   },
+   "flags": []
+  },
+  {
+   "id": "mcp:desktop:teamfs",
+   "type": "mcp",
+   "name": "teamfs",
+   "loads": {
+    "claude_code": "na",
+    "t3": "na",
+    "desktop": "on"
+   },
+   "reasons": {
+    "desktop": "desktop_config"
+   },
+   "facts": {
+    "transport": "stdio",
+    "target": "python /opt/team-mcp/server.py",
+    "defined_in": "claude_desktop_config.json"
+   },
+   "flags": [
+    {
+     "level": "bad",
+     "code": "mcp_config_invalid",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "ext:desktop:ant.dir.ant.figma.figma",
+   "type": "extension",
+   "name": "figma",
+   "loads": {
+    "claude_code": "na",
+    "t3": "na",
+    "desktop": "on"
+   },
+   "reasons": {
+    "desktop": "desktop_extension"
+   },
+   "facts": {},
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "figma",
+      "count": 6
+     }
+    }
+   ],
+   "dupes": [
+    "pl:figma@claude-plugins-official",
+    "mcp:figma@claude-plugins-official:figma"
+   ]
+  },
+  {
+   "id": "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments",
+   "type": "extension",
+   "name": "outlook-attachments",
+   "loads": {
+    "claude_code": "na",
+    "t3": "na",
+    "desktop": "on"
+   },
+   "reasons": {
+    "desktop": "desktop_extension"
+   },
+   "facts": {},
+   "flags": [
+    {
+     "level": "warn",
+     "code": "duplicate",
+     "params": {
+      "family": "outlook-attachments",
+      "count": 4
+     }
+    }
+   ],
+   "dupes": [
+    "pl:outlook-attachments@toolkit",
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
+    "mcp:outlook-attachments@toolkit:outlook-attachments-org-b"
+   ]
+  },
+  {
+   "id": "hook:user:outlook-guard",
+   "type": "hook",
+   "name": "PreToolUse · Outlook route guard",
+   "loads": {
+    "claude_code": "on",
+    "t3": "on",
+    "desktop": "na"
+   },
+   "reasons": {
+    "claude_code": "enabled_in_settings"
+   },
+   "facts": {
+    "event": "PreToolUse",
+    "matcher": "m365-*, workiq, *outlook*",
+    "runs": "Guard-OutlookEmailRoute.py",
+    "defined_in": "settings.json"
+   },
+   "flags": []
+  },
+  {
+   "id": "src:settings",
+   "type": "source",
+   "name": "Claude Code settings",
+   "group": "local",
+   "source_kind": "config_file",
+   "facts": {},
+   "flags": []
+  },
+  {
+   "id": "future:widget",
+   "type": "widget",
+   "name": "future-widget",
+   "description": "A node type this build has never heard of.",
+   "loads": {
+    "claude_code": "on",
+    "cursor": "off"
+   },
+   "reasons": {
+    "claude_code": "brand_new_reason",
+    "cursor": "cursor_config"
+   },
+   "facts": {
+    "shiny_new_fact": "abc",
+    "bytes": null
+   },
+   "flags": [
+    {
+     "level": "warn",
+     "code": "brand_new_flag",
+     "params": {
+      "note": "x"
+     }
+    }
+   ],
+   "dupes": [
+    "mcp:does-not-exist"
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "src:anthropics/claude-plugins-official",
+   "mk:claude-plugins-official"
+  ],
+  [
+   "src:example-org/team-brain",
+   "mk:team-marketplace"
+  ],
+  [
+   "src:example-user/toolkit",
+   "mk:toolkit"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:frontend-design@claude-plugins-official"
+  ],
+  [
+   "pl:frontend-design@claude-plugins-official",
+   "skill:frontend-design@claude-plugins-official:frontend-design"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:superpowers@claude-plugins-official"
+  ],
+  [
+   "pl:superpowers@claude-plugins-official",
+   "skill:superpowers@claude-plugins-official:brainstorming"
+  ],
+  [
+   "pl:superpowers@claude-plugins-official",
+   "skill:superpowers@claude-plugins-official:diagnosing-superpowers"
+  ],
+  [
+   "pl:superpowers@claude-plugins-official",
+   "skill:superpowers@claude-plugins-official:dispatching-parallel-agents"
+  ],
+  [
+   "pl:superpowers@claude-plugins-official",
+   "hook:superpowers@claude-plugins-official:0"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:code-review@claude-plugins-official"
+  ],
+  [
+   "pl:code-review@claude-plugins-official",
+   "command:code-review@claude-plugins-official:code-review"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:code-simplifier@claude-plugins-official"
+  ],
+  [
+   "pl:code-simplifier@claude-plugins-official",
+   "agent:code-simplifier@claude-plugins-official:code-simplifier"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:playwright@claude-plugins-official"
+  ],
+  [
+   "pl:playwright@claude-plugins-official",
+   "mcp:playwright@claude-plugins-official:playwright"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:skill-creator@claude-plugins-official"
+  ],
+  [
+   "pl:skill-creator@claude-plugins-official",
+   "skill:skill-creator@claude-plugins-official:skill-creator"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:feature-dev@claude-plugins-official"
+  ],
+  [
+   "pl:feature-dev@claude-plugins-official",
+   "agent:feature-dev@claude-plugins-official:code-architect"
+  ],
+  [
+   "pl:feature-dev@claude-plugins-official",
+   "agent:feature-dev@claude-plugins-official:code-explorer"
+  ],
+  [
+   "pl:feature-dev@claude-plugins-official",
+   "agent:feature-dev@claude-plugins-official:code-reviewer"
+  ],
+  [
+   "pl:feature-dev@claude-plugins-official",
+   "command:feature-dev@claude-plugins-official:feature-dev"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:claude-md-management@claude-plugins-official"
+  ],
+  [
+   "pl:claude-md-management@claude-plugins-official",
+   "skill:claude-md-management@claude-plugins-official:claude-md-improver"
+  ],
+  [
+   "pl:claude-md-management@claude-plugins-official",
+   "command:claude-md-management@claude-plugins-official:revise-claude-md"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:security-guidance@claude-plugins-official"
+  ],
+  [
+   "pl:security-guidance@claude-plugins-official",
+   "hook:security-guidance@claude-plugins-official:0"
+  ],
+  [
+   "pl:security-guidance@claude-plugins-official",
+   "hook:security-guidance@claude-plugins-official:1"
+  ],
+  [
+   "pl:security-guidance@claude-plugins-official",
+   "hook:security-guidance@claude-plugins-official:2"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:typescript-lsp@claude-plugins-official"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:claude-code-setup@claude-plugins-official"
+  ],
+  [
+   "pl:claude-code-setup@claude-plugins-official",
+   "skill:claude-code-setup@claude-plugins-official:claude-automation-recommender"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:figma@claude-plugins-official"
+  ],
+  [
+   "pl:figma@claude-plugins-official",
+   "skill:figma@claude-plugins-official:figma-3d-transforms"
+  ],
+  [
+   "pl:figma@claude-plugins-official",
+   "skill:figma@claude-plugins-official:figma-code-connect"
+  ],
+  [
+   "pl:figma@claude-plugins-official",
+   "skill:figma@claude-plugins-official:figma-code-workflows"
+  ],
+  [
+   "pl:figma@claude-plugins-official",
+   "mcp:figma@claude-plugins-official:figma"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:pr-review-toolkit@claude-plugins-official"
+  ],
+  [
+   "pl:pr-review-toolkit@claude-plugins-official",
+   "agent:pr-review-toolkit@claude-plugins-official:code-reviewer"
+  ],
+  [
+   "pl:pr-review-toolkit@claude-plugins-official",
+   "agent:pr-review-toolkit@claude-plugins-official:code-simplifier"
+  ],
+  [
+   "pl:pr-review-toolkit@claude-plugins-official",
+   "agent:pr-review-toolkit@claude-plugins-official:comment-analyzer"
+  ],
+  [
+   "pl:pr-review-toolkit@claude-plugins-official",
+   "command:pr-review-toolkit@claude-plugins-official:review-pr"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:pyright-lsp@claude-plugins-official"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:slack@claude-plugins-official"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "skill:slack@claude-plugins-official:block-kit"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "skill:slack@claude-plugins-official:create-slack-app"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "skill:slack@claude-plugins-official:slack-api"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "command:slack@claude-plugins-official:channel-digest"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "command:slack@claude-plugins-official:draft-announcement"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "command:slack@claude-plugins-official:find-discussions"
+  ],
+  [
+   "pl:slack@claude-plugins-official",
+   "mcp:slack@claude-plugins-official:slack"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:csharp-lsp@claude-plugins-official"
+  ],
+  [
+   "mk:claude-plugins-official",
+   "pl:microsoft-docs@claude-plugins-official"
+  ],
+  [
+   "pl:microsoft-docs@claude-plugins-official",
+   "skill:microsoft-docs@claude-plugins-official:microsoft-code-reference"
+  ],
+  [
+   "pl:microsoft-docs@claude-plugins-official",
+   "skill:microsoft-docs@claude-plugins-official:microsoft-docs"
+  ],
+  [
+   "pl:microsoft-docs@claude-plugins-official",
+   "skill:microsoft-docs@claude-plugins-official:microsoft-skill-creator"
+  ],
+  [
+   "pl:microsoft-docs@claude-plugins-official",
+   "mcp:microsoft-docs@claude-plugins-official:microsoft-learn"
+  ],
+  [
+   "mk:team-marketplace",
+   "pl:ai-recursive-document-cleanup@team-marketplace"
+  ],
+  [
+   "pl:ai-recursive-document-cleanup@team-marketplace",
+   "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-no-sources"
+  ],
+  [
+   "pl:ai-recursive-document-cleanup@team-marketplace",
+   "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-research"
+  ],
+  [
+   "pl:ai-recursive-document-cleanup@team-marketplace",
+   "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-revisions"
+  ],
+  [
+   "mk:team-marketplace",
+   "pl:team-frequency-allocation@team-marketplace"
+  ],
+  [
+   "pl:team-frequency-allocation@team-marketplace",
+   "skill:team-frequency-allocation@team-marketplace:vhf-frequency-assignment"
+  ],
+  [
+   "mk:team-marketplace",
+   "pl:team-raptr@team-marketplace"
+  ],
+  [
+   "pl:team-raptr@team-marketplace",
+   "skill:team-raptr@team-marketplace:raptr-county-boundary"
+  ],
+  [
+   "pl:team-raptr@team-marketplace",
+   "skill:team-raptr@team-marketplace:raptr-project-setup"
+  ],
+  [
+   "mk:team-marketplace",
+   "pl:team-self-educate@team-marketplace"
+  ],
+  [
+   "pl:team-self-educate@team-marketplace",
+   "skill:team-self-educate@team-marketplace:team-codec"
+  ],
+  [
+   "pl:team-self-educate@team-marketplace",
+   "skill:team-self-educate@team-marketplace:team-harvest"
+  ],
+  [
+   "pl:team-self-educate@team-marketplace",
+   "skill:team-self-educate@team-marketplace:team-lane-cyber"
+  ],
+  [
+   "mk:toolkit",
+   "pl:qoria-workflow@toolkit"
+  ],
+  [
+   "pl:qoria-workflow@toolkit",
+   "skill:qoria-workflow@toolkit:aws-update-secrets"
+  ],
+  [
+   "pl:qoria-workflow@toolkit",
+   "skill:qoria-workflow@toolkit:pr-author"
+  ],
+  [
+   "pl:qoria-workflow@toolkit",
+   "skill:qoria-workflow@toolkit:pr-merge"
+  ],
+  [
+   "mk:toolkit",
+   "pl:coding-prefs@toolkit"
+  ],
+  [
+   "pl:coding-prefs@toolkit",
+   "skill:coding-prefs@toolkit:code-compaction"
+  ],
+  [
+   "pl:coding-prefs@toolkit",
+   "skill:coding-prefs@toolkit:orchestrated-run"
+  ],
+  [
+   "pl:coding-prefs@toolkit",
+   "skill:coding-prefs@toolkit:parallel-chats"
+  ],
+  [
+   "mk:toolkit",
+   "pl:outlook-attachments@toolkit"
+  ],
+  [
+   "pl:outlook-attachments@toolkit",
+   "mcp:outlook-attachments@toolkit:outlook-attachments-org-a"
+  ],
+  [
+   "pl:outlook-attachments@toolkit",
+   "mcp:outlook-attachments@toolkit:outlook-attachments-org-b"
+  ],
+  [
+   "mk:toolkit",
+   "pl:personal-comms@toolkit"
+  ],
+  [
+   "pl:personal-comms@toolkit",
+   "skill:personal-comms@toolkit:my-voice"
+  ],
+  [
+   "src:local-skills",
+   "skill:user:agent-watchdog"
+  ],
+  [
+   "src:local-skills",
+   "skill:user:assets"
+  ],
+  [
+   "src:local-skills",
+   "skill:user:efficient-fable"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "pl:sync:ea5db239_1d0d6d3d:adobe-for-creativity"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "pl:sync:ea5db239_1d0d6d3d:apollo"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "pl:sync:ea5db239_1d0d6d3d:atlan"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "skill:sync:ea5db239_1d0d6d3d:algorithmic-art"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "skill:sync:ea5db239_1d0d6d3d:brain-reconcile"
+  ],
+  [
+   "src:sync:ea5db239_1d0d6d3d",
+   "skill:sync:ea5db239_1d0d6d3d:brand-guidelines"
+  ],
+  [
+   "src:claude-json",
+   "mcp:user:agent-native-assets"
+  ],
+  [
+   "src:claude-json",
+   "mcp:user:plan"
+  ],
+  [
+   "src:claude-json",
+   "mcp:user:playwright-edge-example-example-org"
+  ],
+  [
+   "src:desktop",
+   "mcp:desktop:teamfs"
+  ],
+  [
+   "src:desktop",
+   "ext:desktop:ant.dir.ant.figma.figma"
+  ],
+  [
+   "src:desktop",
+   "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+  ],
+  [
+   "src:settings",
+   "hook:user:outlook-guard"
+  ],
+  [
+   "src:settings",
+   "future:widget"
+  ]
+ ]
+}

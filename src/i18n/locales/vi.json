@@ -128,7 +128,8 @@
     "logs": "Trình xem Log",
     "system_info": "Thông tin Trung tâm Quản lý",
     "plugin_store": "Cửa hàng plugin",
-    "usage": "Usage"
+    "usage": "Usage",
+    "installed": "Đã cài đặt"
   },
   "nav_groups": {
     "operate": "Vận hành",
@@ -150,7 +151,8 @@
     "logs": "Truy vết yêu cầu",
     "config_management": "Cấu hình gateway",
     "system_info": "Runtime & chẩn đoán",
-    "usage": "Tokens & estimated cost"
+    "usage": "Tokens & estimated cost",
+    "installed": "Công cụ tác tử trên máy này"
   },
   "dashboard": {
     "hero_verdict_good": "Mọi hệ thống ổn định",
@@ -2767,5 +2769,222 @@
     "pricing_remove_row": "Remove row",
     "pricing_reset": "Reset to defaults",
     "pricing_invalid": "Every rate must be a number of 0 or more. Changes aren't saved until this is fixed."
+  },
+  "installed": {
+    "title": "Đã cài đặt",
+    "scanned_at": "Quét lúc {{time}}",
+    "scan_duration": "Quét mất {{ms}} ms",
+    "refresh": "Làm mới",
+    "refresh_hint": "Quét lại máy này và bỏ qua bộ nhớ đệm 60 giây",
+    "view_label": "Chế độ xem",
+    "counts_label": "Mục theo loại",
+    "problems": "Vấn đề",
+    "problems_label": "Các vấn đề phát hiện",
+    "problems_none": "Không phát hiện vấn đề nào.",
+    "tree_label": "Công cụ đã cài đặt",
+    "items": "Số mục: {{total}}",
+    "unavailable": "Không có sẵn",
+    "none": "Không có",
+    "loading": "Đang tải danh sách đã cài đặt",
+    "disconnected": "Hãy kết nối tới proxy để xem những gì đã cài đặt.",
+    "unsupported": "Bản proxy này chưa có danh sách đã cài đặt. Hãy cập nhật proxy để dùng trang này.",
+    "load_error": "Không đọc được danh sách đã cài đặt: {{message}}",
+    "retry": "Thử lại",
+    "empty_title": "Không tìm thấy gì",
+    "empty_desc": "Lần quét không tìm thấy công cụ tác tử nào trên máy này.",
+    "select_title": "Chọn một mục",
+    "select_desc": "Chọn một mục trong cây để xem nguồn gốc và nơi nó được tải.",
+    "breadcrumb_label": "Nguồn gốc",
+    "flags_label": "Cờ",
+    "offered_offered": "Cung cấp: {{total}}",
+    "offered_installed": "Đã cài: {{total}}",
+    "offered_search": "Tìm trong danh mục…",
+    "offered_search_label": "Tìm trong danh mục marketplace",
+    "offered_empty": "Marketplace này không liệt kê plugin nào.",
+    "no_matches": "Không có kết quả phù hợp.",
+    "search_clear": "Xóa tìm kiếm",
+    "pager_label": "Trang danh mục",
+    "pager_prev": "Trước",
+    "pager_next": "Sau",
+    "pager_position": "Trang {{page}} / {{pages}} · tìm thấy {{total}}",
+    "catalog_label": "Danh mục: {{type}}",
+    "catalog_search": "Tìm {{type}}…",
+    "catalog_search_label": "Tìm trong danh mục",
+    "catalog_empty": "Không tìm thấy: {{type}}",
+    "catalog_showing": "Hiển thị {{shown}} / {{total}}",
+    "catalog_more": "Xem thêm",
+    "dots_legend": "Các chấm: Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "Sơ đồ",
+      "catalog": "Danh mục"
+    },
+    "groups": {
+      "marketplaces": "Marketplace GitHub",
+      "sync": "Đồng bộ claude.ai",
+      "local": "Cấu hình cục bộ",
+      "not_installed": "Ứng dụng chưa cài đặt"
+    },
+    "levels": {
+      "bad": "Lỗi",
+      "warn": "Cảnh báo",
+      "info": "Ghi chú"
+    },
+    "sections": {
+      "brings_in": "Mọi thứ nó mang theo",
+      "where_loads": "Nơi được tải",
+      "facts": "Thông tin",
+      "also_set_up": "Cũng được thiết lập dưới dạng",
+      "offered": "Danh mục marketplace"
+    },
+    "load_state": {
+      "on": "Được tải",
+      "off": "Bị chặn",
+      "na": "Không áp dụng"
+    },
+    "values": {
+      "on": "Bật",
+      "off": "Tắt",
+      "default": "Mặc định",
+      "yes": "Có",
+      "no": "Không",
+      "tokens": "~{{tokens}} token khi được gọi"
+    },
+    "status": {
+      "installed": "Đã cài",
+      "available": "Có sẵn"
+    },
+    "columns": {
+      "name": "Tên",
+      "kind": "Loại",
+      "comes_from": "Đến từ",
+      "provided_by": "Do ai cung cấp",
+      "loads_in": "Được tải trong",
+      "about": "Giới thiệu",
+      "version": "Phiên bản",
+      "contents": "Nội dung",
+      "transport": "Giao thức",
+      "target": "Đích",
+      "event": "Sự kiện",
+      "matcher": "Điều kiện khớp",
+      "model": "Mô hình",
+      "context": "Chi phí ngữ cảnh",
+      "plugin": "Plugin",
+      "category": "Danh mục",
+      "status": "Trạng thái"
+    },
+    "types": {
+      "source": "Nguồn",
+      "marketplace": "Marketplace",
+      "plugin": "Plugin",
+      "skill": "Skill",
+      "agent": "Tác tử",
+      "command": "Lệnh",
+      "hook": "Hook",
+      "mcp": "Máy chủ MCP",
+      "extension": "Tiện ích mở rộng"
+    },
+    "types_plural": {
+      "source": "Nguồn",
+      "marketplace": "Marketplace",
+      "plugin": "Plugin",
+      "skill": "Skill",
+      "agent": "Tác tử",
+      "command": "Lệnh",
+      "hook": "Hook",
+      "mcp": "Máy chủ MCP",
+      "extension": "Tiện ích mở rộng"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "Được bật trong settings.json",
+      "disabled_in_settings": "Bị tắt trong settings.json",
+      "disabled_by_t3_override": "Bị tệp ghi đè của T3 tắt",
+      "inherited_from_settings": "Kế thừa từ settings.json",
+      "skill_override_off": "Skill bị tắt bởi ghi đè",
+      "personal_skill_folder": "Thư mục skill cá nhân",
+      "sync_disabled_in_t3": "Đồng bộ claude.ai đang tắt trong T3",
+      "synced_from_claude_ai": "Đồng bộ từ claude.ai",
+      "provisioned_by_org": "Do tổ chức cung cấp",
+      "user_mcp_config": "Cấu hình MCP của người dùng",
+      "project_mcp_config": "Cấu hình MCP của dự án",
+      "desktop_config": "Cấu hình Claude Desktop",
+      "desktop_extension": "Tiện ích mở rộng Claude Desktop",
+      "desktop_no_code_plugins": "Claude Desktop không tải plugin của Claude Code",
+      "codex_config": "Cấu hình Codex",
+      "vscode_config": "Cấu hình VS Code",
+      "cursor_config": "Cấu hình Cursor"
+    },
+    "facts": {
+      "version": "Phiên bản",
+      "commit": "Commit",
+      "scope": "Phạm vi",
+      "author": "Tác giả",
+      "owner": "Chủ sở hữu",
+      "marketplace": "Marketplace",
+      "repository": "Kho mã",
+      "installed_at": "Đã cài",
+      "updated_at": "Cập nhật",
+      "last_refreshed": "Làm mới lần cuối",
+      "auto_update": "Tự động cập nhật",
+      "bytes": "Trên đĩa",
+      "path": "Đường dẫn",
+      "context_tokens": "Chi phí ngữ cảnh",
+      "model": "Mô hình",
+      "transport": "Giao thức",
+      "target": "Đích",
+      "env_keys": "Biến môi trường (chỉ tên)",
+      "secrets_masked": "Bí mật đã ẩn",
+      "event": "Sự kiện",
+      "matcher": "Điều kiện khớp",
+      "runs": "Chạy",
+      "defined_in": "Định nghĩa trong",
+      "organization": "Tổ chức",
+      "user": "Người dùng",
+      "account_email": "Tài khoản",
+      "stale_copies": "Bản sao cũ",
+      "copies": "Bản sao",
+      "offered_count": "Cung cấp",
+      "installed_count": "Đã cài"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "Marketplace nặng",
+        "body": "Chiếm {{size}} trên đĩa."
+      },
+      "duplicate": {
+        "title": "Thiết lập nhiều lần",
+        "body": "Được thiết lập {{total}} lần"
+      },
+      "stale_sync_copies": {
+        "title": "Bản đồng bộ cũ",
+        "body": "Thư mục ~gN đã bị thay thế: {{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "Mục MCP không hợp lệ",
+        "body": "Máy chủ không có lệnh cũng không có URL."
+      }
+    },
+    "scopes": {
+      "user": "Người dùng",
+      "project": "Dự án",
+      "local": "Cục bộ",
+      "managed": "Được quản lý"
+    },
+    "source_kinds": {
+      "github": "Kho GitHub",
+      "claude_ai_sync": "Đồng bộ claude.ai",
+      "folder": "Thư mục",
+      "config_file": "Tệp cấu hình",
+      "app_config": "Cấu hình ứng dụng"
+    }
   }
 }

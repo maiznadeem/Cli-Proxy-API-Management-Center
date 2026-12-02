@@ -128,7 +128,8 @@
     "logs": "로그 뷰어",
     "system_info": "관리 센터 정보",
     "plugin_store": "플러그인 스토어",
-    "usage": "Usage"
+    "usage": "Usage",
+    "installed": "설치됨"
   },
   "nav_groups": {
     "operate": "운영",
@@ -150,7 +151,8 @@
     "logs": "요청 추적",
     "config_management": "게이트웨이 설정",
     "system_info": "런타임 및 진단",
-    "usage": "Tokens & estimated cost"
+    "usage": "Tokens & estimated cost",
+    "installed": "이 PC의 에이전트 도구"
   },
   "dashboard": {
     "hero_verdict_good": "모든 시스템 정상",
@@ -2761,5 +2763,222 @@
     "pricing_remove_row": "Remove row",
     "pricing_reset": "Reset to defaults",
     "pricing_invalid": "Every rate must be a number of 0 or more. Changes aren't saved until this is fixed."
+  },
+  "installed": {
+    "title": "설치됨",
+    "scanned_at": "스캔 시각 {{time}}",
+    "scan_duration": "스캔 소요 시간 {{ms}}ms",
+    "refresh": "새로고침",
+    "refresh_hint": "이 PC를 다시 스캔하고 60초 캐시를 건너뜁니다",
+    "view_label": "보기",
+    "counts_label": "유형별 항목",
+    "problems": "문제",
+    "problems_label": "발견된 문제",
+    "problems_none": "발견된 문제가 없습니다.",
+    "tree_label": "설치된 도구",
+    "items": "항목: {{total}}",
+    "unavailable": "사용할 수 없음",
+    "none": "없음",
+    "loading": "설치 목록을 불러오는 중",
+    "disconnected": "프록시에 연결하면 설치된 항목을 볼 수 있습니다.",
+    "unsupported": "이 프록시 빌드에는 아직 설치 목록 기능이 없습니다. 이 페이지를 사용하려면 프록시를 업데이트하세요.",
+    "load_error": "설치 목록을 읽지 못했습니다: {{message}}",
+    "retry": "다시 시도",
+    "empty_title": "찾은 항목이 없습니다",
+    "empty_desc": "스캔에서 이 PC의 에이전트 도구를 찾지 못했습니다.",
+    "select_title": "항목을 선택하세요",
+    "select_desc": "트리에서 항목을 선택하면 출처와 로드되는 위치를 볼 수 있습니다.",
+    "breadcrumb_label": "출처 경로",
+    "flags_label": "표시",
+    "offered_offered": "제공: {{total}}",
+    "offered_installed": "설치됨: {{total}}",
+    "offered_search": "카탈로그 검색…",
+    "offered_search_label": "마켓플레이스 카탈로그 검색",
+    "offered_empty": "이 마켓플레이스에는 플러그인이 없습니다.",
+    "no_matches": "검색과 일치하는 항목이 없습니다.",
+    "search_clear": "검색 지우기",
+    "pager_label": "카탈로그 페이지",
+    "pager_prev": "이전",
+    "pager_next": "다음",
+    "pager_position": "{{page}} / {{pages}} 페이지 · 총 {{total}}개",
+    "catalog_label": "카탈로그: {{type}}",
+    "catalog_search": "{{type}} 검색…",
+    "catalog_search_label": "카탈로그 검색",
+    "catalog_empty": "찾은 항목 없음: {{type}}",
+    "catalog_showing": "{{total}}개 중 {{shown}}개 표시",
+    "catalog_more": "더 보기",
+    "dots_legend": "점 순서: Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "맵",
+      "catalog": "카탈로그"
+    },
+    "groups": {
+      "marketplaces": "GitHub 마켓플레이스",
+      "sync": "claude.ai 동기화",
+      "local": "로컬 설정",
+      "not_installed": "설치되지 않은 앱"
+    },
+    "levels": {
+      "bad": "오류",
+      "warn": "경고",
+      "info": "참고"
+    },
+    "sections": {
+      "brings_in": "함께 들어오는 모든 항목",
+      "where_loads": "로드되는 위치",
+      "facts": "세부 정보",
+      "also_set_up": "다른 설정 위치",
+      "offered": "마켓플레이스 카탈로그"
+    },
+    "load_state": {
+      "on": "로드됨",
+      "off": "차단됨",
+      "na": "해당 없음"
+    },
+    "values": {
+      "on": "켜짐",
+      "off": "꺼짐",
+      "default": "기본값",
+      "yes": "예",
+      "no": "아니요",
+      "tokens": "호출 시 약 {{tokens}} 토큰"
+    },
+    "status": {
+      "installed": "설치됨",
+      "available": "설치 가능"
+    },
+    "columns": {
+      "name": "이름",
+      "kind": "유형",
+      "comes_from": "출처",
+      "provided_by": "제공자",
+      "loads_in": "로드되는 곳",
+      "about": "설명",
+      "version": "버전",
+      "contents": "구성",
+      "transport": "전송 방식",
+      "target": "대상",
+      "event": "이벤트",
+      "matcher": "매처",
+      "model": "모델",
+      "context": "컨텍스트 비용",
+      "plugin": "플러그인",
+      "category": "카테고리",
+      "status": "상태"
+    },
+    "types": {
+      "source": "소스",
+      "marketplace": "마켓플레이스",
+      "plugin": "플러그인",
+      "skill": "스킬",
+      "agent": "에이전트",
+      "command": "명령",
+      "hook": "훅",
+      "mcp": "MCP 서버",
+      "extension": "확장 프로그램"
+    },
+    "types_plural": {
+      "source": "소스",
+      "marketplace": "마켓플레이스",
+      "plugin": "플러그인",
+      "skill": "스킬",
+      "agent": "에이전트",
+      "command": "명령",
+      "hook": "훅",
+      "mcp": "MCP 서버",
+      "extension": "확장 프로그램"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "settings.json에서 활성화됨",
+      "disabled_in_settings": "settings.json에서 비활성화됨",
+      "disabled_by_t3_override": "T3 재정의 파일로 꺼짐",
+      "inherited_from_settings": "settings.json에서 상속됨",
+      "skill_override_off": "재정의로 스킬이 꺼짐",
+      "personal_skill_folder": "개인 스킬 폴더",
+      "sync_disabled_in_t3": "T3에서 claude.ai 동기화가 꺼져 있음",
+      "synced_from_claude_ai": "claude.ai에서 동기화됨",
+      "provisioned_by_org": "조직에서 제공",
+      "user_mcp_config": "사용자 MCP 설정",
+      "project_mcp_config": "프로젝트 MCP 설정",
+      "desktop_config": "Claude Desktop 설정",
+      "desktop_extension": "Claude Desktop 확장 프로그램",
+      "desktop_no_code_plugins": "Claude Desktop은 Claude Code 플러그인을 로드하지 않음",
+      "codex_config": "Codex 설정",
+      "vscode_config": "VS Code 설정",
+      "cursor_config": "Cursor 설정"
+    },
+    "facts": {
+      "version": "버전",
+      "commit": "커밋",
+      "scope": "범위",
+      "author": "작성자",
+      "owner": "소유자",
+      "marketplace": "마켓플레이스",
+      "repository": "저장소",
+      "installed_at": "설치일",
+      "updated_at": "업데이트일",
+      "last_refreshed": "마지막 새로고침",
+      "auto_update": "자동 업데이트",
+      "bytes": "디스크 사용량",
+      "path": "경로",
+      "context_tokens": "컨텍스트 비용",
+      "model": "모델",
+      "transport": "전송 방식",
+      "target": "대상",
+      "env_keys": "환경 변수(이름만)",
+      "secrets_masked": "숨겨진 비밀 값",
+      "event": "이벤트",
+      "matcher": "매처",
+      "runs": "실행 방식",
+      "defined_in": "정의 위치",
+      "organization": "조직",
+      "user": "사용자",
+      "account_email": "계정",
+      "stale_copies": "이전 사본",
+      "copies": "사본",
+      "offered_count": "제공 수",
+      "installed_count": "설치 수"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "용량이 큰 마켓플레이스",
+        "body": "디스크 {{size}} 사용."
+      },
+      "duplicate": {
+        "title": "중복 설정",
+        "body": "{{total}}회 설정됨"
+      },
+      "stale_sync_copies": {
+        "title": "오래된 동기화 사본",
+        "body": "대체된 ~gN 폴더: {{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "잘못된 MCP 항목",
+        "body": "이 서버에는 명령도 URL도 없습니다."
+      }
+    },
+    "scopes": {
+      "user": "사용자",
+      "project": "프로젝트",
+      "local": "로컬",
+      "managed": "관리형"
+    },
+    "source_kinds": {
+      "github": "GitHub 저장소",
+      "claude_ai_sync": "claude.ai 동기화",
+      "folder": "폴더",
+      "config_file": "설정 파일",
+      "app_config": "앱 설정"
+    }
   }
 }

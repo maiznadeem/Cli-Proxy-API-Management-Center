@@ -127,7 +127,8 @@
     "logs": "Logs",
     "system_info": "About",
     "plugin_store": "Plugin store",
-    "usage": "Usage"
+    "usage": "Usage",
+    "installed": "Installed"
   },
   "nav_groups": {
     "operate": "Operate",
@@ -149,7 +150,8 @@
     "logs": "Request tracing",
     "config_management": "Gateway configuration",
     "system_info": "Runtime & diagnostics",
-    "usage": "Tokens & estimated cost"
+    "usage": "Tokens & estimated cost",
+    "installed": "Agent tooling on this PC"
   },
   "dashboard": {
     "success_rate": "Success rate",
@@ -2725,5 +2727,222 @@
     "pricing_remove_row": "Remove row",
     "pricing_reset": "Reset to defaults",
     "pricing_invalid": "Every rate must be a number of 0 or more. Changes aren't saved until this is fixed."
+  },
+  "installed": {
+    "title": "Installed",
+    "scanned_at": "Scanned {{time}}",
+    "scan_duration": "Scan took {{ms}} ms",
+    "refresh": "Refresh",
+    "refresh_hint": "Scan this PC again and skip the 60-second cache",
+    "view_label": "View",
+    "counts_label": "Items by type",
+    "problems": "Problems",
+    "problems_label": "Problems found",
+    "problems_none": "No problems found.",
+    "tree_label": "Installed tooling",
+    "items": "Items: {{total}}",
+    "unavailable": "Unavailable",
+    "none": "None",
+    "loading": "Loading the installed inventory",
+    "disconnected": "Connect to the proxy to see what is installed.",
+    "unsupported": "This proxy build has no installed inventory yet. Update the proxy to use this page.",
+    "load_error": "Couldn't read the installed inventory: {{message}}",
+    "retry": "Try again",
+    "empty_title": "Nothing found",
+    "empty_desc": "The scan found no agent tooling on this PC.",
+    "select_title": "Pick an item",
+    "select_desc": "Choose something in the tree to see where it comes from and where it loads.",
+    "breadcrumb_label": "Where this comes from",
+    "flags_label": "Flags",
+    "offered_offered": "Offered: {{total}}",
+    "offered_installed": "Installed: {{total}}",
+    "offered_search": "Search the catalogue…",
+    "offered_search_label": "Search the marketplace catalogue",
+    "offered_empty": "This marketplace lists no plugins.",
+    "no_matches": "Nothing matches that search.",
+    "search_clear": "Clear search",
+    "pager_label": "Catalogue pages",
+    "pager_prev": "Previous",
+    "pager_next": "Next",
+    "pager_position": "Page {{page}} of {{pages}} · {{total}} found",
+    "catalog_label": "Catalog: {{type}}",
+    "catalog_search": "Search {{type}}…",
+    "catalog_search_label": "Search the catalog",
+    "catalog_empty": "Nothing found for: {{type}}",
+    "catalog_showing": "Showing {{shown}} of {{total}}",
+    "catalog_more": "Show more",
+    "dots_legend": "Dots: Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "Map",
+      "catalog": "Catalog"
+    },
+    "groups": {
+      "marketplaces": "GitHub marketplaces",
+      "sync": "claude.ai sync",
+      "local": "Local config",
+      "not_installed": "Apps not installed"
+    },
+    "levels": {
+      "bad": "Error",
+      "warn": "Warning",
+      "info": "Note"
+    },
+    "sections": {
+      "brings_in": "Everything it brings in",
+      "where_loads": "Where it loads",
+      "facts": "Facts",
+      "also_set_up": "Also set up as",
+      "offered": "Marketplace catalogue"
+    },
+    "load_state": {
+      "on": "Loads",
+      "off": "Blocked",
+      "na": "Not applicable"
+    },
+    "values": {
+      "on": "On",
+      "off": "Off",
+      "default": "Default",
+      "yes": "Yes",
+      "no": "No",
+      "tokens": "~{{tokens}} tokens when invoked"
+    },
+    "status": {
+      "installed": "Installed",
+      "available": "Available"
+    },
+    "columns": {
+      "name": "Name",
+      "kind": "Kind",
+      "comes_from": "Comes from",
+      "provided_by": "Provided by",
+      "loads_in": "Loads in",
+      "about": "About",
+      "version": "Version",
+      "contents": "Contents",
+      "transport": "Transport",
+      "target": "Target",
+      "event": "Event",
+      "matcher": "Matcher",
+      "model": "Model",
+      "context": "Context cost",
+      "plugin": "Plugin",
+      "category": "Category",
+      "status": "Status"
+    },
+    "types": {
+      "source": "Source",
+      "marketplace": "Marketplace",
+      "plugin": "Plugin",
+      "skill": "Skill",
+      "agent": "Agent",
+      "command": "Command",
+      "hook": "Hook",
+      "mcp": "MCP server",
+      "extension": "Extension"
+    },
+    "types_plural": {
+      "source": "Sources",
+      "marketplace": "Marketplaces",
+      "plugin": "Plugins",
+      "skill": "Skills",
+      "agent": "Agents",
+      "command": "Commands",
+      "hook": "Hooks",
+      "mcp": "MCP servers",
+      "extension": "Extensions"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "Enabled in settings.json",
+      "disabled_in_settings": "Disabled in settings.json",
+      "disabled_by_t3_override": "Turned off by the T3 override file",
+      "inherited_from_settings": "Inherited from settings.json",
+      "skill_override_off": "Skill turned off by an override",
+      "personal_skill_folder": "Personal skill folder",
+      "sync_disabled_in_t3": "claude.ai sync is off in T3",
+      "synced_from_claude_ai": "Synced from claude.ai",
+      "provisioned_by_org": "Provided by your organization",
+      "user_mcp_config": "User MCP config",
+      "project_mcp_config": "Project MCP config",
+      "desktop_config": "Claude Desktop config",
+      "desktop_extension": "Claude Desktop extension",
+      "desktop_no_code_plugins": "Claude Desktop doesn't load Claude Code plugins",
+      "codex_config": "Codex config",
+      "vscode_config": "VS Code config",
+      "cursor_config": "Cursor config"
+    },
+    "facts": {
+      "version": "Version",
+      "commit": "Commit",
+      "scope": "Scope",
+      "author": "Author",
+      "owner": "Owner",
+      "marketplace": "Marketplace",
+      "repository": "Repository",
+      "installed_at": "Installed",
+      "updated_at": "Updated",
+      "last_refreshed": "Last refreshed",
+      "auto_update": "Auto-update",
+      "bytes": "On disk",
+      "path": "Path",
+      "context_tokens": "Context cost",
+      "model": "Model",
+      "transport": "Transport",
+      "target": "Target",
+      "env_keys": "Environment variables (names only)",
+      "secrets_masked": "Secrets hidden",
+      "event": "Event",
+      "matcher": "Matcher",
+      "runs": "Runs",
+      "defined_in": "Defined in",
+      "organization": "Organization",
+      "user": "User",
+      "account_email": "Account",
+      "stale_copies": "Old copies",
+      "copies": "Copies",
+      "offered_count": "Offered",
+      "installed_count": "Installed"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "Heavy marketplace",
+        "body": "Takes {{size}} on disk."
+      },
+      "duplicate": {
+        "title": "Set up more than once",
+        "body": "Set up {{total}}×"
+      },
+      "stale_sync_copies": {
+        "title": "Old synced copies",
+        "body": "Superseded ~gN folders: {{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "Invalid MCP entry",
+        "body": "The server has neither a command nor a URL."
+      }
+    },
+    "scopes": {
+      "user": "User",
+      "project": "Project",
+      "local": "Local",
+      "managed": "Managed"
+    },
+    "source_kinds": {
+      "github": "GitHub repository",
+      "claude_ai_sync": "claude.ai sync",
+      "folder": "Folder",
+      "config_file": "Config file",
+      "app_config": "App config"
+    }
   }
 }

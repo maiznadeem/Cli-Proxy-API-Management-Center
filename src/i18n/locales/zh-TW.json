@@ -127,7 +127,8 @@
     "logs": "記錄",
     "system_info": "關於",
     "plugin_store": "插件商店",
-    "usage": "Usage"
+    "usage": "Usage",
+    "installed": "已安裝"
   },
   "nav_groups": {
     "operate": "運行",
@@ -149,7 +150,8 @@
     "logs": "請求追蹤與排查",
     "config_management": "閘道基礎設定",
     "system_info": "運行與診斷資訊",
-    "usage": "Tokens & estimated cost"
+    "usage": "Tokens & estimated cost",
+    "installed": "此電腦上的代理工具"
   },
   "dashboard": {
     "success_rate": "成功率",
@@ -2767,5 +2769,222 @@
     "pricing_remove_row": "Remove row",
     "pricing_reset": "Reset to defaults",
     "pricing_invalid": "Every rate must be a number of 0 or more. Changes aren't saved until this is fixed."
+  },
+  "installed": {
+    "title": "已安裝",
+    "scanned_at": "掃描於 {{time}}",
+    "scan_duration": "掃描耗時 {{ms}} 毫秒",
+    "refresh": "重新整理",
+    "refresh_hint": "重新掃描此電腦，略過 60 秒快取",
+    "view_label": "檢視",
+    "counts_label": "依類型統計",
+    "problems": "問題",
+    "problems_label": "發現的問題",
+    "problems_none": "未發現問題。",
+    "tree_label": "已安裝的工具",
+    "items": "項目：{{total}}",
+    "unavailable": "無法取得",
+    "none": "無",
+    "loading": "正在載入已安裝清單",
+    "disconnected": "連線到代理後即可檢視已安裝的內容。",
+    "unsupported": "此代理版本尚未提供已安裝清單。請升級代理後使用此頁面。",
+    "load_error": "無法讀取已安裝清單：{{message}}",
+    "retry": "重試",
+    "empty_title": "找不到任何內容",
+    "empty_desc": "掃描未在此電腦上發現代理工具。",
+    "select_title": "請選擇一項",
+    "select_desc": "在左側樹狀結構中選擇一項，查看它的來源以及在哪裡載入。",
+    "breadcrumb_label": "來源路徑",
+    "flags_label": "標記",
+    "offered_offered": "提供：{{total}}",
+    "offered_installed": "已安裝：{{total}}",
+    "offered_search": "搜尋目錄…",
+    "offered_search_label": "搜尋市集目錄",
+    "offered_empty": "此市集沒有列出任何外掛。",
+    "no_matches": "沒有符合的結果。",
+    "search_clear": "清除搜尋",
+    "pager_label": "目錄分頁",
+    "pager_prev": "上一頁",
+    "pager_next": "下一頁",
+    "pager_position": "第 {{page}} / {{pages}} 頁 · 共 {{total}} 項",
+    "catalog_label": "目錄：{{type}}",
+    "catalog_search": "搜尋{{type}}…",
+    "catalog_search_label": "搜尋目錄",
+    "catalog_empty": "找不到：{{type}}",
+    "catalog_showing": "顯示 {{shown}} / {{total}}",
+    "catalog_more": "顯示更多",
+    "dots_legend": "圓點依序為：Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "圖譜",
+      "catalog": "目錄"
+    },
+    "groups": {
+      "marketplaces": "GitHub 外掛市集",
+      "sync": "claude.ai 同步",
+      "local": "本機設定",
+      "not_installed": "未安裝的應用程式"
+    },
+    "levels": {
+      "bad": "錯誤",
+      "warn": "警告",
+      "info": "提示"
+    },
+    "sections": {
+      "brings_in": "它帶來的全部內容",
+      "where_loads": "載入位置",
+      "facts": "詳細資訊",
+      "also_set_up": "其他設定位置",
+      "offered": "市集目錄"
+    },
+    "load_state": {
+      "on": "已載入",
+      "off": "已封鎖",
+      "na": "不適用"
+    },
+    "values": {
+      "on": "開啟",
+      "off": "關閉",
+      "default": "預設",
+      "yes": "是",
+      "no": "否",
+      "tokens": "呼叫時約 {{tokens}} 個 token"
+    },
+    "status": {
+      "installed": "已安裝",
+      "available": "可安裝"
+    },
+    "columns": {
+      "name": "名稱",
+      "kind": "類型",
+      "comes_from": "來源於",
+      "provided_by": "提供者",
+      "loads_in": "載入於",
+      "about": "說明",
+      "version": "版本",
+      "contents": "內容",
+      "transport": "傳輸方式",
+      "target": "目標",
+      "event": "事件",
+      "matcher": "比對器",
+      "model": "模型",
+      "context": "上下文開銷",
+      "plugin": "外掛",
+      "category": "分類",
+      "status": "狀態"
+    },
+    "types": {
+      "source": "來源",
+      "marketplace": "外掛市集",
+      "plugin": "外掛",
+      "skill": "技能",
+      "agent": "代理",
+      "command": "命令",
+      "hook": "掛鉤",
+      "mcp": "MCP 伺服器",
+      "extension": "擴充功能"
+    },
+    "types_plural": {
+      "source": "來源",
+      "marketplace": "外掛市集",
+      "plugin": "外掛",
+      "skill": "技能",
+      "agent": "代理",
+      "command": "命令",
+      "hook": "掛鉤",
+      "mcp": "MCP 伺服器",
+      "extension": "擴充功能"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "在 settings.json 中啟用",
+      "disabled_in_settings": "在 settings.json 中停用",
+      "disabled_by_t3_override": "被 T3 覆寫檔案關閉",
+      "inherited_from_settings": "繼承自 settings.json",
+      "skill_override_off": "技能被覆寫設定關閉",
+      "personal_skill_folder": "個人技能資料夾",
+      "sync_disabled_in_t3": "T3 中已關閉 claude.ai 同步",
+      "synced_from_claude_ai": "從 claude.ai 同步",
+      "provisioned_by_org": "由所屬組織提供",
+      "user_mcp_config": "使用者層級 MCP 設定",
+      "project_mcp_config": "專案層級 MCP 設定",
+      "desktop_config": "Claude Desktop 設定",
+      "desktop_extension": "Claude Desktop 擴充功能",
+      "desktop_no_code_plugins": "Claude Desktop 不會載入 Claude Code 外掛",
+      "codex_config": "Codex 設定",
+      "vscode_config": "VS Code 設定",
+      "cursor_config": "Cursor 設定"
+    },
+    "facts": {
+      "version": "版本",
+      "commit": "提交",
+      "scope": "範圍",
+      "author": "作者",
+      "owner": "擁有者",
+      "marketplace": "外掛市集",
+      "repository": "儲存庫",
+      "installed_at": "安裝時間",
+      "updated_at": "更新時間",
+      "last_refreshed": "上次重新整理",
+      "auto_update": "自動更新",
+      "bytes": "磁碟用量",
+      "path": "路徑",
+      "context_tokens": "上下文開銷",
+      "model": "模型",
+      "transport": "傳輸方式",
+      "target": "目標",
+      "env_keys": "環境變數（僅名稱）",
+      "secrets_masked": "已隱藏的密鑰",
+      "event": "事件",
+      "matcher": "比對器",
+      "runs": "執行方式",
+      "defined_in": "定義於",
+      "organization": "組織",
+      "user": "使用者",
+      "account_email": "帳號",
+      "stale_copies": "舊副本",
+      "copies": "副本",
+      "offered_count": "提供數量",
+      "installed_count": "已安裝數量"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "外掛市集過大",
+        "body": "佔用磁碟 {{size}}。"
+      },
+      "duplicate": {
+        "title": "重複設定",
+        "body": "重複設定 {{total}} 次"
+      },
+      "stale_sync_copies": {
+        "title": "舊的同步副本",
+        "body": "已被取代的 ~gN 資料夾：{{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "MCP 項目無效",
+        "body": "該伺服器既沒有命令也沒有 URL。"
+      }
+    },
+    "scopes": {
+      "user": "使用者",
+      "project": "專案",
+      "local": "本機",
+      "managed": "受管理"
+    },
+    "source_kinds": {
+      "github": "GitHub 儲存庫",
+      "claude_ai_sync": "claude.ai 同步",
+      "folder": "資料夾",
+      "config_file": "設定檔",
+      "app_config": "應用程式設定"
+    }
   }
 }

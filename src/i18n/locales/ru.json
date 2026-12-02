@@ -127,7 +127,8 @@
     "logs": "Журналы",
     "system_info": "О программе",
     "plugin_store": "Магазин плагинов",
-    "usage": "Usage"
+    "usage": "Usage",
+    "installed": "Установлено"
   },
   "nav_groups": {
     "operate": "Работа",
@@ -149,7 +150,8 @@
     "logs": "Трассировка запросов",
     "config_management": "Базовая конфигурация шлюза",
     "system_info": "Состояние и диагностика",
-    "usage": "Tokens & estimated cost"
+    "usage": "Tokens & estimated cost",
+    "installed": "Инструменты агентов на этом ПК"
   },
   "dashboard": {
     "summary_credentials_many": "{{count}} учётных записей",
@@ -2763,5 +2765,222 @@
     "not_found_desc": "Эта страница плагина не объявлена в текущем списке плагинов бэкенда.",
     "empty_src": "URL страницы плагина пуст",
     "empty_src_desc": "Этот пункт меню плагина не содержит URL встраиваемой страницы."
+  },
+  "installed": {
+    "title": "Установлено",
+    "scanned_at": "Сканирование: {{time}}",
+    "scan_duration": "Сканирование заняло {{ms}} мс",
+    "refresh": "Обновить",
+    "refresh_hint": "Повторно просканировать этот ПК, минуя кэш на 60 секунд",
+    "view_label": "Вид",
+    "counts_label": "Элементы по типам",
+    "problems": "Проблемы",
+    "problems_label": "Найденные проблемы",
+    "problems_none": "Проблем не найдено.",
+    "tree_label": "Установленные инструменты",
+    "items": "Элементов: {{total}}",
+    "unavailable": "Недоступно",
+    "none": "Нет",
+    "loading": "Загрузка списка установленного",
+    "disconnected": "Подключитесь к прокси, чтобы увидеть, что установлено.",
+    "unsupported": "В этой сборке прокси ещё нет списка установленного. Обновите прокси, чтобы использовать эту страницу.",
+    "load_error": "Не удалось прочитать список установленного: {{message}}",
+    "retry": "Повторить",
+    "empty_title": "Ничего не найдено",
+    "empty_desc": "Сканирование не нашло инструментов агентов на этом ПК.",
+    "select_title": "Выберите элемент",
+    "select_desc": "Выберите элемент в дереве, чтобы увидеть, откуда он взялся и где загружается.",
+    "breadcrumb_label": "Откуда это взялось",
+    "flags_label": "Отметки",
+    "offered_offered": "Предлагается: {{total}}",
+    "offered_installed": "Установлено: {{total}}",
+    "offered_search": "Поиск по каталогу…",
+    "offered_search_label": "Поиск по каталогу маркетплейса",
+    "offered_empty": "В этом маркетплейсе нет плагинов.",
+    "no_matches": "По этому запросу ничего не найдено.",
+    "search_clear": "Очистить поиск",
+    "pager_label": "Страницы каталога",
+    "pager_prev": "Назад",
+    "pager_next": "Вперёд",
+    "pager_position": "Страница {{page}} из {{pages}} · найдено: {{total}}",
+    "catalog_label": "Каталог: {{type}}",
+    "catalog_search": "Поиск: {{type}}…",
+    "catalog_search_label": "Поиск по каталогу",
+    "catalog_empty": "Ничего не найдено: {{type}}",
+    "catalog_showing": "Показано {{shown}} из {{total}}",
+    "catalog_more": "Показать ещё",
+    "dots_legend": "Точки: Claude Code · T3 Code · Claude Desktop",
+    "views": {
+      "map": "Карта",
+      "catalog": "Каталог"
+    },
+    "groups": {
+      "marketplaces": "Маркетплейсы GitHub",
+      "sync": "Синхронизация claude.ai",
+      "local": "Локальная конфигурация",
+      "not_installed": "Приложения не установлены"
+    },
+    "levels": {
+      "bad": "Ошибка",
+      "warn": "Предупреждение",
+      "info": "Примечание"
+    },
+    "sections": {
+      "brings_in": "Всё, что он приносит",
+      "where_loads": "Где загружается",
+      "facts": "Сведения",
+      "also_set_up": "Также настроено как",
+      "offered": "Каталог маркетплейса"
+    },
+    "load_state": {
+      "on": "Загружается",
+      "off": "Заблокировано",
+      "na": "Не применимо"
+    },
+    "values": {
+      "on": "Вкл.",
+      "off": "Выкл.",
+      "default": "По умолчанию",
+      "yes": "Да",
+      "no": "Нет",
+      "tokens": "~{{tokens}} токенов при вызове"
+    },
+    "status": {
+      "installed": "Установлен",
+      "available": "Доступен"
+    },
+    "columns": {
+      "name": "Название",
+      "kind": "Тип",
+      "comes_from": "Источник",
+      "provided_by": "Предоставляет",
+      "loads_in": "Загружается в",
+      "about": "Описание",
+      "version": "Версия",
+      "contents": "Состав",
+      "transport": "Транспорт",
+      "target": "Цель",
+      "event": "Событие",
+      "matcher": "Условие",
+      "model": "Модель",
+      "context": "Расход контекста",
+      "plugin": "Плагин",
+      "category": "Категория",
+      "status": "Статус"
+    },
+    "types": {
+      "source": "Источник",
+      "marketplace": "Маркетплейс",
+      "plugin": "Плагин",
+      "skill": "Навык",
+      "agent": "Агент",
+      "command": "Команда",
+      "hook": "Хук",
+      "mcp": "MCP-сервер",
+      "extension": "Расширение"
+    },
+    "types_plural": {
+      "source": "Источники",
+      "marketplace": "Маркетплейсы",
+      "plugin": "Плагины",
+      "skill": "Навыки",
+      "agent": "Агенты",
+      "command": "Команды",
+      "hook": "Хуки",
+      "mcp": "MCP-серверы",
+      "extension": "Расширения"
+    },
+    "apps": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "codex": "Codex",
+      "vscode": "VS Code",
+      "cursor": "Cursor",
+      "gemini": "Gemini CLI",
+      "opencode": "OpenCode"
+    },
+    "reasons": {
+      "enabled_in_settings": "Включено в settings.json",
+      "disabled_in_settings": "Отключено в settings.json",
+      "disabled_by_t3_override": "Выключено файлом переопределений T3",
+      "inherited_from_settings": "Унаследовано из settings.json",
+      "skill_override_off": "Навык выключен переопределением",
+      "personal_skill_folder": "Личная папка навыков",
+      "sync_disabled_in_t3": "Синхронизация claude.ai в T3 выключена",
+      "synced_from_claude_ai": "Синхронизировано из claude.ai",
+      "provisioned_by_org": "Предоставлено организацией",
+      "user_mcp_config": "Пользовательская конфигурация MCP",
+      "project_mcp_config": "Конфигурация MCP проекта",
+      "desktop_config": "Конфигурация Claude Desktop",
+      "desktop_extension": "Расширение Claude Desktop",
+      "desktop_no_code_plugins": "Claude Desktop не загружает плагины Claude Code",
+      "codex_config": "Конфигурация Codex",
+      "vscode_config": "Конфигурация VS Code",
+      "cursor_config": "Конфигурация Cursor"
+    },
+    "facts": {
+      "version": "Версия",
+      "commit": "Коммит",
+      "scope": "Область",
+      "author": "Автор",
+      "owner": "Владелец",
+      "marketplace": "Маркетплейс",
+      "repository": "Репозиторий",
+      "installed_at": "Установлено",
+      "updated_at": "Обновлено",
+      "last_refreshed": "Последнее обновление",
+      "auto_update": "Автообновление",
+      "bytes": "На диске",
+      "path": "Путь",
+      "context_tokens": "Расход контекста",
+      "model": "Модель",
+      "transport": "Транспорт",
+      "target": "Цель",
+      "env_keys": "Переменные окружения (только имена)",
+      "secrets_masked": "Скрытые секреты",
+      "event": "Событие",
+      "matcher": "Условие",
+      "runs": "Запуск",
+      "defined_in": "Определено в",
+      "organization": "Организация",
+      "user": "Пользователь",
+      "account_email": "Учётная запись",
+      "stale_copies": "Старые копии",
+      "copies": "Копии",
+      "offered_count": "Предлагается",
+      "installed_count": "Установлено"
+    },
+    "flags": {
+      "heavy_marketplace": {
+        "title": "Тяжёлый маркетплейс",
+        "body": "Занимает на диске {{size}}."
+      },
+      "duplicate": {
+        "title": "Настроено повторно",
+        "body": "Настроено раз: {{total}}"
+      },
+      "stale_sync_copies": {
+        "title": "Старые синхронизированные копии",
+        "body": "Заменённых папок ~gN: {{total}}"
+      },
+      "mcp_config_invalid": {
+        "title": "Некорректная запись MCP",
+        "body": "У сервера нет ни команды, ни URL."
+      }
+    },
+    "scopes": {
+      "user": "Пользователь",
+      "project": "Проект",
+      "local": "Локально",
+      "managed": "Управляемый"
+    },
+    "source_kinds": {
+      "github": "Репозиторий GitHub",
+      "claude_ai_sync": "Синхронизация claude.ai",
+      "folder": "Папка",
+      "config_file": "Файл конфигурации",
+      "app_config": "Конфигурация приложения"
+    }
   }
 }

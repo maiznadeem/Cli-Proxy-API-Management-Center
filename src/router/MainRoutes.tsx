@@ -9,6 +9,7 @@ import { QuotaPage } from '@/features/quota/QuotaPage';
 import { RoutingPage } from '@/features/routing/RoutingPage';
 import { ThreadsPage } from '@/features/threads/ThreadsPage';
 import { UsagePage } from '@/features/usage/UsagePage';
+import { InstalledPage } from '@/features/installed/InstalledPage';
 import { PluginResourcePage } from '@/features/plugins/PluginResourcePage';
 import { PluginsPage } from '@/features/plugins/PluginsPage';
 import { PLUGINS_STORE_PATH } from '@/features/plugins/pluginsView';
@@ -34,6 +35,7 @@ const createMainRoutes = (supportsPlugin: boolean) => [
   { path: '/quota', element: <QuotaPage /> },
   { path: '/threads', element: <ThreadsPage /> },
   { path: '/usage', element: <UsagePage /> },
+  { path: '/installed', element: <InstalledPage /> },
   ...(supportsPlugin
     ? [
         { path: '/plugin-pages/:pluginId/:menuIndex', element: <PluginResourcePage /> },
