@@ -3034,11 +3034,14 @@
       "already_enabled": "Zaten açık",
       "already_disabled": "Zaten kapalı",
       "not_user_scope": "Kullanıcı ayarlarınızın dışında kurulmuş",
-      "not_personal_skill": "Yalnızca kişisel beceriler kaldırılabilir",
       "managed_by_org": "Kuruluşunuz tarafından yönetiliyor",
       "synced_from_claude_ai": "claude.ai'dan eşitleniyor; orada değiştirin",
       "no_cli": "Bu bilgisayarda Claude CLI bulunamadı",
-      "local_only": "Değişiklikler yalnızca bu bilgisayardan"
+      "local_only": "Değişiklikler yalnızca bu bilgisayardan",
+      "app_not_installed": "Bu uygulama bu bilgisayarda kurulu değil",
+      "linked_folder": "Klasör bir bağlantı; işaret ettiği yerde kaldırın",
+      "missing_config": "Artık yapılandırma dosyasında değil",
+      "config_unreadable": "Bir ayar dosyası okunamadı"
     },
     "action_errors": {
       "local_only": "Değişiklikler yalnızca bu bilgisayardan",
@@ -3048,7 +3051,13 @@
       "not_available": "Bu değişiklik şu anda yapılamıyor",
       "changed_since_preview": "Önizlemeden sonra bir dosya değişti; hiçbir şey yazılmadı.",
       "unknown_plan": "Önizlemenin süresi doldu. Yeniden önizleyin.",
-      "command_failed": "Komut başarısız oldu"
+      "command_failed": "Komut başarısız oldu",
+      "bad_request": "İstek hatalı biçimlendirilmiş.",
+      "unknown_backup": "Bu yedek artık yok.",
+      "bad_backup": "Bu yedek bozuk, geri yüklenemez.",
+      "backup_failed": "Yedek alınamadı, bu yüzden hiçbir şey değiştirilmedi.",
+      "backup_missing": "Yedekte bir dosya eksik.",
+      "write_failed": "Bir dosya yazılamadı."
     },
     "plan_kinds": {
       "edit": "Dosya düzenleme",
@@ -3056,26 +3065,33 @@
       "move": "Klasör taşıma"
     },
     "warnings": {
-      "app_running": "Bu dosyayı kullanan bir uygulama çalışıyor; değişiklikten sonra onu yeniden başlatın.",
-      "secrets_masked": "Gizli değerler bu önizlemede gizlenir; gerçek dosya onları korur.",
-      "removes_children": "Bu öğenin getirdiği her şey de onunla gider.",
-      "restart_required": "Bu değişikliğin fark edilmesi için bir uygulamanın yeniden başlaması gerekir."
+      "t3_override_wins": "T3 Code bu eklenti için kendi ayarına sahip ve T3 Code içinde o geçerli.",
+      "file_created": "Ayar dosyası henüz yok, oluşturulacak.",
+      "restore_does_not_reinstall": "Yedeği geri yüklemek ayar dosyalarını geri koyar ama eklentiyi yeniden kurmaz.",
+      "plugin_disabled": "Eklentinin kendisi T3 Code içinde kapalı, bu yüzden bu beceri orada yine yüklenmez.",
+      "may_need_confirmation": "Claude CLI onay isteyebilir; bu da komutun başarısız olmasına yol açabilir."
     },
     "health": {
       "ok": "Yanıt veriyor",
       "auth_required": "Oturum açmak gerekli",
       "failed": "Başarısız",
       "timeout": "Zaman aşımı",
-      "unsupported": "Denetlenemez",
+      "unsupported": "Denetlenemiyor",
       "not_checked": "Denetlenmedi"
     },
     "health_errors": {
       "unreachable": "Sunucuya ulaşılamıyor",
       "exited": "Sunucu yanıt vermeden kapandı",
-      "no_command": "Yapılandırılmış komut yok",
-      "bad_response": "Beklenmeyen yanıt",
       "spawn_failed": "Sunucu başlatılamadı",
-      "http": "HTTP {{status}}"
-    }
+      "http": "HTTP {{status}}",
+      "not_found": "Komut bu bilgisayarda bulunamadı",
+      "init_error": "Sunucu bir hatayla yanıt verdi",
+      "no_result": "Sunucudan kullanılabilir yanıt gelmedi",
+      "bad_url": "Sunucu adresi geçerli değil",
+      "env_not_read": "Tarama ortam ayarlarını okumadığı için başlatılmıyor",
+      "no_config": "Sunucu ayarı bulunamadı",
+      "timeout": "Zamanında yanıt yok"
+    },
+    "action_reason_for": "{{scopes}}: {{reason}}"
   }
 }

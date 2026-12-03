@@ -3048,11 +3048,14 @@
       "already_enabled": "已启用",
       "already_disabled": "已停用",
       "not_user_scope": "在用户设置之外配置",
-      "not_personal_skill": "只能移除个人技能",
       "managed_by_org": "由你的组织管理",
       "synced_from_claude_ai": "从 claude.ai 同步，请在那里更改",
       "no_cli": "在此电脑上找不到 Claude CLI",
-      "local_only": "只能在本机上更改"
+      "local_only": "只能在本机上更改",
+      "app_not_installed": "此电脑上未安装该应用",
+      "linked_folder": "该文件夹是链接，请到其指向的位置移除",
+      "missing_config": "已不在配置文件中",
+      "config_unreadable": "无法读取某个设置文件"
     },
     "action_errors": {
       "local_only": "只能在本机上更改",
@@ -3062,7 +3065,13 @@
       "not_available": "目前无法进行此更改",
       "changed_since_preview": "预览后有文件发生了变化，未写入任何内容。",
       "unknown_plan": "预览已过期，请重新预览。",
-      "command_failed": "命令执行失败"
+      "command_failed": "命令执行失败",
+      "bad_request": "请求格式有误。",
+      "unknown_backup": "该备份已不存在。",
+      "bad_backup": "该备份已损坏，无法恢复。",
+      "backup_failed": "无法创建备份，因此未做任何更改。",
+      "backup_missing": "备份中缺少一个文件。",
+      "write_failed": "无法写入文件。"
     },
     "plan_kinds": {
       "edit": "编辑文件",
@@ -3070,10 +3079,11 @@
       "move": "移动文件夹"
     },
     "warnings": {
-      "app_running": "使用此文件的应用正在运行，更改后请重启它。",
-      "secrets_masked": "此预览中隐藏了机密值，实际文件会保留它们。",
-      "removes_children": "此项带来的所有内容也会一并移除。",
-      "restart_required": "需要重启应用才能生效。"
+      "t3_override_wins": "T3 Code 对此插件有自己的设置，在 T3 Code 中以它为准。",
+      "file_created": "设置文件尚不存在，将会创建。",
+      "restore_does_not_reinstall": "恢复备份会还原设置文件，但不会重新安装插件。",
+      "plugin_disabled": "插件本身在 T3 Code 中已停用，因此此技能仍不会在那里加载。",
+      "may_need_confirmation": "Claude CLI 可能会请求确认，这可能导致命令失败。"
     },
     "health": {
       "ok": "有响应",
@@ -3086,10 +3096,16 @@
     "health_errors": {
       "unreachable": "无法连接服务器",
       "exited": "服务器在响应前退出",
-      "no_command": "未配置命令",
-      "bad_response": "意外的响应",
       "spawn_failed": "无法启动服务器",
-      "http": "HTTP {{status}}"
-    }
+      "http": "HTTP {{status}}",
+      "not_found": "在此电脑上找不到命令",
+      "init_error": "服务器返回了错误",
+      "no_result": "服务器没有给出可用的响应",
+      "bad_url": "服务器地址无效",
+      "env_not_read": "扫描不会读取其环境变量，因此不会启动它",
+      "no_config": "找不到服务器设置",
+      "timeout": "未及时响应"
+    },
+    "action_reason_for": "{{scopes}}：{{reason}}"
   }
 }

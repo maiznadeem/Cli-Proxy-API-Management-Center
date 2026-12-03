@@ -3034,11 +3034,14 @@
       "already_enabled": "Already on",
       "already_disabled": "Already off",
       "not_user_scope": "Set up outside your user settings",
-      "not_personal_skill": "Only personal skills can be removed",
       "managed_by_org": "Managed by your organisation",
       "synced_from_claude_ai": "Synced from claude.ai; change it there",
       "no_cli": "The Claude CLI was not found on this PC",
-      "local_only": "Changes only from this PC"
+      "local_only": "Changes only from this PC",
+      "app_not_installed": "That app isn't installed on this PC",
+      "linked_folder": "The folder is a link; remove it where it points",
+      "missing_config": "No longer in the config file",
+      "config_unreadable": "A settings file couldn't be read"
     },
     "action_errors": {
       "local_only": "Changes only from this PC",
@@ -3048,7 +3051,13 @@
       "not_available": "This change isn't possible right now",
       "changed_since_preview": "A file changed after the preview; nothing was written.",
       "unknown_plan": "The preview expired. Preview again.",
-      "command_failed": "The command failed"
+      "command_failed": "The command failed",
+      "bad_request": "The request was malformed.",
+      "unknown_backup": "That backup no longer exists.",
+      "bad_backup": "That backup is damaged and can't be restored.",
+      "backup_failed": "Couldn't make the backup, so nothing was changed.",
+      "backup_missing": "A file is missing from the backup.",
+      "write_failed": "Couldn't write a file."
     },
     "plan_kinds": {
       "edit": "Edit files",
@@ -3056,26 +3065,33 @@
       "move": "Move a folder"
     },
     "warnings": {
-      "app_running": "An app that uses this file is running; restart it after the change.",
-      "secrets_masked": "Secret values are hidden in this preview; the real file keeps them.",
-      "removes_children": "Everything this item brings in goes with it.",
-      "restart_required": "An app must restart to notice this change."
+      "t3_override_wins": "T3 Code has its own setting for this plugin, and that one wins in T3 Code.",
+      "file_created": "The settings file doesn't exist yet and will be created.",
+      "restore_does_not_reinstall": "Restoring the backup puts the settings files back but won't reinstall the plugin.",
+      "plugin_disabled": "The plugin itself is off in T3 Code, so this skill still won't load there.",
+      "may_need_confirmation": "The Claude CLI may ask for confirmation, which can make the command fail."
     },
     "health": {
       "ok": "Answering",
       "auth_required": "Needs sign-in",
       "failed": "Failed",
       "timeout": "Timed out",
-      "unsupported": "Can't be checked",
+      "unsupported": "Can't check",
       "not_checked": "Not checked"
     },
     "health_errors": {
       "unreachable": "Can't reach the server",
       "exited": "The server stopped before answering",
-      "no_command": "No command configured",
-      "bad_response": "Unexpected answer",
       "spawn_failed": "Couldn't start the server",
-      "http": "HTTP {{status}}"
-    }
+      "http": "HTTP {{status}}",
+      "not_found": "Command not found on this PC",
+      "init_error": "The server answered with an error",
+      "no_result": "No usable answer from the server",
+      "bad_url": "The server address isn't valid",
+      "env_not_read": "Its environment settings aren't read by the scan, so it isn't started",
+      "no_config": "No server settings found",
+      "timeout": "No answer in time"
+    },
+    "action_reason_for": "{{scopes}}: {{reason}}"
   }
 }

@@ -3076,11 +3076,14 @@
       "already_enabled": "已啟用",
       "already_disabled": "已停用",
       "not_user_scope": "在使用者設定之外設定",
-      "not_personal_skill": "只能移除個人技能",
       "managed_by_org": "由你的組織管理",
       "synced_from_claude_ai": "從 claude.ai 同步，請在那裡變更",
       "no_cli": "在此電腦上找不到 Claude CLI",
-      "local_only": "只能在本機上變更"
+      "local_only": "只能在本機上變更",
+      "app_not_installed": "此電腦上未安裝該應用程式",
+      "linked_folder": "該資料夾是連結，請到其指向的位置移除",
+      "missing_config": "已不在設定檔中",
+      "config_unreadable": "無法讀取某個設定檔"
     },
     "action_errors": {
       "local_only": "只能在本機上變更",
@@ -3090,7 +3093,13 @@
       "not_available": "目前無法進行此變更",
       "changed_since_preview": "預覽後有檔案發生變化，未寫入任何內容。",
       "unknown_plan": "預覽已過期，請重新預覽。",
-      "command_failed": "命令執行失敗"
+      "command_failed": "命令執行失敗",
+      "bad_request": "請求格式有誤。",
+      "unknown_backup": "該備份已不存在。",
+      "bad_backup": "該備份已損壞，無法還原。",
+      "backup_failed": "無法建立備份，因此未做任何變更。",
+      "backup_missing": "備份中缺少一個檔案。",
+      "write_failed": "無法寫入檔案。"
     },
     "plan_kinds": {
       "edit": "編輯檔案",
@@ -3098,10 +3107,11 @@
       "move": "移動資料夾"
     },
     "warnings": {
-      "app_running": "使用此檔案的應用程式正在執行，變更後請重新啟動它。",
-      "secrets_masked": "此預覽中隱藏了機密值，實際檔案會保留它們。",
-      "removes_children": "此項目帶來的所有內容也會一併移除。",
-      "restart_required": "需要重新啟動應用程式才能生效。"
+      "t3_override_wins": "T3 Code 對此外掛有自己的設定，在 T3 Code 中以它為準。",
+      "file_created": "設定檔尚不存在，將會建立。",
+      "restore_does_not_reinstall": "還原備份會還原設定檔，但不會重新安裝外掛。",
+      "plugin_disabled": "外掛本身在 T3 Code 中已停用，因此此技能仍不會在那裡載入。",
+      "may_need_confirmation": "Claude CLI 可能會要求確認，這可能導致命令失敗。"
     },
     "health": {
       "ok": "有回應",
@@ -3114,10 +3124,16 @@
     "health_errors": {
       "unreachable": "無法連線伺服器",
       "exited": "伺服器在回應前結束",
-      "no_command": "未設定命令",
-      "bad_response": "非預期的回應",
       "spawn_failed": "無法啟動伺服器",
-      "http": "HTTP {{status}}"
-    }
+      "http": "HTTP {{status}}",
+      "not_found": "在此電腦上找不到命令",
+      "init_error": "伺服器回傳了錯誤",
+      "no_result": "伺服器沒有給出可用的回應",
+      "bad_url": "伺服器位址無效",
+      "env_not_read": "掃描不會讀取其環境變數，因此不會啟動它",
+      "no_config": "找不到伺服器設定",
+      "timeout": "未及時回應"
+    },
+    "action_reason_for": "{{scopes}}：{{reason}}"
   }
 }

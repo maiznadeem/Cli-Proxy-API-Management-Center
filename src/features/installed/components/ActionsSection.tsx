@@ -34,32 +34,42 @@ export function ActionsSection({
       ) : (
         <ul className={styles.actionRows}>
           {rows.map((row, index) => {
-            const reason = row.buttons[0]?.reason ?? '';
-            const reasonId = `${baseId}-${index}`;
-            const reasonText = reason ? labels.actionReason(reason) : '';
+            const reasonId = (group: number) => `${baseId}-${index}-${group}`;
+            const shared =
+              row.reasons.length === 1 && row.reasons[0].scopes.length === row.buttons.length;
+            const reasonText = (reason: string, scopes: string[]) =>
+              shared
+                ? labels.actionReason(reason)
+                : t('installed.action_reason_for', {
+                    scopes: scopes.map(labels.actionScope).join(', '),
+                    reason: labels.actionReason(reason),
+                  });
             return (
               <li key={row.op} className={styles.actionRow}>
                 <span className={styles.actionOp}>{labels.op(row.op)}</span>
                 <span className={styles.actionScopes}>
-                  {row.buttons.map((button) => (
-                    <Button
-                      key={button.scope}
-                      variant={row.op === 'remove' ? 'danger' : 'secondary'}
-                      size="sm"
-                      disabled={button.disabled}
-                      title={reasonText || undefined}
-                      aria-describedby={reason ? reasonId : undefined}
-                      onClick={() => onAction(button.op, button.scope)}
-                    >
-                      {labels.actionScope(button.scope)}
-                    </Button>
-                  ))}
+                  {row.buttons.map((button) => {
+                    const group = row.reasons.findIndex((entry) => entry.reason === button.reason);
+                    return (
+                      <Button
+                        key={button.scope}
+                        variant={row.op === 'remove' ? 'danger' : 'secondary'}
+                        size="sm"
+                        disabled={button.disabled}
+                        title={button.reason ? labels.actionReason(button.reason) : undefined}
+                        aria-describedby={group >= 0 ? reasonId(group) : undefined}
+                        onClick={() => onAction(button.op, button.scope)}
+                      >
+                        {labels.actionScope(button.scope)}
+                      </Button>
+                    );
+                  })}
                 </span>
-                {reason && (
-                  <span id={reasonId} className={styles.actionReason}>
-                    {reasonText}
+                {row.reasons.map((entry, group) => (
+                  <span key={entry.reason} id={reasonId(group)} className={styles.actionReason}>
+                    {reasonText(entry.reason, entry.scopes)}
                   </span>
-                )}
+                ))}
               </li>
             );
           })}

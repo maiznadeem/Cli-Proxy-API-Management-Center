@@ -17,25 +17,55 @@ export interface ActionButton {
   reason: string;
 }
 
+/** Disabled scopes that share one reason, so the reason is written once. */
+export interface ActionReasonGroup {
+  reason: string;
+  scopes: string[];
+}
+
 export interface ActionRow {
   op: string;
   buttons: ActionButton[];
+  /** One entry per distinct reason among the disabled buttons, in button order. */
+  reasons: ActionReasonGroup[];
 }
 
 /**
- * One row per op the backend listed, one button per scope. A blocked op stays visible with its
- * reason; without `canWrite` every button is disabled with the local-only reason (the backend's
- * own reason wins when the op is blocked anyway, since it says more).
+ * One row per op, one button per scope. The backend may send several entries for one op when
+ * availability differs by scope (enable `[claude_code]` already on, enable `[t3, everywhere]`
+ * possible), so rows group by op and each button takes the entry that lists its scope (the first
+ * one, if a scope appears twice). A blocked scope stays visible with its reason; without
+ * `canWrite` every button is disabled with the local-only reason (the backend's own reason wins
+ * on a blocked scope, since it says more).
  */
 export function buildActionRows(node: InstalledNode, canWrite: boolean): ActionRow[] {
-  return node.actions.map((action) => {
-    const reason = !action.available ? action.reason || '' : canWrite ? '' : LOCAL_ONLY_REASON;
-    const disabled = !action.available || !canWrite;
-    return {
-      op: action.op,
-      buttons: action.scopes.map((scope) => ({ op: action.op, scope, disabled, reason })),
-    };
-  });
+  const rows: ActionRow[] = [];
+  for (const action of node.actions) {
+    let row = rows.find((candidate) => candidate.op === action.op);
+    if (!row) {
+      row = { op: action.op, buttons: [], reasons: [] };
+      rows.push(row);
+    }
+    for (const scope of action.scopes) {
+      if (row.buttons.some((button) => button.scope === scope)) continue;
+      const reason = !action.available ? action.reason : canWrite ? '' : LOCAL_ONLY_REASON;
+      row.buttons.push({
+        op: action.op,
+        scope,
+        disabled: !action.available || !canWrite,
+        reason,
+      });
+    }
+  }
+  for (const row of rows) {
+    for (const button of row.buttons) {
+      if (!button.reason) continue;
+      const group = row.reasons.find((entry) => entry.reason === button.reason);
+      if (group) group.scopes.push(button.scope);
+      else row.reasons.push({ reason: button.reason, scopes: [button.scope] });
+    }
+  }
+  return rows;
 }
 
 /** MCP node ids, in graph order. */

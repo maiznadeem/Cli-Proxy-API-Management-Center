@@ -3076,11 +3076,14 @@
       "already_enabled": "Đã bật",
       "already_disabled": "Đã tắt",
       "not_user_scope": "Được thiết lập ngoài cài đặt người dùng của bạn",
-      "not_personal_skill": "Chỉ gỡ được kỹ năng cá nhân",
       "managed_by_org": "Do tổ chức của bạn quản lý",
       "synced_from_claude_ai": "Được đồng bộ từ claude.ai; hãy thay đổi ở đó",
       "no_cli": "Không tìm thấy Claude CLI trên máy này",
-      "local_only": "Chỉ thay đổi được từ máy này"
+      "local_only": "Chỉ thay đổi được từ máy này",
+      "app_not_installed": "Ứng dụng đó chưa được cài trên máy này",
+      "linked_folder": "Thư mục là liên kết; hãy gỡ ở nơi nó trỏ tới",
+      "missing_config": "Không còn trong tệp cấu hình",
+      "config_unreadable": "Không đọc được một tệp cài đặt"
     },
     "action_errors": {
       "local_only": "Chỉ thay đổi được từ máy này",
@@ -3090,7 +3093,13 @@
       "not_available": "Hiện không thể thực hiện thay đổi này",
       "changed_since_preview": "Một tệp đã thay đổi sau bản xem trước; không có gì được ghi.",
       "unknown_plan": "Bản xem trước đã hết hạn. Hãy xem trước lại.",
-      "command_failed": "Lệnh thất bại"
+      "command_failed": "Lệnh thất bại",
+      "bad_request": "Yêu cầu không hợp lệ.",
+      "unknown_backup": "Bản sao lưu đó không còn nữa.",
+      "bad_backup": "Bản sao lưu đó bị hỏng nên không khôi phục được.",
+      "backup_failed": "Không tạo được bản sao lưu nên không có gì thay đổi.",
+      "backup_missing": "Bản sao lưu bị thiếu một tệp.",
+      "write_failed": "Không ghi được tệp."
     },
     "plan_kinds": {
       "edit": "Sửa tệp",
@@ -3098,26 +3107,33 @@
       "move": "Di chuyển thư mục"
     },
     "warnings": {
-      "app_running": "Một ứng dụng dùng tệp này đang chạy; hãy khởi động lại nó sau khi thay đổi.",
-      "secrets_masked": "Giá trị bí mật được ẩn trong bản xem trước; tệp thật vẫn giữ chúng.",
-      "removes_children": "Mọi thứ mục này mang vào cũng sẽ bị gỡ theo.",
-      "restart_required": "Cần khởi động lại ứng dụng để nhận thay đổi này."
+      "t3_override_wins": "T3 Code có thiết lập riêng cho plugin này và thiết lập đó được ưu tiên trong T3 Code.",
+      "file_created": "Tệp cài đặt chưa có và sẽ được tạo.",
+      "restore_does_not_reinstall": "Khôi phục bản sao lưu sẽ đưa tệp cài đặt trở lại nhưng không cài lại plugin.",
+      "plugin_disabled": "Bản thân plugin đang tắt trong T3 Code nên kỹ năng này vẫn không được tải ở đó.",
+      "may_need_confirmation": "Claude CLI có thể hỏi xác nhận, khiến lệnh có thể thất bại."
     },
     "health": {
       "ok": "Đang phản hồi",
       "auth_required": "Cần đăng nhập",
       "failed": "Thất bại",
       "timeout": "Hết thời gian",
-      "unsupported": "Không thể kiểm tra",
+      "unsupported": "Không kiểm tra được",
       "not_checked": "Chưa kiểm tra"
     },
     "health_errors": {
       "unreachable": "Không kết nối được máy chủ",
       "exited": "Máy chủ dừng trước khi phản hồi",
-      "no_command": "Chưa cấu hình lệnh",
-      "bad_response": "Phản hồi không như mong đợi",
       "spawn_failed": "Không khởi động được máy chủ",
-      "http": "HTTP {{status}}"
-    }
+      "http": "HTTP {{status}}",
+      "not_found": "Không tìm thấy lệnh trên máy này",
+      "init_error": "Máy chủ trả về lỗi",
+      "no_result": "Máy chủ không trả lời được gì dùng được",
+      "bad_url": "Địa chỉ máy chủ không hợp lệ",
+      "env_not_read": "Quá trình quét không đọc biến môi trường của nó nên không khởi động",
+      "no_config": "Không tìm thấy cài đặt máy chủ",
+      "timeout": "Không phản hồi kịp thời"
+    },
+    "action_reason_for": "{{scopes}}: {{reason}}"
   }
 }

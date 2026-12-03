@@ -61,10 +61,53 @@ const plan: InstalledActionPlan = {
   ],
   command: [],
   restart: ['t3'],
-  warnings: ['secrets_masked'],
+  warnings: ['t3_override_wins'],
 };
 
 describe('action buttons', () => {
+  test('several entries for one op group into one row; each scope keeps its own availability', () => {
+    const node = makeNode({
+      id: 'p',
+      type: 'plugin',
+      actions: [
+        { op: 'enable', scopes: ['claude_code'], available: false, reason: 'already_enabled' },
+        { op: 'disable', scopes: ['claude_code', 'everywhere'], available: true, reason: '' },
+        { op: 'enable', scopes: ['t3', 'everywhere'], available: true, reason: '' },
+        { op: 'disable', scopes: ['t3'], available: false, reason: 'already_disabled' },
+      ],
+    });
+    const rows = buildActionRows(node, true);
+    expect(rows.map((row) => row.op)).toEqual(['enable', 'disable']);
+    expect(rows[0].buttons).toEqual([
+      { op: 'enable', scope: 'claude_code', disabled: true, reason: 'already_enabled' },
+      { op: 'enable', scope: 't3', disabled: false, reason: '' },
+      { op: 'enable', scope: 'everywhere', disabled: false, reason: '' },
+    ]);
+    expect(rows[0].reasons).toEqual([{ reason: 'already_enabled', scopes: ['claude_code'] }]);
+    expect(rows[1].buttons.map((button) => [button.scope, button.disabled])).toEqual([
+      ['claude_code', false],
+      ['everywhere', false],
+      ['t3', true],
+    ]);
+    // Read-only: the backend's reason stays on its scope, the rest say local-only.
+    const readOnlyRows = buildActionRows(node, false);
+    expect(readOnlyRows[0].reasons).toEqual([
+      { reason: 'already_enabled', scopes: ['claude_code'] },
+      { reason: 'local_only', scopes: ['t3', 'everywhere'] },
+    ]);
+  });
+
+  test('a split op renders one row with the reason tied to its scope', async () => {
+    await i18n.changeLanguage('en');
+    const node = writable.byId.get('pl:team-raptr@team-marketplace')!;
+    const html = render((labels) =>
+      createElement(DetailPane, { graph: writable, node, labels, onSelect: () => {} })
+    );
+    expect(html.match(/<span>Turn on<\/span>/g)?.length).toBe(1);
+    expect(html).toContain('Claude Code: Already on');
+    expect(html).toContain('T3 Code: Already off');
+  });
+
   test('writable and available: enabled with no reason', () => {
     const rows = buildActionRows(writable.byId.get(PLUGIN)!, true);
     const disable = rows.find((row) => row.op === 'disable')!;
@@ -195,6 +238,28 @@ describe('MCP health', () => {
     expect(html).toContain('Tools: 22');
   });
 
+  test('unsupported (env_not_read) reads "Can\'t check" and is not a problem', async () => {
+    await i18n.changeLanguage('en');
+    const id = 'mcp:user:plan';
+    expect(writable.payload.health[id]).toMatchObject({
+      status: 'unsupported',
+      errorCode: 'env_not_read',
+    });
+    expect(
+      collectHealthProblems(writable, writable.payload.health).some((p) => p.nodeId === id)
+    ).toBe(false);
+    const html = render((labels) =>
+      createElement(DetailPane, {
+        graph: writable,
+        node: writable.byId.get(id)!,
+        labels,
+        onSelect: () => {},
+      })
+    );
+    expect(html).toContain('Can&#x27;t check');
+    expect(html).toContain('environment settings aren&#x27;t read');
+  });
+
   test('problems count failed and timed-out servers only', () => {
     const problems = collectHealthProblems(writable, writable.payload.health);
     expect(problems.map((problem) => problem.nodeId).sort()).toEqual(
@@ -231,7 +296,7 @@ describe('MCP health', () => {
       'Needs sign-in',
       'Failed',
       'Timed out',
-      'Can&#x27;t be checked',
+      'Can&#x27;t check',
       'Not checked',
     ]) {
       expect(html).toContain(text);
@@ -293,7 +358,7 @@ describe('preview modal', () => {
     expect(html).not.toContain('<script>');
     expect(html).toContain('Restart T3 Code to see the change.');
     expect(html).toContain('copied to the backups folder first');
-    expect(html).toContain('Secret values are hidden in this preview');
+    expect(html).toContain('T3 Code has its own setting for this plugin');
     expect(html).toContain('>Apply<');
     expect(html).toContain('>Cancel<');
   });

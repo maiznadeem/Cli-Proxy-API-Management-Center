@@ -514,7 +514,8 @@
      "scopes": [
       "claude_code"
      ],
-     "available": true
+     "available": false,
+     "reason": "no_cli"
     }
    ]
   },
@@ -684,14 +685,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -793,14 +786,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -839,14 +824,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -885,14 +862,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -1197,16 +1166,7 @@
     "pl:playwright@claude-plugins-official",
     "mcp:user:playwright-edge-example-example-org"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "pl:skill-creator@claude-plugins-official",
@@ -1306,14 +1266,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -1565,14 +1517,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -1886,14 +1830,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2008,14 +1944,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2054,14 +1982,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2100,14 +2020,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2145,16 +2057,7 @@
     "pl:figma@claude-plugins-official",
     "ext:desktop:ant.dir.ant.figma.figma"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "pl:pr-review-toolkit@claude-plugins-official",
@@ -2478,14 +2381,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2524,14 +2419,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2570,14 +2457,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2677,16 +2556,7 @@
    "dupes": [
     "pl:slack@claude-plugins-official"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "pl:csharp-lsp@claude-plugins-official",
@@ -2860,14 +2730,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2906,14 +2768,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2952,14 +2806,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -2996,16 +2842,7 @@
    "dupes": [
     "pl:microsoft-docs@claude-plugins-official"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "pl:ai-recursive-document-cleanup@team-marketplace",
@@ -3038,7 +2875,14 @@
     {
      "op": "enable",
      "scopes": [
-      "claude_code",
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "enable",
+     "scopes": [
       "t3",
       "everywhere"
      ],
@@ -3048,10 +2892,17 @@
      "op": "disable",
      "scopes": [
       "claude_code",
-      "t3",
       "everywhere"
      ],
      "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_disabled"
     },
     {
      "op": "update",
@@ -3104,14 +2955,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3150,14 +2993,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3196,14 +3031,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3247,7 +3074,14 @@
     {
      "op": "enable",
      "scopes": [
-      "claude_code",
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "enable",
+     "scopes": [
       "t3",
       "everywhere"
      ],
@@ -3257,10 +3091,17 @@
      "op": "disable",
      "scopes": [
       "claude_code",
-      "t3",
       "everywhere"
      ],
      "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_disabled"
     },
     {
      "op": "update",
@@ -3313,14 +3154,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3355,7 +3188,14 @@
     {
      "op": "enable",
      "scopes": [
-      "claude_code",
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "enable",
+     "scopes": [
       "t3",
       "everywhere"
      ],
@@ -3365,10 +3205,17 @@
      "op": "disable",
      "scopes": [
       "claude_code",
-      "t3",
       "everywhere"
      ],
      "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_disabled"
     },
     {
      "op": "update",
@@ -3421,14 +3268,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3467,14 +3306,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3509,7 +3340,14 @@
     {
      "op": "enable",
      "scopes": [
-      "claude_code",
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "enable",
+     "scopes": [
       "t3",
       "everywhere"
      ],
@@ -3519,10 +3357,17 @@
      "op": "disable",
      "scopes": [
       "claude_code",
-      "t3",
       "everywhere"
      ],
      "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_disabled"
     },
     {
      "op": "update",
@@ -3575,14 +3420,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3621,14 +3458,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3667,14 +3496,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3776,14 +3597,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3822,14 +3635,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3868,14 +3673,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -3977,14 +3774,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -4023,14 +3812,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -4069,14 +3850,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -4192,16 +3965,7 @@
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
     "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
@@ -4238,16 +4002,7 @@
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
     "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
    ],
-   "actions": [
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_user_scope"
-    }
-   ]
+   "actions": []
   },
   {
    "id": "pl:personal-comms@toolkit",
@@ -4347,14 +4102,6 @@
       "t3"
      ],
      "available": true
-    },
-    {
-     "op": "remove",
-     "scopes": [
-      "claude_code"
-     ],
-     "available": false,
-     "reason": "not_personal_skill"
     }
    ]
   },
@@ -4454,7 +4201,8 @@
      "scopes": [
       "claude_code"
      ],
-     "available": true
+     "available": false,
+     "reason": "linked_folder"
     }
    ]
   },
@@ -4555,9 +4303,19 @@
    "flags": [],
    "actions": [
     {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
      "op": "disable",
      "scopes": [
-      "claude_code"
+      "claude_code",
+      "t3"
      ],
      "available": false,
      "reason": "synced_from_claude_ai"
@@ -4592,9 +4350,19 @@
    "flags": [],
    "actions": [
     {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
      "op": "disable",
      "scopes": [
-      "claude_code"
+      "claude_code",
+      "t3"
      ],
      "available": false,
      "reason": "synced_from_claude_ai"
@@ -4629,9 +4397,19 @@
    "flags": [],
    "actions": [
     {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
      "op": "disable",
      "scopes": [
-      "claude_code"
+      "claude_code",
+      "t3"
      ],
      "available": false,
      "reason": "synced_from_claude_ai"
@@ -4667,6 +4445,14 @@
    "flags": [],
    "actions": [
     {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
      "op": "disable",
      "scopes": [
       "t3"
@@ -4697,6 +4483,14 @@
    "flags": [],
    "actions": [
     {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
      "op": "disable",
      "scopes": [
       "t3"
@@ -4726,6 +4520,14 @@
    },
    "flags": [],
    "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
     {
      "op": "disable",
      "scopes": [
@@ -5487,6 +5289,7 @@
   "mcp:user:plan": {
    "status": "unsupported",
    "ms": 0,
+   "error_code": "env_not_read",
    "checked_at": "2026-12-02T20:05:10+05:00"
   }
  }
