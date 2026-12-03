@@ -53,7 +53,8 @@
    "facts": {
     "repository": "anthropics/claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mk:claude-plugins-official",
@@ -346,6 +347,15 @@
      "category": "development",
      "installed": false
     }
+   ],
+   "actions": [
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -357,7 +367,8 @@
    "facts": {
     "repository": "example-org/team-brain"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mk:team-marketplace",
@@ -496,6 +507,15 @@
      "category": "",
      "installed": false
     }
+   ],
+   "actions": [
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -507,7 +527,8 @@
    "facts": {
     "repository": "example-user/toolkit"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mk:toolkit",
@@ -554,6 +575,15 @@
      "category": "development",
      "installed": true
     }
+   ],
+   "actions": [
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -582,7 +612,42 @@
     "bytes": 32768,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\frontend-design\\1.1.1"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:frontend-design@claude-plugins-official:frontend-design",
@@ -603,7 +668,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 2340
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:superpowers@claude-plugins-official",
@@ -631,7 +721,42 @@
     "bytes": 1572864,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\superpowers\\7.0.2"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:superpowers@claude-plugins-official:brainstorming",
@@ -652,7 +777,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 3797
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:superpowers@claude-plugins-official:diagnosing-superpowers",
@@ -673,7 +823,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 1730
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:superpowers@claude-plugins-official:dispatching-parallel-agents",
@@ -694,7 +869,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 1513
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "hook:superpowers@claude-plugins-official:0",
@@ -715,7 +915,8 @@
     "matcher": "startup|clear|compact",
     "runs": "command"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:code-review@claude-plugins-official",
@@ -743,7 +944,42 @@
     "bytes": 26624,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\code-review\\1.0.1"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "command:code-review@claude-plugins-official:code-review",
@@ -763,7 +999,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:code-simplifier@claude-plugins-official",
@@ -791,7 +1028,42 @@
     "bytes": 15360,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\code-simplifier\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "agent:code-simplifier@claude-plugins-official:code-simplifier",
@@ -812,7 +1084,8 @@
     "marketplace": "claude-plugins-official",
     "model": "opus"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:playwright@claude-plugins-official",
@@ -853,6 +1126,41 @@
    "dupes": [
     "mcp:playwright@claude-plugins-official:playwright",
     "mcp:user:playwright-edge-example-example-org"
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -888,6 +1196,16 @@
    "dupes": [
     "pl:playwright@claude-plugins-official",
     "mcp:user:playwright-edge-example-example-org"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -916,7 +1234,42 @@
     "bytes": 237568,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\skill-creator\\9555ab2ea7f8"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:skill-creator@claude-plugins-official:skill-creator",
@@ -937,7 +1290,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 8246
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:feature-dev@claude-plugins-official",
@@ -965,7 +1343,42 @@
     "bytes": 35840,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\feature-dev\\1.0.1"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "agent:feature-dev@claude-plugins-official:code-architect",
@@ -986,7 +1399,8 @@
     "marketplace": "claude-plugins-official",
     "model": "sonnet"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "agent:feature-dev@claude-plugins-official:code-explorer",
@@ -1007,7 +1421,8 @@
     "marketplace": "claude-plugins-official",
     "model": "sonnet"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "agent:feature-dev@claude-plugins-official:code-reviewer",
@@ -1028,7 +1443,8 @@
     "marketplace": "claude-plugins-official",
     "model": "sonnet"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "command:feature-dev@claude-plugins-official:feature-dev",
@@ -1048,7 +1464,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:claude-md-management@claude-plugins-official",
@@ -1076,7 +1493,42 @@
     "bytes": 1153433,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\claude-md-management\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:claude-md-management@claude-plugins-official:claude-md-improver",
@@ -1097,7 +1549,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 1507
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "command:claude-md-management@claude-plugins-official:revise-claude-md",
@@ -1117,7 +1594,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:security-guidance@claude-plugins-official",
@@ -1145,7 +1623,42 @@
     "bytes": 2202009,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\security-guidance\\2.0.21"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "hook:security-guidance@claude-plugins-official:0",
@@ -1166,7 +1679,8 @@
     "matcher": "all",
     "runs": "command"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "hook:security-guidance@claude-plugins-official:1",
@@ -1187,7 +1701,8 @@
     "matcher": "all",
     "runs": "command"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "hook:security-guidance@claude-plugins-official:2",
@@ -1208,7 +1723,8 @@
     "matcher": "Edit|Write|MultiEdit|NotebookEdit",
     "runs": "command"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:typescript-lsp@claude-plugins-official",
@@ -1235,7 +1751,42 @@
     "bytes": 12288,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\typescript-lsp\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "pl:claude-code-setup@claude-plugins-official",
@@ -1263,7 +1814,42 @@
     "bytes": 603136,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\claude-code-setup\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:claude-code-setup@claude-plugins-official:claude-automation-recommender",
@@ -1284,7 +1870,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 2744
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:figma@claude-plugins-official",
@@ -1325,6 +1936,41 @@
    "dupes": [
     "mcp:figma@claude-plugins-official:figma",
     "ext:desktop:ant.dir.ant.figma.figma"
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -1346,7 +1992,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 4000
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:figma@claude-plugins-official:figma-code-connect",
@@ -1367,7 +2038,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 6621
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:figma@claude-plugins-official:figma-code-workflows",
@@ -1388,7 +2084,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 1142
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "mcp:figma@claude-plugins-official:figma",
@@ -1423,6 +2144,16 @@
    "dupes": [
     "pl:figma@claude-plugins-official",
     "ext:desktop:ant.dir.ant.figma.figma"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -1451,7 +2182,42 @@
     "bytes": 55296,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\pr-review-toolkit\\1.0.1"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "agent:pr-review-toolkit@claude-plugins-official:code-reviewer",
@@ -1472,7 +2238,8 @@
     "marketplace": "claude-plugins-official",
     "model": "opus"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "agent:pr-review-toolkit@claude-plugins-official:code-simplifier",
@@ -1493,7 +2260,8 @@
     "marketplace": "claude-plugins-official",
     "model": "opus"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "agent:pr-review-toolkit@claude-plugins-official:comment-analyzer",
@@ -1514,7 +2282,8 @@
     "marketplace": "claude-plugins-official",
     "model": "inherit"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "command:pr-review-toolkit@claude-plugins-official:review-pr",
@@ -1534,7 +2303,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "pl:pyright-lsp@claude-plugins-official",
@@ -1561,7 +2331,42 @@
     "bytes": 12288,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\pyright-lsp\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "pl:slack@claude-plugins-official",
@@ -1601,6 +2406,41 @@
    ],
    "dupes": [
     "mcp:slack@claude-plugins-official:slack"
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -1622,7 +2462,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 4546
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:slack@claude-plugins-official:create-slack-app",
@@ -1643,7 +2508,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 3122
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:slack@claude-plugins-official:slack-api",
@@ -1664,7 +2554,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 3296
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "command:slack@claude-plugins-official:channel-digest",
@@ -1684,7 +2599,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "command:slack@claude-plugins-official:draft-announcement",
@@ -1704,7 +2620,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "command:slack@claude-plugins-official:find-discussions",
@@ -1724,7 +2641,8 @@
    "facts": {
     "marketplace": "claude-plugins-official"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mcp:slack@claude-plugins-official:slack",
@@ -1758,6 +2676,16 @@
    ],
    "dupes": [
     "pl:slack@claude-plugins-official"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -1785,7 +2713,42 @@
     "bytes": 12288,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\claude-plugins-official\\csharp-lsp\\1.0.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "pl:microsoft-docs@claude-plugins-official",
@@ -1825,6 +2788,41 @@
    ],
    "dupes": [
     "mcp:microsoft-docs@claude-plugins-official:microsoft-learn"
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -1846,7 +2844,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 1075
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:microsoft-docs@claude-plugins-official:microsoft-docs",
@@ -1867,7 +2890,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 722
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:microsoft-docs@claude-plugins-official:microsoft-skill-creator",
@@ -1888,7 +2936,32 @@
     "marketplace": "claude-plugins-official",
     "context_tokens": 2109
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "mcp:microsoft-docs@claude-plugins-official:microsoft-learn",
@@ -1922,6 +2995,16 @@
    ],
    "dupes": [
     "pl:microsoft-docs@claude-plugins-official"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -1950,7 +3033,41 @@
     "bytes": 29696,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\ai-recursive-document-cleanup\\0.1.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-no-sources",
@@ -1971,7 +3088,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1111
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-research",
@@ -1992,7 +3134,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1347
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:ai-recursive-document-cleanup@team-marketplace:recursive-cleanup-revisions",
@@ -2013,7 +3180,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1090
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:team-frequency-allocation@team-marketplace",
@@ -2050,6 +3242,40 @@
       "count": 4
      }
     }
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -2071,7 +3297,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 2797
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:team-raptr@team-marketplace",
@@ -2099,7 +3350,41 @@
     "bytes": 77824,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\team-raptr\\0.1.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:team-raptr@team-marketplace:raptr-county-boundary",
@@ -2120,7 +3405,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1632
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:team-raptr@team-marketplace:raptr-project-setup",
@@ -2141,7 +3451,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 2484
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:team-self-educate@team-marketplace",
@@ -2169,7 +3504,41 @@
     "bytes": 24576,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\team-marketplace\\team-self-educate\\0.1.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:team-self-educate@team-marketplace:team-codec",
@@ -2190,7 +3559,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1331
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:team-self-educate@team-marketplace:team-harvest",
@@ -2211,7 +3605,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 1693
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:team-self-educate@team-marketplace:team-lane-cyber",
@@ -2232,7 +3651,32 @@
     "marketplace": "team-marketplace",
     "context_tokens": 820
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:qoria-workflow@toolkit",
@@ -2260,7 +3704,42 @@
     "bytes": 131072,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\qoria-workflow\\0.22.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:qoria-workflow@toolkit:aws-update-secrets",
@@ -2281,7 +3760,32 @@
     "marketplace": "toolkit",
     "context_tokens": 1782
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:qoria-workflow@toolkit:pr-author",
@@ -2302,7 +3806,32 @@
     "marketplace": "toolkit",
     "context_tokens": 6244
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:qoria-workflow@toolkit:pr-merge",
@@ -2323,7 +3852,32 @@
     "marketplace": "toolkit",
     "context_tokens": 5601
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:coding-prefs@toolkit",
@@ -2351,7 +3905,42 @@
     "bytes": 398336,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\coding-prefs\\0.14.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:coding-prefs@toolkit:code-compaction",
@@ -2372,7 +3961,32 @@
     "marketplace": "toolkit",
     "context_tokens": 669
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:coding-prefs@toolkit:orchestrated-run",
@@ -2393,7 +4007,32 @@
     "marketplace": "toolkit",
     "context_tokens": 9751
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "skill:coding-prefs@toolkit:parallel-chats",
@@ -2414,7 +4053,32 @@
     "marketplace": "toolkit",
     "context_tokens": 4762
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "pl:outlook-attachments@toolkit",
@@ -2456,6 +4120,41 @@
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
     "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -2492,6 +4191,16 @@
     "pl:outlook-attachments@toolkit",
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-b",
     "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -2528,6 +4237,16 @@
     "pl:outlook-attachments@toolkit",
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
     "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_user_scope"
+    }
    ]
   },
   {
@@ -2556,7 +4275,42 @@
     "bytes": 28672,
     "path": "C:\\Users\\example\\.claude\\plugins\\cache\\toolkit\\personal-comms\\0.2.0"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code",
+      "t3",
+      "everywhere"
+     ],
+     "available": true
+    },
+    {
+     "op": "update",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:personal-comms@toolkit:my-voice",
@@ -2577,7 +4331,32 @@
     "marketplace": "toolkit",
     "context_tokens": 2320
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "not_personal_skill"
+    }
+   ]
   },
   {
    "id": "src:local-skills",
@@ -2588,7 +4367,8 @@
    "facts": {
     "path": "C:\\Users\\example\\.claude\\skills"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "skill:user:agent-watchdog",
@@ -2608,7 +4388,31 @@
    "facts": {
     "context_tokens": 1140
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:user:assets",
@@ -2628,7 +4432,31 @@
    "facts": {
     "context_tokens": 1113
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "skill:user:efficient-fable",
@@ -2648,7 +4476,31 @@
    "facts": {
     "context_tokens": 995
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "enable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "already_enabled"
+    },
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": true
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "src:sync:ea5db239_1d0d6d3d",
@@ -2680,7 +4532,8 @@
       "count": 74
      }
     }
-   ]
+   ],
+   "actions": []
   },
   {
    "id": "pl:sync:ea5db239_1d0d6d3d:adobe-for-creativity",
@@ -2699,7 +4552,25 @@
    "facts": {
     "copies": 3
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "pl:sync:ea5db239_1d0d6d3d:apollo",
@@ -2718,7 +4589,25 @@
    "facts": {
     "copies": 3
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "pl:sync:ea5db239_1d0d6d3d:atlan",
@@ -2737,7 +4626,25 @@
    "facts": {
     "copies": 3
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    },
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "skill:sync:ea5db239_1d0d6d3d:algorithmic-art",
@@ -2757,7 +4664,17 @@
    "facts": {
     "context_tokens": 4933
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "skill:sync:ea5db239_1d0d6d3d:brain-reconcile",
@@ -2777,7 +4694,17 @@
    "facts": {
     "context_tokens": 1487
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "skill:sync:ea5db239_1d0d6d3d:brand-guidelines",
@@ -2797,7 +4724,17 @@
    "facts": {
     "context_tokens": 558
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "disable",
+     "scopes": [
+      "t3"
+     ],
+     "available": false,
+     "reason": "synced_from_claude_ai"
+    }
+   ]
   },
   {
    "id": "src:claude-json",
@@ -2808,7 +4745,8 @@
    "facts": {
     "path": "C:\\Users\\example\\.claude\\.claude.json"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mcp:user:agent-native-assets",
@@ -2831,7 +4769,16 @@
     "secrets_masked": 0,
     "defined_in": ".claude.json (user scope)"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "mcp:user:plan",
@@ -2854,7 +4801,16 @@
     "secrets_masked": 0,
     "defined_in": ".claude.json (user scope)"
    },
-   "flags": []
+   "flags": [],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
+   ]
   },
   {
    "id": "mcp:user:playwright-edge-example-example-org",
@@ -2892,6 +4848,15 @@
    "dupes": [
     "pl:playwright@claude-plugins-official",
     "mcp:playwright@claude-plugins-official:playwright"
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": true
+    }
    ]
   },
   {
@@ -2903,7 +4868,8 @@
    "facts": {
     "path": "%APPDATA%\\Claude\\claude_desktop_config.json"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "mcp:desktop:teamfs",
@@ -2927,6 +4893,15 @@
      "level": "bad",
      "code": "mcp_config_invalid",
      "params": {}
+    }
+   ],
+   "actions": [
+    {
+     "op": "remove",
+     "scopes": [
+      "desktop"
+     ],
+     "available": true
     }
    ]
   },
@@ -2956,7 +4931,8 @@
    "dupes": [
     "pl:figma@claude-plugins-official",
     "mcp:figma@claude-plugins-official:figma"
-   ]
+   ],
+   "actions": []
   },
   {
    "id": "ext:desktop:local.mcpb.ez-spectrum.outlook-attachments",
@@ -2985,7 +4961,8 @@
     "pl:outlook-attachments@toolkit",
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-a",
     "mcp:outlook-attachments@toolkit:outlook-attachments-org-b"
-   ]
+   ],
+   "actions": []
   },
   {
    "id": "hook:user:outlook-guard",
@@ -3005,7 +4982,8 @@
     "runs": "Guard-OutlookEmailRoute.py",
     "defined_in": "settings.json"
    },
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "src:settings",
@@ -3014,7 +4992,8 @@
    "group": "local",
    "source_kind": "config_file",
    "facts": {},
-   "flags": []
+   "flags": [],
+   "actions": []
   },
   {
    "id": "future:widget",
@@ -3044,6 +5023,16 @@
    ],
    "dupes": [
     "mcp:does-not-exist"
+   ],
+   "actions": [
+    {
+     "op": "archive",
+     "scopes": [
+      "claude_code"
+     ],
+     "available": false,
+     "reason": "brand_new_block"
+    }
    ]
   }
  ],
@@ -3452,5 +5441,53 @@
    "src:settings",
    "future:widget"
   ]
- ]
+ ],
+ "can_write": true,
+ "health": {
+  "mcp:playwright@claude-plugins-official:playwright": {
+   "status": "ok",
+   "ms": 1840,
+   "tools": 22,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:figma@claude-plugins-official:figma": {
+   "status": "auth_required",
+   "ms": 312,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:slack@claude-plugins-official:slack": {
+   "status": "failed",
+   "ms": 95,
+   "error_code": "http_502",
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:microsoft-docs@claude-plugins-official:microsoft-learn": {
+   "status": "ok",
+   "ms": 640,
+   "tools": 3,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:outlook-attachments@toolkit:outlook-attachments-org-a": {
+   "status": "timeout",
+   "ms": 20000,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:outlook-attachments@toolkit:outlook-attachments-org-b": {
+   "status": "failed",
+   "ms": 410,
+   "error_code": "exited",
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:user:agent-native-assets": {
+   "status": "ok",
+   "ms": 205,
+   "tools": 9,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  },
+  "mcp:user:plan": {
+   "status": "unsupported",
+   "ms": 0,
+   "checked_at": "2026-12-02T20:05:10+05:00"
+  }
+ }
 }

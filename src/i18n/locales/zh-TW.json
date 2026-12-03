@@ -2816,7 +2816,8 @@
     "dots_legend": "圓點依序為：Claude Code · T3 Code · Claude Desktop",
     "views": {
       "map": "圖譜",
-      "catalog": "目錄"
+      "catalog": "目錄",
+      "backups": "備份"
     },
     "groups": {
       "marketplaces": "GitHub 外掛市集",
@@ -2834,7 +2835,9 @@
       "where_loads": "載入位置",
       "facts": "詳細資訊",
       "also_set_up": "其他設定位置",
-      "offered": "市集目錄"
+      "offered": "市集目錄",
+      "actions": "操作",
+      "status": "狀態"
     },
     "load_state": {
       "on": "已載入",
@@ -2870,7 +2873,8 @@
       "context": "上下文開銷",
       "plugin": "外掛",
       "category": "分類",
-      "status": "狀態"
+      "status": "狀態",
+      "health": "狀態"
     },
     "types": {
       "source": "來源",
@@ -2971,6 +2975,10 @@
       "mcp_config_invalid": {
         "title": "MCP 項目無效",
         "body": "該伺服器既沒有命令也沒有 URL。"
+      },
+      "mcp_health": {
+        "title": "MCP 伺服器無回應",
+        "body": "上次檢查：{{status}}"
       }
     },
     "scopes": {
@@ -2985,6 +2993,131 @@
       "folder": "資料夾",
       "config_file": "設定檔",
       "app_config": "應用程式設定"
+    },
+    "actions_none": "此項目無法在控制台中變更。",
+    "action_failed": "請求失敗：{{message}}",
+    "health_check_now": "立即檢查",
+    "health_check_all": "檢查所有 MCP 伺服器",
+    "health_check_all_hint": "短暫啟動每個 MCP 伺服器，看它是否回應",
+    "health_none": "沒有可檢查的 MCP 伺服器",
+    "health_done": "已檢查 MCP 伺服器：{{total}}",
+    "health_meta": {
+      "checked_at": "檢查於 {{time}}",
+      "took": "{{ms}} 毫秒",
+      "tools": "工具：{{total}}",
+      "checking": "正在檢查…"
+    },
+    "apply_done": "已完成：{{action}}",
+    "apply_failed": "未完成：{{action}}",
+    "undo": "復原",
+    "restore_done": "已還原檔案：{{total}}",
+    "restore_partial": "還原完成但有問題。已還原檔案：{{total}}",
+    "preview": {
+      "title": "檢查變更",
+      "loading": "正在計算將要變更的內容…",
+      "summary": {
+        "enable": "在 {{where}} 中啟用 {{name}}。",
+        "disable": "在 {{where}} 中停用 {{name}}。",
+        "update": "更新 {{name}}（{{where}}）。",
+        "remove": "從 {{where}} 中移除 {{name}}。",
+        "other": "{{op}}：{{name}}（{{where}}）。"
+      },
+      "kind_edit": "將編輯以下設定檔：",
+      "kind_command": "將執行以下命令：",
+      "kind_move": "此資料夾將被移入備份資料夾：",
+      "kind_other": "變更類型：{{kind}}",
+      "no_diff": "此檔案沒有可見的變更。",
+      "no_files": "沒有列出需要備份的檔案。",
+      "diff_label": "檔案變更",
+      "output_label": "命令輸出",
+      "no_output": "命令沒有輸出任何內容。",
+      "restart_label": "重新啟動",
+      "restart": "重新啟動 {{apps}} 後變更才會生效。",
+      "restart_none": "無需重新啟動。",
+      "backup_label": "備份",
+      "backup_note": "所列檔案都會先複製到備份資料夾。可在隨後出現的提示中或在「備份」中復原。",
+      "backup_move": "資料夾只是被移走而不是刪除：它保留在備份資料夾中，可在「備份」中還原。",
+      "stale": "預覽後有檔案發生變化，因此沒有寫入任何內容。請重新預覽以查看目前的變更。",
+      "failed_backup": "執行命令前已建立備份。可用「復原」或「備份」把檔案還原回來。",
+      "apply": "套用",
+      "cancel": "取消",
+      "close": "關閉",
+      "again": "重新預覽"
+    },
+    "backups": {
+      "title": "備份",
+      "intro": "每次變更前都會儲存一份副本。還原時也會先備份目前的檔案，因此還原同樣可以復原。",
+      "loading": "正在載入備份…",
+      "load_error": "無法讀取備份：{{message}}",
+      "empty": "還沒有備份。每次變更前都會建立一個。",
+      "when": "時間",
+      "item": "項目",
+      "change": "變更",
+      "files": "檔案",
+      "restore": "還原",
+      "before_restore": "還原之前",
+      "confirm_title": "還原此備份？",
+      "confirm_body": "還原 {{time}} 儲存的檔案嗎？目前的檔案會先被備份。",
+      "confirm_remove_note": "這會還原被變更的檔案，但不會重新安裝用 Claude CLI 移除的外掛。"
+    },
+    "ops": {
+      "enable": "啟用",
+      "disable": "停用",
+      "update": "更新",
+      "remove": "移除"
+    },
+    "action_scopes": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "everywhere": "所有位置"
+    },
+    "action_reasons": {
+      "already_enabled": "已啟用",
+      "already_disabled": "已停用",
+      "not_user_scope": "在使用者設定之外設定",
+      "not_personal_skill": "只能移除個人技能",
+      "managed_by_org": "由你的組織管理",
+      "synced_from_claude_ai": "從 claude.ai 同步，請在那裡變更",
+      "no_cli": "在此電腦上找不到 Claude CLI",
+      "local_only": "只能在本機上變更"
+    },
+    "action_errors": {
+      "local_only": "只能在本機上變更",
+      "unknown_node": "此項目已不在清單中。請重新整理後再試。",
+      "unsupported_op": "此項目不支援該變更。",
+      "bad_scope": "無法在該應用程式中進行此變更。",
+      "not_available": "目前無法進行此變更",
+      "changed_since_preview": "預覽後有檔案發生變化，未寫入任何內容。",
+      "unknown_plan": "預覽已過期，請重新預覽。",
+      "command_failed": "命令執行失敗"
+    },
+    "plan_kinds": {
+      "edit": "編輯檔案",
+      "command": "執行命令",
+      "move": "移動資料夾"
+    },
+    "warnings": {
+      "app_running": "使用此檔案的應用程式正在執行，變更後請重新啟動它。",
+      "secrets_masked": "此預覽中隱藏了機密值，實際檔案會保留它們。",
+      "removes_children": "此項目帶來的所有內容也會一併移除。",
+      "restart_required": "需要重新啟動應用程式才能生效。"
+    },
+    "health": {
+      "ok": "有回應",
+      "auth_required": "需要登入",
+      "failed": "失敗",
+      "timeout": "逾時",
+      "unsupported": "無法檢查",
+      "not_checked": "未檢查"
+    },
+    "health_errors": {
+      "unreachable": "無法連線伺服器",
+      "exited": "伺服器在回應前結束",
+      "no_command": "未設定命令",
+      "bad_response": "非預期的回應",
+      "spawn_failed": "無法啟動伺服器",
+      "http": "HTTP {{status}}"
     }
   }
 }

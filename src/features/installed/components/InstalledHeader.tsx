@@ -1,12 +1,15 @@
 import { Button } from '@/components/ui/Button';
-import { IconRefreshCw } from '@/components/ui/icons';
+import { IconPlug, IconRefreshCw } from '@/components/ui/icons';
+import { LOCAL_ONLY_REASON } from '../model/actions';
 import { formatCount, formatInstalledDateTime } from '../model/labels';
 import { orderedTypes, type InstalledGraph } from '../model/graph';
 import { TypeDot } from './shared';
 import type { Labels } from './useLabels';
 import styles from '../InstalledPage.module.scss';
 
-export type InstalledView = 'map' | 'catalog';
+export type InstalledView = 'map' | 'catalog' | 'backups';
+
+const VIEWS: readonly InstalledView[] = ['map', 'catalog', 'backups'];
 
 interface InstalledHeaderProps {
   graph: InstalledGraph | null;
@@ -20,6 +23,10 @@ interface InstalledHeaderProps {
   onOpenCatalog: (type: string) => void;
   onViewChange: (view: InstalledView) => void;
   onShowProblems: () => void;
+  /** MCP servers in the inventory; the check-all button is disabled (with a reason) at zero. */
+  mcpCount?: number;
+  checkingAll?: boolean;
+  onCheckAll?: () => void;
 }
 
 export function InstalledHeader({
@@ -34,11 +41,20 @@ export function InstalledHeader({
   onOpenCatalog,
   onViewChange,
   onShowProblems,
+  mcpCount = 0,
+  checkingAll = false,
+  onCheckAll,
 }: InstalledHeaderProps) {
   const { t, locale } = labels;
   const payload = graph?.payload ?? null;
   const scanned = payload ? formatInstalledDateTime(payload.generatedAt, locale) : null;
   const types = graph ? orderedTypes(graph.typeCounts) : [];
+  const canWrite = payload?.canWrite ?? false;
+  const checkAllReason = !canWrite
+    ? labels.actionReason(LOCAL_ONLY_REASON)
+    : mcpCount === 0
+      ? t('installed.health_none')
+      : t('installed.health_check_all_hint');
 
   return (
     <header className={styles.header}>
@@ -58,13 +74,21 @@ export function InstalledHeader({
                         : formatCount(payload.scanMs, locale),
                   })}
                 </span>
+                {!canWrite && (
+                  <>
+                    <span className={styles.metaSep} aria-hidden />
+                    <span className={styles.readOnly}>
+                      {labels.actionReason(LOCAL_ONLY_REASON)}
+                    </span>
+                  </>
+                )}
               </>
             )}
           </p>
         </div>
         <div className={styles.headerActions}>
           <div className={styles.viewSwitch} role="group" aria-label={t('installed.view_label')}>
-            {(['map', 'catalog'] as const).map((value) => (
+            {VIEWS.map((value) => (
               <button
                 key={value}
                 type="button"
@@ -77,6 +101,19 @@ export function InstalledHeader({
               </button>
             ))}
           </div>
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={onCheckAll}
+            loading={checkingAll}
+            disabled={disabled || !canWrite || mcpCount === 0 || !onCheckAll}
+            title={checkAllReason}
+          >
+            <span className={styles.refreshLabel}>
+              <IconPlug size={14} aria-hidden="true" />
+              {t('installed.health_check_all')}
+            </span>
+          </Button>
           <Button
             variant="secondary"
             size="md"

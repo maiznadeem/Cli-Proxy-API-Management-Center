@@ -1,8 +1,9 @@
 /**
- * Installed: a read-only inventory of the agent tooling on the machine that runs the proxy
- * (marketplaces, plugins, skills, agents, commands, hooks, MCP servers, extensions) and which
- * apps load each item. The backend sends a graph of codes and raw values; `model/` turns it into
- * indexes (once per payload) and `model/labels` into words. This page holds view state only.
+ * Installed: an inventory of the agent tooling on the machine that runs the proxy (marketplaces,
+ * plugins, skills, agents, commands, hooks, MCP servers, extensions) and which apps load each
+ * item. The backend sends a graph of codes and raw values; `model/` turns it into indexes (once
+ * per payload) and `model/labels` into words. Changes (preview, apply, undo, restore) and live
+ * MCP checks go through `useInstalledActions` and are possible only from the proxy's own PC.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -11,7 +12,17 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Button } from '@/components/ui/Button';
 import { useInstalled } from './hooks/useInstalled';
-import { ancestorsOf, buildGraph, buildTreeSections, collectProblems } from './model/graph';
+import { useInstalledActions } from './hooks/useInstalledActions';
+import {
+  ancestorsOf,
+  buildGraph,
+  buildTreeSections,
+  collectProblems,
+  flagLevelRank,
+} from './model/graph';
+import { collectHealthProblems, mcpNodeIds } from './model/actions';
+import { BackupsView } from './components/BackupsView';
+import { PreviewModal } from './components/PreviewModal';
 import { CatalogView } from './components/CatalogView';
 import { DetailPane, EmptyDetail } from './components/DetailPane';
 import { InstalledHeader, type InstalledView } from './components/InstalledHeader';
@@ -25,7 +36,8 @@ const NARROW_QUERY = '(max-width: 900px)';
 export function InstalledPage() {
   const { t } = useTranslation();
   const labels = useLabels();
-  const { payload, loading, refreshing, error, refresh, connected } = useInstalled();
+  const { payload, loading, refreshing, error, refresh, connected, mergeHealth } = useInstalled();
+  const actions = useInstalledActions({ labels, refresh, mergeHealth });
 
   const [view, setView] = useState<InstalledView>('map');
   const [catalogType, setCatalogType] = useState('skill');
@@ -36,7 +48,18 @@ export function InstalledPage() {
 
   // Indexes are built once per payload; everything else is a lookup.
   const graph = useMemo(() => (payload ? buildGraph(payload) : null), [payload]);
-  const problems = useMemo(() => (graph ? collectProblems(graph) : []), [graph]);
+  const problems = useMemo(
+    () =>
+      graph
+        ? [...collectProblems(graph), ...collectHealthProblems(graph, graph.payload.health)].sort(
+            (a, b) =>
+              flagLevelRank(a.level) - flagLevelRank(b.level) ||
+              a.title.localeCompare(b.title, undefined, { sensitivity: 'base' })
+          )
+        : [],
+    [graph]
+  );
+  const mcpIds = useMemo(() => (graph ? mcpNodeIds(graph) : []), [graph]);
 
   // Pick something to show on first load, and drop a selection a refresh removed.
   useEffect(() => {
@@ -149,12 +172,22 @@ export function InstalledPage() {
                   node={selected}
                   labels={labels}
                   onSelect={select}
+                  onAction={(node, op, scope) => actions.openPreview({ node, op, scope })}
+                  onCheckHealth={(ids) => void actions.checkHealth(ids)}
+                  checkingIds={actions.checkingIds}
                 />
               ) : (
                 <EmptyDetail labels={labels} />
               )}
             </div>
           </div>
+        ) : view === 'backups' ? (
+          <BackupsView
+            graph={graph}
+            labels={labels}
+            version={actions.backupsVersion}
+            onRestore={actions.confirmRestore}
+          />
         ) : (
           <CatalogView
             key={catalogType}
@@ -185,8 +218,20 @@ export function InstalledPage() {
         }}
         onViewChange={setView}
         onShowProblems={showProblems}
+        mcpCount={mcpIds.length}
+        checkingAll={actions.checkingAll}
+        onCheckAll={() => void actions.checkHealth([], mcpIds)}
       />
       {renderBody()}
+      {actions.request && (
+        <PreviewModal
+          key={`${actions.request.node.id}:${actions.request.op}:${actions.request.scope}`}
+          request={actions.request}
+          labels={labels}
+          onClose={actions.closePreview}
+          onApplied={actions.onApplied}
+        />
+      )}
     </div>
   );
 }

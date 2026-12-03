@@ -2816,7 +2816,8 @@
     "dots_legend": "Các chấm: Claude Code · T3 Code · Claude Desktop",
     "views": {
       "map": "Sơ đồ",
-      "catalog": "Danh mục"
+      "catalog": "Danh mục",
+      "backups": "Bản sao lưu"
     },
     "groups": {
       "marketplaces": "Marketplace GitHub",
@@ -2834,7 +2835,9 @@
       "where_loads": "Nơi được tải",
       "facts": "Thông tin",
       "also_set_up": "Cũng được thiết lập dưới dạng",
-      "offered": "Danh mục marketplace"
+      "offered": "Danh mục marketplace",
+      "actions": "Thao tác",
+      "status": "Trạng thái"
     },
     "load_state": {
       "on": "Được tải",
@@ -2870,7 +2873,8 @@
       "context": "Chi phí ngữ cảnh",
       "plugin": "Plugin",
       "category": "Danh mục",
-      "status": "Trạng thái"
+      "status": "Trạng thái",
+      "health": "Trạng thái"
     },
     "types": {
       "source": "Nguồn",
@@ -2971,6 +2975,10 @@
       "mcp_config_invalid": {
         "title": "Mục MCP không hợp lệ",
         "body": "Máy chủ không có lệnh cũng không có URL."
+      },
+      "mcp_health": {
+        "title": "Máy chủ MCP không phản hồi",
+        "body": "Lần kiểm tra gần nhất: {{status}}"
       }
     },
     "scopes": {
@@ -2985,6 +2993,131 @@
       "folder": "Thư mục",
       "config_file": "Tệp cấu hình",
       "app_config": "Cấu hình ứng dụng"
+    },
+    "actions_none": "Mục này không thể thay đổi từ bảng điều khiển.",
+    "action_failed": "Yêu cầu thất bại: {{message}}",
+    "health_check_now": "Kiểm tra ngay",
+    "health_check_all": "Kiểm tra mọi máy chủ MCP",
+    "health_check_all_hint": "Khởi động nhanh từng máy chủ MCP và xem nó có phản hồi không",
+    "health_none": "Không có máy chủ MCP nào để kiểm tra",
+    "health_done": "Đã kiểm tra máy chủ MCP: {{total}}",
+    "health_meta": {
+      "checked_at": "Đã kiểm tra {{time}}",
+      "took": "{{ms}} ms",
+      "tools": "Công cụ: {{total}}",
+      "checking": "Đang kiểm tra…"
+    },
+    "apply_done": "Đã xong: {{action}}",
+    "apply_failed": "Chưa hoàn tất: {{action}}",
+    "undo": "Hoàn tác",
+    "restore_done": "Đã khôi phục tệp: {{total}}",
+    "restore_partial": "Khôi phục xong nhưng có lỗi. Đã khôi phục tệp: {{total}}",
+    "preview": {
+      "title": "Xem lại thay đổi",
+      "loading": "Đang xác định những gì sẽ thay đổi…",
+      "summary": {
+        "enable": "Bật {{name}} trong {{where}}.",
+        "disable": "Tắt {{name}} trong {{where}}.",
+        "update": "Cập nhật {{name}} ({{where}}).",
+        "remove": "Gỡ {{name}} khỏi {{where}}.",
+        "other": "{{op}}: {{name}} ({{where}})."
+      },
+      "kind_edit": "Các tệp cài đặt này sẽ được sửa:",
+      "kind_command": "Lệnh này sẽ chạy:",
+      "kind_move": "Thư mục này sẽ được chuyển vào thư mục sao lưu:",
+      "kind_other": "Loại thay đổi: {{kind}}",
+      "no_diff": "Tệp này không có thay đổi hiển thị.",
+      "no_files": "Không có tệp nào được liệt kê để sao lưu.",
+      "diff_label": "Thay đổi trong tệp",
+      "output_label": "Kết quả lệnh",
+      "no_output": "Lệnh không in ra gì.",
+      "restart_label": "Khởi động lại",
+      "restart": "Khởi động lại {{apps}} để thấy thay đổi.",
+      "restart_none": "Không cần khởi động lại.",
+      "backup_label": "Sao lưu",
+      "backup_note": "Mọi tệp trong danh sách sẽ được sao chép vào thư mục sao lưu trước. Hoàn tác từ thông báo hiện ra hoặc trong mục Bản sao lưu.",
+      "backup_move": "Thư mục được di chuyển chứ không bị xóa: nó nằm trong thư mục sao lưu và có thể khôi phục từ mục Bản sao lưu.",
+      "stale": "Một tệp đã thay đổi sau bản xem trước nên không có gì được ghi. Hãy xem trước lại để thấy thay đổi hiện tại.",
+      "failed_backup": "Đã tạo bản sao lưu trước khi chạy lệnh. Dùng Hoàn tác hoặc mục Bản sao lưu để đưa tệp trở lại.",
+      "apply": "Áp dụng",
+      "cancel": "Hủy",
+      "close": "Đóng",
+      "again": "Xem trước lại"
+    },
+    "backups": {
+      "title": "Bản sao lưu",
+      "intro": "Một bản sao được lưu trước mỗi thay đổi. Khi khôi phục, các tệp hiện tại được sao lưu trước nên việc khôi phục cũng có thể hoàn tác.",
+      "loading": "Đang tải bản sao lưu…",
+      "load_error": "Không đọc được bản sao lưu: {{message}}",
+      "empty": "Chưa có bản sao lưu nào. Mỗi lần thay đổi sẽ tạo một bản.",
+      "when": "Thời điểm",
+      "item": "Mục",
+      "change": "Thay đổi",
+      "files": "Tệp",
+      "restore": "Khôi phục",
+      "before_restore": "Trước khi khôi phục",
+      "confirm_title": "Khôi phục bản sao lưu này?",
+      "confirm_body": "Đưa lại các tệp đã lưu lúc {{time}}? Các tệp hiện tại sẽ được sao lưu trước.",
+      "confirm_remove_note": "Thao tác này đưa lại các tệp đã bị thay đổi. Nó không cài lại plugin đã gỡ bằng Claude CLI."
+    },
+    "ops": {
+      "enable": "Bật",
+      "disable": "Tắt",
+      "update": "Cập nhật",
+      "remove": "Gỡ bỏ"
+    },
+    "action_scopes": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "everywhere": "Mọi nơi"
+    },
+    "action_reasons": {
+      "already_enabled": "Đã bật",
+      "already_disabled": "Đã tắt",
+      "not_user_scope": "Được thiết lập ngoài cài đặt người dùng của bạn",
+      "not_personal_skill": "Chỉ gỡ được kỹ năng cá nhân",
+      "managed_by_org": "Do tổ chức của bạn quản lý",
+      "synced_from_claude_ai": "Được đồng bộ từ claude.ai; hãy thay đổi ở đó",
+      "no_cli": "Không tìm thấy Claude CLI trên máy này",
+      "local_only": "Chỉ thay đổi được từ máy này"
+    },
+    "action_errors": {
+      "local_only": "Chỉ thay đổi được từ máy này",
+      "unknown_node": "Mục này không còn trong danh sách. Hãy làm mới rồi thử lại.",
+      "unsupported_op": "Mục này không hỗ trợ thay đổi này.",
+      "bad_scope": "Không thể thực hiện thay đổi này trong ứng dụng đó.",
+      "not_available": "Hiện không thể thực hiện thay đổi này",
+      "changed_since_preview": "Một tệp đã thay đổi sau bản xem trước; không có gì được ghi.",
+      "unknown_plan": "Bản xem trước đã hết hạn. Hãy xem trước lại.",
+      "command_failed": "Lệnh thất bại"
+    },
+    "plan_kinds": {
+      "edit": "Sửa tệp",
+      "command": "Chạy lệnh",
+      "move": "Di chuyển thư mục"
+    },
+    "warnings": {
+      "app_running": "Một ứng dụng dùng tệp này đang chạy; hãy khởi động lại nó sau khi thay đổi.",
+      "secrets_masked": "Giá trị bí mật được ẩn trong bản xem trước; tệp thật vẫn giữ chúng.",
+      "removes_children": "Mọi thứ mục này mang vào cũng sẽ bị gỡ theo.",
+      "restart_required": "Cần khởi động lại ứng dụng để nhận thay đổi này."
+    },
+    "health": {
+      "ok": "Đang phản hồi",
+      "auth_required": "Cần đăng nhập",
+      "failed": "Thất bại",
+      "timeout": "Hết thời gian",
+      "unsupported": "Không thể kiểm tra",
+      "not_checked": "Chưa kiểm tra"
+    },
+    "health_errors": {
+      "unreachable": "Không kết nối được máy chủ",
+      "exited": "Máy chủ dừng trước khi phản hồi",
+      "no_command": "Chưa cấu hình lệnh",
+      "bad_response": "Phản hồi không như mong đợi",
+      "spawn_failed": "Không khởi động được máy chủ",
+      "http": "HTTP {{status}}"
     }
   }
 }

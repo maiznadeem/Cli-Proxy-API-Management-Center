@@ -136,6 +136,35 @@
   }
 }
 
+// Optional inline action (Undo): a quiet text button in the toast's accent colour.
+.actionButton {
+  flex-shrink: 0;
+  align-self: center;
+  height: 24px;
+  margin: -2px 0;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--notification-accent);
+  font: inherit;
+  font-size: $text-dense;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--panel-hover);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
 // Thin countdown line along the bottom edge; width shrinks from full to empty over the
 // notification's duration. Play state is driven from the timer's pause reasons.
 .progress {

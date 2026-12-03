@@ -2774,7 +2774,8 @@
     "dots_legend": "Noktalar: Claude Code · T3 Code · Claude Desktop",
     "views": {
       "map": "Harita",
-      "catalog": "Katalog"
+      "catalog": "Katalog",
+      "backups": "Yedekler"
     },
     "groups": {
       "marketplaces": "GitHub pazar yerleri",
@@ -2792,7 +2793,9 @@
       "where_loads": "Nerede yüklenir",
       "facts": "Bilgiler",
       "also_set_up": "Ayrıca şu şekilde kurulu",
-      "offered": "Pazar yeri kataloğu"
+      "offered": "Pazar yeri kataloğu",
+      "actions": "İşlemler",
+      "status": "Durum"
     },
     "load_state": {
       "on": "Yüklenir",
@@ -2828,7 +2831,8 @@
       "context": "Bağlam maliyeti",
       "plugin": "Eklenti",
       "category": "Kategori",
-      "status": "Durum"
+      "status": "Durum",
+      "health": "Durum"
     },
     "types": {
       "source": "Kaynak",
@@ -2929,6 +2933,10 @@
       "mcp_config_invalid": {
         "title": "Geçersiz MCP girdisi",
         "body": "Sunucuda ne komut ne de URL var."
+      },
+      "mcp_health": {
+        "title": "MCP sunucusu yanıt vermiyor",
+        "body": "Son denetim: {{status}}"
       }
     },
     "scopes": {
@@ -2943,6 +2951,131 @@
       "folder": "Klasör",
       "config_file": "Yapılandırma dosyası",
       "app_config": "Uygulama yapılandırması"
+    },
+    "actions_none": "Bu öğe panelden değiştirilemez.",
+    "action_failed": "İstek başarısız oldu: {{message}}",
+    "health_check_now": "Şimdi denetle",
+    "health_check_all": "Tüm MCP sunucularını denetle",
+    "health_check_all_hint": "Her MCP sunucusunu kısa süre başlatıp yanıt verip vermediğine bak",
+    "health_none": "Denetlenecek MCP sunucusu yok",
+    "health_done": "Denetlenen MCP sunucusu: {{total}}",
+    "health_meta": {
+      "checked_at": "Denetlendi: {{time}}",
+      "took": "{{ms}} ms",
+      "tools": "Araçlar: {{total}}",
+      "checking": "Denetleniyor…"
+    },
+    "apply_done": "Tamamlandı: {{action}}",
+    "apply_failed": "Tamamlanmadı: {{action}}",
+    "undo": "Geri al",
+    "restore_done": "Geri yüklenen dosya: {{total}}",
+    "restore_partial": "Geri yükleme sorunlarla bitti. Geri yüklenen dosya: {{total}}",
+    "preview": {
+      "title": "Değişikliği gözden geçir",
+      "loading": "Nelerin değişeceği hesaplanıyor…",
+      "summary": {
+        "enable": "{{where}} içinde {{name}} açılır.",
+        "disable": "{{where}} içinde {{name}} kapatılır.",
+        "update": "{{name}} güncellenir ({{where}}).",
+        "remove": "{{name}}, {{where}} içinden kaldırılır.",
+        "other": "{{op}}: {{name}} ({{where}})."
+      },
+      "kind_edit": "Şu ayar dosyaları düzenlenecek:",
+      "kind_command": "Şu komut çalışacak:",
+      "kind_move": "Bu klasör yedek klasörüne taşınacak:",
+      "kind_other": "Değişiklik türü: {{kind}}",
+      "no_diff": "Bu dosyada görünür bir değişiklik yok.",
+      "no_files": "Yedeklenecek dosya listelenmedi.",
+      "diff_label": "Dosyadaki değişiklikler",
+      "output_label": "Komut çıktısı",
+      "no_output": "Komut hiçbir şey yazdırmadı.",
+      "restart_label": "Yeniden başlatma",
+      "restart": "Değişikliği görmek için {{apps}} uygulamasını yeniden başlatın.",
+      "restart_none": "Yeniden başlatma gerekmez.",
+      "backup_label": "Yedek",
+      "backup_note": "Listelenen her dosya önce yedek klasörüne kopyalanır. Çıkan mesajdan veya Yedekler bölümünden geri alabilirsiniz.",
+      "backup_move": "Klasör silinmez, taşınır: yedek klasöründe kalır ve Yedekler bölümünden geri yüklenebilir.",
+      "stale": "Önizlemeden sonra bir dosya değişti, bu yüzden hiçbir şey yazılmadı. Güncel değişikliği görmek için yeniden önizleyin.",
+      "failed_backup": "Komut çalışmadan önce yedek alındı. Dosyaları geri koymak için Geri al veya Yedekler bölümünü kullanın.",
+      "apply": "Uygula",
+      "cancel": "İptal",
+      "close": "Kapat",
+      "again": "Yeniden önizle"
+    },
+    "backups": {
+      "title": "Yedekler",
+      "intro": "Her değişiklikten önce bir kopya kaydedilir. Geri yükleme önce mevcut dosyaları yedekler; bu yüzden geri yükleme de geri alınabilir.",
+      "loading": "Yedekler yükleniyor…",
+      "load_error": "Yedekler okunamadı: {{message}}",
+      "empty": "Henüz yedek yok. Her değişiklikten önce bir tane oluşturulur.",
+      "when": "Ne zaman",
+      "item": "Öğe",
+      "change": "Değişiklik",
+      "files": "Dosyalar",
+      "restore": "Geri yükle",
+      "before_restore": "Geri yüklemeden önce",
+      "confirm_title": "Bu yedek geri yüklensin mi?",
+      "confirm_body": "{{time}} tarihinde kaydedilen dosyalar geri konsun mu? Mevcut dosyalar önce yedeklenir.",
+      "confirm_remove_note": "Bu, değiştirilen dosyaları geri koyar. Claude CLI ile kaldırılan bir eklentiyi yeniden kurmaz."
+    },
+    "ops": {
+      "enable": "Aç",
+      "disable": "Kapat",
+      "update": "Güncelle",
+      "remove": "Kaldır"
+    },
+    "action_scopes": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "everywhere": "Her yerde"
+    },
+    "action_reasons": {
+      "already_enabled": "Zaten açık",
+      "already_disabled": "Zaten kapalı",
+      "not_user_scope": "Kullanıcı ayarlarınızın dışında kurulmuş",
+      "not_personal_skill": "Yalnızca kişisel beceriler kaldırılabilir",
+      "managed_by_org": "Kuruluşunuz tarafından yönetiliyor",
+      "synced_from_claude_ai": "claude.ai'dan eşitleniyor; orada değiştirin",
+      "no_cli": "Bu bilgisayarda Claude CLI bulunamadı",
+      "local_only": "Değişiklikler yalnızca bu bilgisayardan"
+    },
+    "action_errors": {
+      "local_only": "Değişiklikler yalnızca bu bilgisayardan",
+      "unknown_node": "Bu öğe artık envanterde değil. Yenileyip tekrar deneyin.",
+      "unsupported_op": "Bu öğe için bu değişiklik desteklenmiyor.",
+      "bad_scope": "Bu değişiklik o uygulamada yapılamaz.",
+      "not_available": "Bu değişiklik şu anda yapılamıyor",
+      "changed_since_preview": "Önizlemeden sonra bir dosya değişti; hiçbir şey yazılmadı.",
+      "unknown_plan": "Önizlemenin süresi doldu. Yeniden önizleyin.",
+      "command_failed": "Komut başarısız oldu"
+    },
+    "plan_kinds": {
+      "edit": "Dosya düzenleme",
+      "command": "Komut çalıştırma",
+      "move": "Klasör taşıma"
+    },
+    "warnings": {
+      "app_running": "Bu dosyayı kullanan bir uygulama çalışıyor; değişiklikten sonra onu yeniden başlatın.",
+      "secrets_masked": "Gizli değerler bu önizlemede gizlenir; gerçek dosya onları korur.",
+      "removes_children": "Bu öğenin getirdiği her şey de onunla gider.",
+      "restart_required": "Bu değişikliğin fark edilmesi için bir uygulamanın yeniden başlaması gerekir."
+    },
+    "health": {
+      "ok": "Yanıt veriyor",
+      "auth_required": "Oturum açmak gerekli",
+      "failed": "Başarısız",
+      "timeout": "Zaman aşımı",
+      "unsupported": "Denetlenemez",
+      "not_checked": "Denetlenmedi"
+    },
+    "health_errors": {
+      "unreachable": "Sunucuya ulaşılamıyor",
+      "exited": "Sunucu yanıt vermeden kapandı",
+      "no_command": "Yapılandırılmış komut yok",
+      "bad_response": "Beklenmeyen yanıt",
+      "spawn_failed": "Sunucu başlatılamadı",
+      "http": "HTTP {{status}}"
     }
   }
 }

@@ -2774,7 +2774,8 @@
     "dots_legend": "Dots: Claude Code · T3 Code · Claude Desktop",
     "views": {
       "map": "Map",
-      "catalog": "Catalog"
+      "catalog": "Catalog",
+      "backups": "Backups"
     },
     "groups": {
       "marketplaces": "GitHub marketplaces",
@@ -2792,7 +2793,9 @@
       "where_loads": "Where it loads",
       "facts": "Facts",
       "also_set_up": "Also set up as",
-      "offered": "Marketplace catalogue"
+      "offered": "Marketplace catalogue",
+      "actions": "Actions",
+      "status": "Status"
     },
     "load_state": {
       "on": "Loads",
@@ -2828,7 +2831,8 @@
       "context": "Context cost",
       "plugin": "Plugin",
       "category": "Category",
-      "status": "Status"
+      "status": "Status",
+      "health": "Status"
     },
     "types": {
       "source": "Source",
@@ -2929,6 +2933,10 @@
       "mcp_config_invalid": {
         "title": "Invalid MCP entry",
         "body": "The server has neither a command nor a URL."
+      },
+      "mcp_health": {
+        "title": "MCP server not answering",
+        "body": "Last check: {{status}}"
       }
     },
     "scopes": {
@@ -2943,6 +2951,131 @@
       "folder": "Folder",
       "config_file": "Config file",
       "app_config": "App config"
+    },
+    "actions_none": "Nothing here can be changed from the dashboard.",
+    "action_failed": "The request failed: {{message}}",
+    "health_check_now": "Check now",
+    "health_check_all": "Check all MCP servers",
+    "health_check_all_hint": "Start each MCP server briefly and see whether it answers",
+    "health_none": "No MCP servers to check",
+    "health_done": "Checked MCP servers: {{total}}",
+    "health_meta": {
+      "checked_at": "Checked {{time}}",
+      "took": "{{ms}} ms",
+      "tools": "Tools: {{total}}",
+      "checking": "Checking…"
+    },
+    "apply_done": "Done: {{action}}",
+    "apply_failed": "Didn't finish: {{action}}",
+    "undo": "Undo",
+    "restore_done": "Restored files: {{total}}",
+    "restore_partial": "Restore finished with problems. Files restored: {{total}}",
+    "preview": {
+      "title": "Review the change",
+      "loading": "Working out what will change…",
+      "summary": {
+        "enable": "Turn on {{name}} in {{where}}.",
+        "disable": "Turn off {{name}} in {{where}}.",
+        "update": "Update {{name}} ({{where}}).",
+        "remove": "Remove {{name}} from {{where}}.",
+        "other": "{{op}}: {{name}} ({{where}})."
+      },
+      "kind_edit": "These settings files will be edited:",
+      "kind_command": "This command will run:",
+      "kind_move": "This folder will be moved into the backups folder:",
+      "kind_other": "Change type: {{kind}}",
+      "no_diff": "No visible change in this file.",
+      "no_files": "No files are listed for backup.",
+      "diff_label": "Changes to the file",
+      "output_label": "Command output",
+      "no_output": "The command printed nothing.",
+      "restart_label": "Restart",
+      "restart": "Restart {{apps}} to see the change.",
+      "restart_none": "No restart needed.",
+      "backup_label": "Backup",
+      "backup_note": "Every listed file is copied to the backups folder first. Undo from the message that appears, or from Backups.",
+      "backup_move": "The folder is moved, not deleted: it stays in the backups folder and can be restored from Backups.",
+      "stale": "A file changed after this preview, so nothing was written. Preview again to see the current change.",
+      "failed_backup": "A backup was taken before the command ran. Use Undo or Backups to put the files back.",
+      "apply": "Apply",
+      "cancel": "Cancel",
+      "close": "Close",
+      "again": "Preview again"
+    },
+    "backups": {
+      "title": "Backups",
+      "intro": "A copy is saved before every change. Restoring backs up the current files first, so a restore can be undone too.",
+      "loading": "Loading backups…",
+      "load_error": "Couldn't read the backups: {{message}}",
+      "empty": "No backups yet. One is made before each change.",
+      "when": "When",
+      "item": "Item",
+      "change": "Change",
+      "files": "Files",
+      "restore": "Restore",
+      "before_restore": "Before a restore",
+      "confirm_title": "Restore this backup?",
+      "confirm_body": "Put back the files saved at {{time}}? The current files are backed up first.",
+      "confirm_remove_note": "This puts back the files that were changed. It does not reinstall a plugin removed with the Claude CLI."
+    },
+    "ops": {
+      "enable": "Turn on",
+      "disable": "Turn off",
+      "update": "Update",
+      "remove": "Remove"
+    },
+    "action_scopes": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "everywhere": "Everywhere"
+    },
+    "action_reasons": {
+      "already_enabled": "Already on",
+      "already_disabled": "Already off",
+      "not_user_scope": "Set up outside your user settings",
+      "not_personal_skill": "Only personal skills can be removed",
+      "managed_by_org": "Managed by your organisation",
+      "synced_from_claude_ai": "Synced from claude.ai; change it there",
+      "no_cli": "The Claude CLI was not found on this PC",
+      "local_only": "Changes only from this PC"
+    },
+    "action_errors": {
+      "local_only": "Changes only from this PC",
+      "unknown_node": "This item is no longer in the inventory. Refresh and try again.",
+      "unsupported_op": "This change isn't supported for this item.",
+      "bad_scope": "This change can't be made in that app.",
+      "not_available": "This change isn't possible right now",
+      "changed_since_preview": "A file changed after the preview; nothing was written.",
+      "unknown_plan": "The preview expired. Preview again.",
+      "command_failed": "The command failed"
+    },
+    "plan_kinds": {
+      "edit": "Edit files",
+      "command": "Run a command",
+      "move": "Move a folder"
+    },
+    "warnings": {
+      "app_running": "An app that uses this file is running; restart it after the change.",
+      "secrets_masked": "Secret values are hidden in this preview; the real file keeps them.",
+      "removes_children": "Everything this item brings in goes with it.",
+      "restart_required": "An app must restart to notice this change."
+    },
+    "health": {
+      "ok": "Answering",
+      "auth_required": "Needs sign-in",
+      "failed": "Failed",
+      "timeout": "Timed out",
+      "unsupported": "Can't be checked",
+      "not_checked": "Not checked"
+    },
+    "health_errors": {
+      "unreachable": "Can't reach the server",
+      "exited": "The server stopped before answering",
+      "no_command": "No command configured",
+      "bad_response": "Unexpected answer",
+      "spawn_failed": "Couldn't start the server",
+      "http": "HTTP {{status}}"
     }
   }
 }

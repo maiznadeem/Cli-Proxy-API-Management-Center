@@ -108,7 +108,10 @@ describe('Installed page markup', () => {
     expect(html).toContain('Facts');
     expect(html).toContain('Skills · ');
     expect(html).toContain('Context cost');
-    expect(html).not.toContain('Turn off');
+    // v2: the actions block lists every op; the blocked one says why.
+    expect(html).toContain('<h3>Actions</h3>');
+    expect(html).toContain('Turn off');
+    expect(html).toContain('Already on');
   });
 
   test('marketplace detail lists the offered catalogue, installed first, paginated', async () => {

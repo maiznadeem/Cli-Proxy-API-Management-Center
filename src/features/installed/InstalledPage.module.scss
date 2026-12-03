@@ -939,3 +939,259 @@
     transition: none;
   }
 }
+
+/* ---------- Actions (detail pane) ---------- */
+
+.actionRows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.actionOp {
+  font-size: $text-dense;
+  font-weight: 600;
+}
+
+.actionScopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.actionReason {
+  grid-column: 2;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $text-caption;
+  line-height: $lh-caption;
+}
+
+.readOnly {
+  color: var(--cap-watch);
+}
+
+/* ---------- MCP health ---------- */
+
+.healthRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.healthMeta {
+  flex: 1 1 200px;
+  min-width: 0;
+  color: var(--ink-muted);
+  font-size: $text-caption;
+  line-height: $lh-caption;
+}
+
+.healthBadge {
+  --health: var(--ink-faint);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--health) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--health) 12%, transparent);
+  color: var(--ink);
+  font-size: $text-caption;
+  line-height: $lh-caption;
+  white-space: nowrap;
+}
+
+.healthDot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--health);
+}
+
+.health_ok {
+  --health: var(--cap-plenty);
+}
+
+.health_auth_required {
+  --health: var(--cap-watch);
+}
+
+.health_failed {
+  --health: var(--cap-depleted);
+}
+
+.health_timeout {
+  --health: color-mix(in srgb, var(--cap-watch) 60%, var(--cap-depleted));
+}
+
+.health_unsupported,
+.health_not_checked {
+  --health: var(--ink-faint);
+}
+
+/* ---------- Preview modal ---------- */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.previewSummary {
+  margin: 0;
+  font-size: $text-body;
+  font-weight: 600;
+}
+
+.previewKind {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $text-dense;
+}
+
+.previewAlert {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--cap-depleted) 32%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--cap-depleted) 10%, transparent);
+  font-size: $text-dense;
+  line-height: $lh-dense;
+}
+
+.previewNote {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $text-dense;
+}
+
+.previewWarnings {
+  margin: 0;
+  padding: 8px 12px 8px 28px;
+  border: 1px solid color-mix(in srgb, var(--cap-watch) 40%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--cap-watch) 10%, transparent);
+  font-size: $text-dense;
+}
+
+.previewFacts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+
+  dt {
+    color: var(--ink-muted);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 2px 0 0;
+    font-size: $text-dense;
+    line-height: $lh-dense;
+  }
+}
+
+.planFiles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planFile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.commandBlock,
+.diff {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-control);
+  background: var(--panel-sunken);
+  font-family: $font-mono;
+  font-size: $text-caption;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.commandBlock {
+  padding: 8px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diffLine {
+  display: block;
+  padding: 0 12px;
+  min-width: max-content;
+}
+
+.diff_add {
+  background: color-mix(in srgb, var(--cap-plenty) 16%, transparent);
+  color: color-mix(in srgb, var(--cap-plenty) 70%, var(--ink));
+}
+
+.diff_del {
+  background: color-mix(in srgb, var(--cap-depleted) 14%, transparent);
+  color: color-mix(in srgb, var(--cap-depleted) 70%, var(--ink));
+}
+
+.diff_hunk {
+  color: var(--accent);
+}
+
+.diff_meta {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.diff_ctx {
+  color: var(--ink-muted);
+}
+
+/* ---------- Backups view ---------- */
+
+.backupsIntro {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: $text-dense;
+}
+
+@media (max-width: 600px) {
+  .actionRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actionReason {
+    grid-column: 1;
+  }
+}

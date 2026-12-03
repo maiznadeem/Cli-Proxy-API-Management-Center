@@ -13,7 +13,7 @@ import { buildCatalogRows, filterCatalogRows, type InstalledGraph } from '../mod
 import { formatCount, truncateText } from '../model/labels';
 import { extraColumns } from '../model/columns';
 import { FactCell, NameButton, SearchBox } from './DetailPane';
-import { CountsText, LoadDots, TypeBadge, Unavailable } from './shared';
+import { CountsText, HealthBadge, LoadDots, TypeBadge, Unavailable } from './shared';
 import type { Labels } from './useLabels';
 import styles from '../InstalledPage.module.scss';
 
@@ -118,6 +118,8 @@ export function CatalogView({ graph, type, labels, onSelect }: CatalogViewProps)
                     <TableCell key={column.key} className={styles.muted}>
                       {'fact' in column ? (
                         <FactCell node={node} fact={column.fact} labels={labels} />
+                      ) : column.key === 'health' ? (
+                        <HealthBadge health={graph.payload.health[node.id]} labels={labels} />
                       ) : (
                         <CountsText counts={graph.descendantCounts(node.id)} labels={labels} />
                       )}

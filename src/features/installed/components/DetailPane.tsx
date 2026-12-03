@@ -27,7 +27,16 @@ import {
 } from '../model/labels';
 import type { InstalledNode } from '@/types/installed';
 import { extraColumns } from '../model/columns';
-import { CountsText, FlagDot, LoadDots, TypeBadge, TypeDot, Unavailable } from './shared';
+import {
+  CountsText,
+  FlagDot,
+  HealthBadge,
+  LoadDots,
+  TypeBadge,
+  TypeDot,
+  Unavailable,
+} from './shared';
+import { ActionsSection, HealthSection } from './ActionsSection';
 import type { Labels } from './useLabels';
 import styles from '../InstalledPage.module.scss';
 
@@ -41,9 +50,26 @@ interface DetailPaneProps {
   node: InstalledNode;
   labels: Labels;
   onSelect: (id: string) => void;
+  /** Opens the preview for one op and scope. */
+  onAction?: (node: InstalledNode, op: string, scope: string) => void;
+  /** Runs a live MCP health check for these node ids. */
+  onCheckHealth?: (ids: string[]) => void;
+  /** Node ids whose health check is running. */
+  checkingIds?: ReadonlySet<string>;
 }
 
-export function DetailPane({ graph, node, labels, onSelect }: DetailPaneProps) {
+const NO_IDS: ReadonlySet<string> = new Set();
+const noop = () => {};
+
+export function DetailPane({
+  graph,
+  node,
+  labels,
+  onSelect,
+  onAction = noop,
+  onCheckHealth = noop,
+  checkingIds = NO_IDS,
+}: DetailPaneProps) {
   const { t } = labels;
   const chain = graph.chain(node.id);
   const descendants = graph.descendantCounts(node.id);
@@ -100,6 +126,23 @@ export function DetailPane({ graph, node, labels, onSelect }: DetailPaneProps) {
           })}
         </ul>
       )}
+
+      {node.type === 'mcp' && (
+        <HealthSection
+          health={graph.payload.health[node.id]}
+          canWrite={graph.payload.canWrite}
+          checking={checkingIds.has(node.id)}
+          labels={labels}
+          onCheck={() => onCheckHealth([node.id])}
+        />
+      )}
+
+      <ActionsSection
+        node={node}
+        canWrite={graph.payload.canWrite}
+        labels={labels}
+        onAction={(op, scope) => onAction(node, op, scope)}
+      />
 
       {showBringsIn && (
         <Section title={t('installed.sections.brings_in')}>
@@ -345,6 +388,8 @@ function ChildTable({
                   <TableCell key={column.key} className={styles.muted}>
                     {'fact' in column ? (
                       <FactCell node={child} fact={column.fact} labels={labels} />
+                    ) : column.key === 'health' ? (
+                      <HealthBadge health={graph.payload.health[id]} labels={labels} />
                     ) : (
                       <CountsText counts={graph.descendantCounts(id)} labels={labels} />
                     )}

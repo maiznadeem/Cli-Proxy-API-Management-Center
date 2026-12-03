@@ -72,6 +72,14 @@ describe('installed locale keys', () => {
       fact: 'facts',
       source_kind: 'source_kinds',
       scope: 'scopes',
+      op: 'ops',
+      action_scope: 'action_scopes',
+      action_reason: 'action_reasons',
+      action_error: 'action_errors',
+      plan_kind: 'plan_kinds',
+      warning: 'warnings',
+      health: 'health',
+      health_error: 'health_errors',
     };
     for (const [group, codes] of Object.entries(KNOWN_CODES)) {
       for (const code of codes) {

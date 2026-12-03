@@ -2,7 +2,7 @@ import { DOT_APPS, formatCount } from '../model/labels';
 import { typeColor } from '../model/typeColor';
 import type { Labels } from './useLabels';
 import { worstLevel, type TypeCounts, orderedTypes } from '../model/graph';
-import type { InstalledNode } from '@/types/installed';
+import type { InstalledHealth, InstalledNode } from '@/types/installed';
 import styles from '../InstalledPage.module.scss';
 
 export function TypeDot({ type }: { type: string }) {
@@ -54,6 +54,34 @@ export function CountsText({ counts, labels }: { counts: Readonly<TypeCounts>; l
         .map((type) => `${labels.typePlural(type)} ${formatCount(counts[type], labels.locale)}`)
         .join(' · ')}
     </>
+  );
+}
+
+const HEALTH_TONES: ReadonlySet<string> = new Set([
+  'ok',
+  'auth_required',
+  'failed',
+  'timeout',
+  'unsupported',
+]);
+
+/** MCP health badge; a server never checked reads "Not checked", an unknown status its raw code. */
+export function HealthBadge({
+  health,
+  labels,
+}: {
+  health: InstalledHealth | undefined;
+  labels: Labels;
+}) {
+  const status = health?.status ?? 'not_checked';
+  const tone = HEALTH_TONES.has(status) ? status : 'not_checked';
+  const text = labels.health(status);
+  const detail = health?.errorCode ? `${text} · ${labels.healthError(health.errorCode)}` : text;
+  return (
+    <span className={`${styles.healthBadge} ${styles[`health_${tone}`]}`} title={detail}>
+      <span className={styles.healthDot} aria-hidden />
+      {text}
+    </span>
   );
 }
 

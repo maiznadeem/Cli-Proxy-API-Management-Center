@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { installedApi } from '@/services/api/installed';
 import { useAuthStore } from '@/stores';
 import { getErrorMessage } from '@/utils/helpers';
-import type { InstalledPayload } from '@/types/installed';
+import type { InstalledHealth, InstalledPayload } from '@/types/installed';
 
 export interface InstalledLoadError {
   /** 404 means the connected backend has no installed endpoint (an older proxy build). */
@@ -71,7 +71,15 @@ export function useInstalled() {
 
   const refresh = useCallback(() => load(true), [load]);
 
+  /** Lays fresh health results over the loaded ones (the backend also keeps them for later GETs). */
+  const mergeHealth = useCallback((health: Record<string, InstalledHealth>) => {
+    setPayload((current) =>
+      current ? { ...current, health: { ...current.health, ...health } } : current
+    );
+  }, []);
+
   return {
+    mergeHealth,
     payload,
     loading,
     refreshing,

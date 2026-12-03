@@ -2810,7 +2810,8 @@
     "dots_legend": "점 순서: Claude Code · T3 Code · Claude Desktop",
     "views": {
       "map": "맵",
-      "catalog": "카탈로그"
+      "catalog": "카탈로그",
+      "backups": "백업"
     },
     "groups": {
       "marketplaces": "GitHub 마켓플레이스",
@@ -2828,7 +2829,9 @@
       "where_loads": "로드되는 위치",
       "facts": "세부 정보",
       "also_set_up": "다른 설정 위치",
-      "offered": "마켓플레이스 카탈로그"
+      "offered": "마켓플레이스 카탈로그",
+      "actions": "작업",
+      "status": "상태"
     },
     "load_state": {
       "on": "로드됨",
@@ -2864,7 +2867,8 @@
       "context": "컨텍스트 비용",
       "plugin": "플러그인",
       "category": "카테고리",
-      "status": "상태"
+      "status": "상태",
+      "health": "상태"
     },
     "types": {
       "source": "소스",
@@ -2965,6 +2969,10 @@
       "mcp_config_invalid": {
         "title": "잘못된 MCP 항목",
         "body": "이 서버에는 명령도 URL도 없습니다."
+      },
+      "mcp_health": {
+        "title": "MCP 서버가 응답하지 않음",
+        "body": "마지막 확인: {{status}}"
       }
     },
     "scopes": {
@@ -2979,6 +2987,131 @@
       "folder": "폴더",
       "config_file": "설정 파일",
       "app_config": "앱 설정"
+    },
+    "actions_none": "이 항목은 대시보드에서 변경할 수 없습니다.",
+    "action_failed": "요청이 실패했습니다: {{message}}",
+    "health_check_now": "지금 확인",
+    "health_check_all": "모든 MCP 서버 확인",
+    "health_check_all_hint": "각 MCP 서버를 잠시 실행해 응답하는지 확인합니다",
+    "health_none": "확인할 MCP 서버가 없습니다",
+    "health_done": "확인한 MCP 서버: {{total}}",
+    "health_meta": {
+      "checked_at": "확인: {{time}}",
+      "took": "{{ms}}ms",
+      "tools": "도구: {{total}}",
+      "checking": "확인 중…"
+    },
+    "apply_done": "완료: {{action}}",
+    "apply_failed": "완료되지 않음: {{action}}",
+    "undo": "실행 취소",
+    "restore_done": "복원한 파일: {{total}}",
+    "restore_partial": "복원 중 문제가 있었습니다. 복원한 파일: {{total}}",
+    "preview": {
+      "title": "변경 사항 검토",
+      "loading": "무엇이 바뀌는지 확인하는 중…",
+      "summary": {
+        "enable": "{{where}}에서 {{name}}을(를) 켭니다.",
+        "disable": "{{where}}에서 {{name}}을(를) 끕니다.",
+        "update": "{{name}}을(를) 업데이트합니다({{where}}).",
+        "remove": "{{where}}에서 {{name}}을(를) 제거합니다.",
+        "other": "{{op}}: {{name}} ({{where}})."
+      },
+      "kind_edit": "다음 설정 파일이 수정됩니다:",
+      "kind_command": "다음 명령이 실행됩니다:",
+      "kind_move": "이 폴더가 백업 폴더로 이동됩니다:",
+      "kind_other": "변경 유형: {{kind}}",
+      "no_diff": "이 파일에는 보이는 변경이 없습니다.",
+      "no_files": "백업할 파일이 없습니다.",
+      "diff_label": "파일 변경 내용",
+      "output_label": "명령 출력",
+      "no_output": "명령이 아무것도 출력하지 않았습니다.",
+      "restart_label": "다시 시작",
+      "restart": "변경 사항을 적용하려면 {{apps}}을(를) 다시 시작하세요.",
+      "restart_none": "다시 시작할 필요가 없습니다.",
+      "backup_label": "백업",
+      "backup_note": "나열된 모든 파일은 먼저 백업 폴더에 복사됩니다. 표시되는 메시지나 백업 화면에서 실행 취소할 수 있습니다.",
+      "backup_move": "폴더는 삭제되지 않고 이동됩니다. 백업 폴더에 남아 있으며 백업 화면에서 복원할 수 있습니다.",
+      "stale": "미리 보기 후 파일이 바뀌어 아무것도 기록하지 않았습니다. 다시 미리 보기로 현재 변경 사항을 확인하세요.",
+      "failed_backup": "명령 실행 전에 백업을 만들었습니다. 실행 취소나 백업 화면에서 파일을 되돌릴 수 있습니다.",
+      "apply": "적용",
+      "cancel": "취소",
+      "close": "닫기",
+      "again": "다시 미리 보기"
+    },
+    "backups": {
+      "title": "백업",
+      "intro": "변경할 때마다 먼저 사본을 저장합니다. 복원할 때도 현재 파일을 먼저 백업하므로 복원도 되돌릴 수 있습니다.",
+      "loading": "백업을 불러오는 중…",
+      "load_error": "백업을 읽을 수 없습니다: {{message}}",
+      "empty": "아직 백업이 없습니다. 변경할 때마다 하나씩 만들어집니다.",
+      "when": "시각",
+      "item": "항목",
+      "change": "변경",
+      "files": "파일",
+      "restore": "복원",
+      "before_restore": "복원 전",
+      "confirm_title": "이 백업을 복원할까요?",
+      "confirm_body": "{{time}}에 저장한 파일로 되돌릴까요? 현재 파일은 먼저 백업됩니다.",
+      "confirm_remove_note": "변경된 파일만 되돌립니다. Claude CLI로 제거한 플러그인을 다시 설치하지는 않습니다."
+    },
+    "ops": {
+      "enable": "켜기",
+      "disable": "끄기",
+      "update": "업데이트",
+      "remove": "제거"
+    },
+    "action_scopes": {
+      "claude_code": "Claude Code",
+      "t3": "T3 Code",
+      "desktop": "Claude Desktop",
+      "everywhere": "모든 곳"
+    },
+    "action_reasons": {
+      "already_enabled": "이미 켜져 있음",
+      "already_disabled": "이미 꺼져 있음",
+      "not_user_scope": "사용자 설정 밖에서 구성됨",
+      "not_personal_skill": "개인 스킬만 제거할 수 있음",
+      "managed_by_org": "조직에서 관리함",
+      "synced_from_claude_ai": "claude.ai에서 동기화됨. 그곳에서 변경하세요",
+      "no_cli": "이 PC에서 Claude CLI를 찾을 수 없음",
+      "local_only": "이 PC에서만 변경 가능"
+    },
+    "action_errors": {
+      "local_only": "이 PC에서만 변경 가능",
+      "unknown_node": "이 항목이 더 이상 목록에 없습니다. 새로 고친 뒤 다시 시도하세요.",
+      "unsupported_op": "이 항목에는 이 변경을 지원하지 않습니다.",
+      "bad_scope": "그 앱에서는 이 변경을 할 수 없습니다.",
+      "not_available": "지금은 이 변경을 할 수 없습니다",
+      "changed_since_preview": "미리 보기 후 파일이 바뀌어 아무것도 기록하지 않았습니다.",
+      "unknown_plan": "미리 보기가 만료되었습니다. 다시 미리 보기를 하세요.",
+      "command_failed": "명령이 실패했습니다"
+    },
+    "plan_kinds": {
+      "edit": "파일 수정",
+      "command": "명령 실행",
+      "move": "폴더 이동"
+    },
+    "warnings": {
+      "app_running": "이 파일을 쓰는 앱이 실행 중입니다. 변경 후 다시 시작하세요.",
+      "secrets_masked": "이 미리 보기에서는 비밀 값을 숨깁니다. 실제 파일에는 그대로 남습니다.",
+      "removes_children": "이 항목이 가져오는 모든 것도 함께 사라집니다.",
+      "restart_required": "앱을 다시 시작해야 이 변경이 반영됩니다."
+    },
+    "health": {
+      "ok": "응답함",
+      "auth_required": "로그인 필요",
+      "failed": "실패",
+      "timeout": "시간 초과",
+      "unsupported": "확인할 수 없음",
+      "not_checked": "확인 안 함"
+    },
+    "health_errors": {
+      "unreachable": "서버에 연결할 수 없음",
+      "exited": "서버가 응답하기 전에 종료됨",
+      "no_command": "구성된 명령 없음",
+      "bad_response": "예상치 못한 응답",
+      "spawn_failed": "서버를 시작할 수 없음",
+      "http": "HTTP {{status}}"
     }
   }
 }

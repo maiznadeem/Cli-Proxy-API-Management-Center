@@ -13,4 +13,11 @@ export interface Notification {
   message: string;
   type: NotificationType;
   duration?: number;
+  /** Optional button inside the toast (for example Undo); pressing it also dismisses the toast. */
+  action?: NotificationAction;
+}
+
+export interface NotificationAction {
+  label: string;
+  onAction: () => void;
 }

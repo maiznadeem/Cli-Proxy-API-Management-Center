@@ -41,7 +41,7 @@ export const KNOWN_CODES = {
     'vscode_config',
     'cursor_config',
   ],
-  flag: ['heavy_marketplace', 'duplicate', 'stale_sync_copies', 'mcp_config_invalid'],
+  flag: ['heavy_marketplace', 'duplicate', 'stale_sync_copies', 'mcp_config_invalid', 'mcp_health'],
   fact: [
     'version',
     'commit',
@@ -76,6 +76,32 @@ export const KNOWN_CODES = {
   ],
   source_kind: ['github', 'claude_ai_sync', 'folder', 'config_file', 'app_config'],
   scope: ['user', 'project', 'local', 'managed'],
+  op: ['enable', 'disable', 'update', 'remove'],
+  action_scope: ['claude_code', 't3', 'desktop', 'everywhere'],
+  action_reason: [
+    'already_enabled',
+    'already_disabled',
+    'not_user_scope',
+    'not_personal_skill',
+    'managed_by_org',
+    'synced_from_claude_ai',
+    'no_cli',
+    'local_only',
+  ],
+  action_error: [
+    'local_only',
+    'unknown_node',
+    'unsupported_op',
+    'bad_scope',
+    'not_available',
+    'changed_since_preview',
+    'unknown_plan',
+    'command_failed',
+  ],
+  plan_kind: ['edit', 'command', 'move'],
+  warning: ['app_running', 'secrets_masked', 'removes_children', 'restart_required'],
+  health: ['ok', 'auth_required', 'failed', 'timeout', 'unsupported', 'not_checked'],
+  health_error: ['unreachable', 'exited', 'no_command', 'bad_response', 'spawn_failed'],
 } as const;
 
 export type CodeGroup = keyof typeof KNOWN_CODES;
@@ -89,6 +115,14 @@ const GROUP_PATH: Record<CodeGroup, string> = {
   fact: 'facts',
   source_kind: 'source_kinds',
   scope: 'scopes',
+  op: 'ops',
+  action_scope: 'action_scopes',
+  action_reason: 'action_reasons',
+  action_error: 'action_errors',
+  plan_kind: 'plan_kinds',
+  warning: 'warnings',
+  health: 'health',
+  health_error: 'health_errors',
 };
 
 /** The five apps that always get a "Where it loads" card, in order. */
@@ -113,6 +147,13 @@ export function codeLabel(t: Translate, group: CodeGroup, code: string): string 
 /** Plural noun for a node type ("Plugins"), or the raw code when unknown. */
 export function typePluralLabel(t: Translate, type: string): string {
   return isKnown('type', type) ? t(`installed.types_plural.${type}`) : type;
+}
+
+/** Health error label: known codes translate, `http_<status>` reads "HTTP <status>", others stay raw. */
+export function healthErrorLabel(t: Translate, code: string): string {
+  const http = /^http_(\d{3})$/.exec(code);
+  if (http) return t('installed.health_errors.http', { status: http[1] });
+  return codeLabel(t, 'health_error', code);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -261,6 +302,18 @@ export function describeFlag(
   options: { count?: number; family?: string } = {}
 ): FlagText {
   const { code, params } = flag;
+  if (code === 'mcp_health') {
+    const status = paramText(params.status) ?? 'not_checked';
+    const error = paramText(params.error_code);
+    return {
+      title: t('installed.flags.mcp_health.title'),
+      body: t('installed.flags.mcp_health.body', {
+        status: error
+          ? `${codeLabel(t, 'health', status)} · ${healthErrorLabel(t, error)}`
+          : codeLabel(t, 'health', status),
+      }),
+    };
+  }
   if (!isKnown('flag', code)) {
     const detail = Object.entries(params)
       .map(([key, value]) => `${key}: ${String(value)}`)

@@ -1,7 +1,9 @@
 import type { Translate } from './labels';
 
 export type ExtraColumn =
-  { key: string; header: string; fact: string } | { key: 'contents'; header: string };
+  | { key: string; header: string; fact: string }
+  | { key: 'contents'; header: string }
+  | { key: 'health'; header: string };
 
 export const extraColumns = (type: string, t: Translate): ExtraColumn[] => {
   switch (type) {
@@ -14,6 +16,7 @@ export const extraColumns = (type: string, t: Translate): ExtraColumn[] => {
       return [
         { key: 'transport', header: t('installed.columns.transport'), fact: 'transport' },
         { key: 'target', header: t('installed.columns.target'), fact: 'target' },
+        { key: 'health', header: t('installed.columns.health') },
       ];
     case 'hook':
       return [

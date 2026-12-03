@@ -36,7 +36,14 @@ function NotificationCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const pausesRef = useRef(new Set<string>());
-  const { id, type, message, duration = NOTIFICATION_DURATION_MS, isExiting } = notification;
+  const {
+    id,
+    type,
+    message,
+    duration = NOTIFICATION_DURATION_MS,
+    isExiting,
+    action,
+  } = notification;
   const Icon = notificationIcons[type];
   const showProgress = duration > 0 && !isExiting;
 
@@ -78,8 +85,10 @@ function NotificationCard({
       const buttons = Array.from(
         card.parentElement?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') ?? []
       );
-      const index = buttons.indexOf(card.querySelector('button')!);
-      const target = buttons[index + 1] ?? buttons[index - 1] ?? returnFocusRef.current;
+      // Skip this card's own buttons (close, and the optional action) when moving focus on.
+      const own = buttons.filter((button) => card.contains(button));
+      const first = buttons.indexOf(own[0]);
+      const target = buttons[first + own.length] ?? buttons[first - 1] ?? returnFocusRef.current;
       if (target?.isConnected) target.focus({ preventScroll: true });
     }
     removeNotification(id);
@@ -120,6 +129,19 @@ function NotificationCard({
         <span className={styles.srOnly}>{t(`notification.type_${type}`)}: </span>
         {message}
       </div>
+      {action ? (
+        <button
+          type="button"
+          className={styles.actionButton}
+          disabled={isExiting}
+          onClick={(event) => {
+            dismiss(event.detail === 0);
+            action.onAction();
+          }}
+        >
+          {action.label}
+        </button>
+      ) : null}
       <button
         type="button"
         className={styles.closeButton}
